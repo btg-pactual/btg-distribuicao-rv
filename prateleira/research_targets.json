@@ -2,8 +2,8 @@
   "NVDC34": {
     "ticker": "NVDC34",
     "url": "https://content.btgpactual.com/research/ativo/NVDC34",
-    "price": 16.99,
-    "last_trade": "2026-11-30T13:41:16",
+    "price": 17.02,
+    "last_trade": "2026-11-30T14:05:26",
     "sector": "Tecnologia",
     "company": "Nvidia"
   },
@@ -50,8 +50,8 @@
   "WEGE3": {
     "ticker": "WEGE3",
     "url": "https://content.btgpactual.com/research/ativo/WEGE3",
-    "price": 50.54,
-    "last_trade": "2026-11-30T13:41:05",
+    "price": 50.44,
+    "last_trade": "2026-11-30T14:04:48",
     "sector": "Bens de Capital",
     "company": "WEG",
     "rec": "COMPRA",
@@ -65,7 +65,7 @@
       "No 1S26, a receita líquida caiu 3%, com fraqueza no mercado doméstico de GTD, que recuou 30% a/a, enquanto a margem EBITDA atingiu 22%, máxima histórica."
     ],
     "summary_date": "2026-10-29 11:56:27.887919+00:00",
-    "upside": 28.611001187178474
+    "upside": 28.865979381443307
   },
   "PRIO3": {
     "ticker": "PRIO3",
@@ -90,8 +90,8 @@
   "SPCX34": {
     "ticker": "SPCX34",
     "url": "https://content.btgpactual.com/research/ativo/SPCX34",
-    "price": 48.23,
-    "last_trade": "2026-11-30T13:41:16",
+    "price": 48.3,
+    "last_trade": "2026-11-30T14:05:03",
     "sector": "Telecom & Tecnologia",
     "company": "SpaceX",
     "rec": "COMPRA",
@@ -105,7 +105,7 @@
       "Em lançamentos, a receita foi de US$962 mi, alta de 29% a/a, com 78 lançamentos no acumulado do ano e mais de 1.000 toneladas colocadas em órbita."
     ],
     "summary_date": "2026-08-12 23:32:45.865687+00:00",
-    "upside": 59.651669085631355
+    "upside": 59.42028985507248
   },
   "TOTS3": {
     "ticker": "TOTS3",
@@ -178,8 +178,8 @@
   "PETR4": {
     "ticker": "PETR4",
     "url": "https://content.btgpactual.com/research/ativo/PETR4",
-    "price": 41.67,
-    "last_trade": "2026-11-30T13:41:11",
+    "price": 41.79,
+    "last_trade": "2026-11-30T14:05:24",
     "sector": "Petróleo & Gás",
     "company": "Petrobras",
     "rec": "COMPRA",
@@ -193,7 +193,7 @@
       "A dívida líquida é vista em ~US$57 bi em 2027 e ~US$58 bi em 2028, e o Brent de equilíbrio para 2027 ficou em ~US$80/bbl. Na política de preços, o subsídio ao diesel chegou a até R$3,52/l para importado e ~R$2,12/l no produto local."
     ],
     "summary_date": "2026-11-25 09:40:32.848027+00:00",
-    "upside": 55.987520998320115
+    "upside": 55.53960277578369
   },
   "VALE3": {
     "ticker": "VALE3",
@@ -218,8 +218,8 @@
   "EMBJ3": {
     "ticker": "EMBJ3",
     "url": "https://content.btgpactual.com/research/ativo/EMBJ3",
-    "price": 105.01,
-    "last_trade": "2026-11-30T13:41:10",
+    "price": 105.22,
+    "last_trade": "2026-11-30T14:05:25",
     "sector": "Aéreas",
     "company": "Embraer",
     "rec": "COMPRA",
@@ -233,7 +233,7 @@
       "O mix mais carregado em E1 na aviação comercial e a normalização gradual da cadeia de suprimentos ajudaram a leitura de margens. Entre os principais KPIs, a geração de caixa ajustada somou US$ 628 mi e a posição passou para caixa…"
     ],
     "summary_date": "2026-11-25 21:03:28.350593+00:00",
-    "upside": 19.988572516903137
+    "upside": 19.749097129823223
   },
   "ITLC34": {
     "ticker": "ITLC34",
@@ -254,8 +254,8 @@
   "BBAS3": {
     "ticker": "BBAS3",
     "url": "https://content.btgpactual.com/research/ativo/BBAS3",
-    "price": 16.99,
-    "last_trade": "2026-11-30T13:41:16",
+    "price": 17.01,
+    "last_trade": "2026-11-30T14:05:25",
     "sector": "Financeiro",
     "company": "Banco do Brasil",
     "rec": "NEUTRO",
@@ -269,7 +269,7 @@
       "O patrimônio tangível recuou para R$73,9 bi, só 40% do patrimônio líquido. A administração discute converter até ~R$14 bi em créditos presumidos, com potencial alívio de ~120 bps no capital em 2027, mas dependente de prejuízo fiscal e…"
     ],
     "summary_date": "2026-11-16 10:53:01.155625+00:00",
-    "upside": -5.8269570335491405
+    "upside": -5.937683715461506
   },
   "ROXO34": {
     "ticker": "ROXO34",
@@ -406,8 +406,8 @@
   "SUZB3": {
     "ticker": "SUZB3",
     "url": "https://content.btgpactual.com/research/ativo/SUZB3",
-    "price": 52.24,
-    "last_trade": "2026-11-30T13:41:15",
+    "price": 52.33,
+    "last_trade": "2026-11-30T14:05:18",
     "sector": "Papel & Celulose",
     "company": "SUZANO",
     "rec": "COMPRA",
@@ -421,7 +421,7 @@
       "A dívida líquida ficou em R$76,3 bi e a alavancagem em 3,7x, mas a companhia passou a indicar dívida líquida abaixo de US$14 bi no fim de 2026, ante US$14,7 bi em setembro, e mantém meta de ~2,5x em 2027–28. O guidance de custo caixa…"
     ],
     "summary_date": "2026-11-24 13:49:16.996722+00:00",
-    "upside": 33.9969372128637
+    "upside": 33.76648194152494
   },
   "SMAL11": {
     "ticker": "SMAL11",
@@ -462,8 +462,8 @@
   "VBBR3": {
     "ticker": "VBBR3",
     "url": "https://content.btgpactual.com/research/ativo/VBBR3",
-    "price": 34.69,
-    "last_trade": "2026-11-30T13:41:10",
+    "price": 34.48,
+    "last_trade": "2026-11-30T14:05:24",
     "sector": "Petróleo & Gás",
     "company": "Vibra Energia",
     "rec": "COMPRA",
@@ -477,13 +477,13 @@
       "Na Comerc, o EBITDA proporcional chegou a R$279 mi, acima da prévia de R$217 mi, mesmo com curtailment solar de 36,4%, apoiado por melhora da comercialização e expansão da geração distribuída para 196 mil unidades consumidoras. A…"
     ],
     "summary_date": "2026-11-05 11:57:05.966309+00:00",
-    "upside": 21.072355145575106
+    "upside": 21.809744779582374
   },
   "SBSP3": {
     "ticker": "SBSP3",
     "url": "https://content.btgpactual.com/research/ativo/SBSP3",
-    "price": 29.86,
-    "last_trade": "2026-11-30T13:41:09",
+    "price": 29.89,
+    "last_trade": "2026-11-30T14:05:13",
     "sector": "Serviços Básicos",
     "company": "Sabesp",
     "rec": "COMPRA",
@@ -497,7 +497,7 @@
       "A companhia também anunciou R$2,6 bi em dividendos nos 9M26, payout de 50% e yield de 3%, com capex de R$4,5 bi no trimestre e R$12 bi no acumulado do ano. No regulatório, a Arsesp validou a RAB de 2025 em R$97,8 bi, 2% acima da…"
     ],
     "summary_date": "2026-11-27 09:40:22.985457+00:00",
-    "upside": 17.2136637642331
+    "upside": 17.096018735362996
   },
   "MELI34": {
     "ticker": "MELI34",
@@ -510,8 +510,8 @@
   "LREN3": {
     "ticker": "LREN3",
     "url": "https://content.btgpactual.com/research/ativo/LREN3",
-    "price": 10.48,
-    "last_trade": "2026-11-30T13:41:13",
+    "price": 10.54,
+    "last_trade": "2026-11-30T14:05:24",
     "sector": "Varejo & Consumo",
     "company": "Lojas Renner",
     "rec": "COMPRA",
@@ -525,7 +525,7 @@
       "Em leitura setorial, a carteira da Renner cresceu só 0,6% a/a para R$ 6,4 bi no 3T26, enquanto o NPL de 90–540 dias avançou para 26,3%. A companhia retirou o guidance de crescimento de receita para 2026 e para 2027–2030, após revisão…"
     ],
     "summary_date": "2026-11-25 19:57:26.188519+00:00",
-    "upside": 52.67175572519083
+    "upside": 51.802656546489565
   },
   "M1TA34": {
     "ticker": "M1TA34",
@@ -574,8 +574,8 @@
   "GGBR4": {
     "ticker": "GGBR4",
     "url": "https://content.btgpactual.com/research/ativo/GGBR4",
-    "price": 26.03,
-    "last_trade": "2026-11-30T13:39:58",
+    "price": 26.1,
+    "last_trade": "2026-11-30T14:05:25",
     "sector": "Mineração & Siderurgia",
     "company": "Gerdau",
     "rec": "COMPRA",
@@ -589,7 +589,7 @@
       "10%–15% das vendas no país já estariam expostas a essa frente. No Brasil, o ambiente segue mais fraco, com pressão de importados e paridade negativa, parcialmente compensados por reestruturação industrial, minério de Miguel Burnier e…"
     ],
     "summary_date": "2026-11-18 11:03:35.272546+00:00",
-    "upside": 26.77679600461007
+    "upside": 26.436781609195403
   },
   "AMZO34": {
     "ticker": "AMZO34",
@@ -662,8 +662,8 @@
   "MBRF3": {
     "ticker": "MBRF3",
     "url": "https://content.btgpactual.com/research/ativo/MBRF3",
-    "price": 18.62,
-    "last_trade": "2026-11-30T13:41:12",
+    "price": 18.58,
+    "last_trade": "2026-11-30T14:05:24",
     "sector": "Alimentos & Bebidas",
     "company": "Marfrig",
     "rec": "NEUTRO",
@@ -677,13 +677,13 @@
       "Na BRF, a receita somou R$ 16,7 bi e o EBITDA R$ 2,5 bi, com margem de 15,3%, mas já refletindo normalização em aves e suínos. Para a prévia do trimestre, a expectativa era de receita líquida consolidada de R$ 40,8 bi, -2% a/a e estável…"
     ],
     "summary_date": "2026-11-13 11:23:28.719955+00:00",
-    "upside": 39.634801288936615
+    "upside": 39.93541442411197
   },
   "AURA33": {
     "ticker": "AURA33",
     "url": "https://content.btgpactual.com/research/ativo/AURA33",
-    "price": 125.04,
-    "last_trade": "2026-11-30T13:41:14",
+    "price": 124.87,
+    "last_trade": "2026-11-30T14:05:25",
     "sector": "Materiais Básicos",
     "company": "Aura Minerals"
   },
@@ -730,8 +730,8 @@
   "JBSS32": {
     "ticker": "JBSS32",
     "url": "https://content.btgpactual.com/research/ativo/JBSS32",
-    "price": 69.02,
-    "last_trade": "2026-11-30T13:41:01",
+    "price": 68.87,
+    "last_trade": "2026-11-30T14:05:21",
     "sector": "Consumo não Discricionário",
     "company": "JBS",
     "rec": "COMPRA",
@@ -745,29 +745,29 @@
       "Para manter a alavancagem em 3,75x, a companhia precisaria gerar cerca de US$ 1,4 bi de EBITDA no 4T26, o que eleva o risco de dividendos menores. Em capital, a JBS anunciou a compra da Flora por EV de US$ 542 mi, a ~7x EBITDA antes de…"
     ],
     "summary_date": "2026-11-10 15:19:32.163951+00:00",
-    "upside": 44.885540423065784
+    "upside": 45.201103528386795
   },
   "IBOB11": {
     "ticker": "IBOB11",
     "url": "https://content.btgpactual.com/research/ativo/IBOB11",
-    "price": 146.21,
-    "last_trade": "2026-11-30T13:10:50",
+    "price": 146.72,
+    "last_trade": "2026-11-30T13:56:36",
     "sector": "Fundos de Índice",
     "company": "BTG PACTUAL B3 IBOVESPA FUNDO DE ÍNDICE"
   },
   "SPXB11": {
     "ticker": "SPXB11",
     "url": "https://content.btgpactual.com/research/ativo/SPXB11",
-    "price": 18.02,
-    "last_trade": "2026-11-30T13:40:46",
+    "price": 17.98,
+    "last_trade": "2026-11-30T14:05:19",
     "sector": "Fundos de Índice",
     "company": "BTG PACTUAL S&P 500 FUNDO DE ÍNDICE"
   },
   "GOLB11": {
     "ticker": "GOLB11",
     "url": "https://content.btgpactual.com/research/ativo/GOLB11",
-    "price": 93.19,
-    "last_trade": "2026-11-30T13:28:30",
+    "price": 92.7,
+    "last_trade": "2026-11-30T14:05:11",
     "sector": "Fundos de Índice",
     "company": "BTG PACTUAL FUTURO DE OURO B3 FUNDO DE ÍNDICE"
   },
@@ -794,8 +794,8 @@
   "RDOR3": {
     "ticker": "RDOR3",
     "url": "https://content.btgpactual.com/research/ativo/RDOR3",
-    "price": 39.76,
-    "last_trade": "2026-11-30T13:41:13",
+    "price": 39.95,
+    "last_trade": "2026-11-30T14:05:24",
     "sector": "Saúde",
     "company": "Rede D'or",
     "rec": "COMPRA",
@@ -809,21 +809,21 @@
       "Na SulAmérica, a receita subiu 5% a/a, para R$8,85 bi, com 64 mil adições líquidas, base de 3,23 mi beneficiários, sinistralidade de 77,7%, melhora de 240 bps, e EBITDA ajustado de R$1,08 bi, +6% a/a, ainda 6% abaixo da projeção por…"
     ],
     "summary_date": "2026-11-23 11:36:29.871906+00:00",
-    "upside": 30.784708249496994
+    "upside": 30.16270337922402
   },
   "DOLB11": {
     "ticker": "DOLB11",
     "url": "https://content.btgpactual.com/research/ativo/DOLB11",
-    "price": 106.1,
-    "last_trade": "2026-11-25T13:33:52",
+    "price": 106.03,
+    "last_trade": "2026-11-30T13:53:14",
     "sector": "Fundos de Índice",
     "company": "BTG PACTUAL REFERENCE S&P/B3 CAMBIAL FUNDO DE ÍNDICE"
   },
   "T1TW34": {
     "ticker": "T1TW34",
     "url": "https://content.btgpactual.com/research/ativo/T1TW34",
-    "price": 318.34,
-    "last_trade": "2026-11-30T10:41:31.000-03:00",
+    "price": 320.0,
+    "last_trade": "2026-11-30T11:05:30.000-03:00",
     "company": "Take-Two Interactive Software, Inc",
     "sector": "Tecnologia (BDR)"
   },
@@ -850,24 +850,24 @@
   "ANTH34": {
     "ticker": "ANTH34",
     "url": "https://content.btgpactual.com/research/ativo/ANTH34",
-    "price": 66.2,
-    "last_trade": "2026-11-30T10:41:22.000-03:00",
+    "price": 65.88,
+    "last_trade": "2026-11-30T11:05:18.000-03:00",
     "company": "Anthropic, Pbc",
     "sector": "Tecnologia (BDR)"
   },
   "INBR34": {
     "ticker": "INBR34",
     "url": "https://content.btgpactual.com/research/ativo/INBR34",
-    "price": 26.83,
-    "last_trade": "2026-11-30T10:41:35.000-03:00",
+    "price": 26.99,
+    "last_trade": "2026-11-30T11:05:31.000-03:00",
     "company": "Inter & Co, Inc.",
     "sector": "Financeiro (BDR)"
   },
   "FLRY3": {
     "ticker": "FLRY3",
     "url": "https://content.btgpactual.com/research/ativo/FLRY3",
-    "price": 24.57,
-    "last_trade": "2026-11-30T13:41:13",
+    "price": 24.53,
+    "last_trade": "2026-11-30T14:05:22",
     "sector": "Saúde",
     "company": "Fleury",
     "rec": "NEUTRO",
@@ -881,13 +881,13 @@
       "Na geração de caixa, o fluxo operacional atingiu R$799 mi, o capex caiu 18,4% a/a para R$102,8 mi, o caixa ficou em R$3,2 bi e a dívida líquida recuou para R$2,3 bi, com alavancagem confortável de 1,0x mesmo após R$289,1 mi em…"
     ],
     "summary_date": "2026-11-23 11:36:24.881335+00:00",
-    "upside": -26.739926739926744
+    "upside": -26.620464737056672
   },
   "ENEV3": {
     "ticker": "ENEV3",
     "url": "https://content.btgpactual.com/research/ativo/ENEV3",
-    "price": 29.49,
-    "last_trade": "2026-11-30T13:41:13",
+    "price": 29.55,
+    "last_trade": "2026-11-30T14:05:18",
     "sector": "Serviços Básicos",
     "company": "Eneva",
     "rec": "COMPRA",
@@ -901,13 +901,13 @@
       "Os principais pontos fracos foram Jaguatirica, com EBITDA de R$44 mi por indisponibilidade ligada à manutenção, e Parnaíba, com R$273 mi, abaixo do esperado por margem fixa ligeiramente menor e margem variável negativa."
     ],
     "summary_date": "2026-11-26 10:57:35.998430+00:00",
-    "upside": 22.075279755849444
+    "upside": 21.82741116751268
   },
   "NASD11": {
     "ticker": "NASD11",
     "url": "https://content.btgpactual.com/research/ativo/NASD11",
-    "price": 20.77,
-    "last_trade": "2026-11-30T13:40:54",
+    "price": 20.81,
+    "last_trade": "2026-11-30T14:05:02",
     "sector": "Fundos de Índice",
     "company": "TREND ETF NASDAQ 100 FDO. INV. ÍNDICE. INV. EXT."
   }

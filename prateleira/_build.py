@@ -80,12 +80,12 @@ OVERVIEW_OPS: list[dict] = [
         "href": "./ops/smart-up-dolb11-ki137-25meses/index.html",
     },
     {
-        "title": "Call KO com Rebate · T1TW34",
+        "title": "Smart Hedge · ENEV3",
         "blurb": (
-            "T1TW34 é o BDR da Take-Two, dona da Rockstar. GTA VI lançou em 19/11. "
-            "Call até a barreira de 123%; no KO, rebate de +2% sobre o prêmio de 4,90%."
+            "Smart Hedge sobre Eneva, 12 meses. Piso de 0% na put de 100%. "
+            "Até a barreira de 152,14%, acompanha o ativo. Se a barreira for atingida, o retorno fica em +10%."
         ),
-        "href": "./ops/call-ko-rebate-t1tw34-1mes/index.html",
+        "href": "./ops/smart-hedge-enev3-put100-12meses/index.html",
     },
     {
         "title": "Smart Coupon · ANTH34",
