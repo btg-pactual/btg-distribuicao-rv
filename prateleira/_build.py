@@ -2253,7 +2253,16 @@ def make_twip_coupon(t, fixing, put, put_ko, ko, call_ki, ki, _bid):
     dn_lbl, up_lbl = fmt_lvl(ko), fmt_lvl(ki)
     put_lbl, put_ko_lbl, call_lbl = fmt_lvl(put), fmt_lvl(put_ko), fmt_lvl(call_ki)
     peak_dn_lbl, peak_up_lbl = fmt_pct(peak_dn).replace(",00%", "%"), fmt_pct(peak_up).replace(",00%", "%")
+    ativo = "dólar" if t == "DOLB11" else "papel"
     slug = slugify("twip-coupon", t, f"ki{int(round(ki))}", prazo.replace(" ", ""))
+    note = ""
+    if t == "DOLB11":
+        note = """
+<section class="panel asset-note">
+  <h2>O ETF</h2>
+  <p>DOLB11 é a cota do BTG Pactual Reference S&amp;P/B3 Cambial Fundo de Índice. Os percentuais da estrutura são sobre o fechamento do dia da reserva. A cotação de hoje não é o strike.</p>
+</section>
+"""
     return slug, {
         "title": f"TWIP Coupon {t}",
         "h1": "TWIP Coupon",
@@ -2290,10 +2299,11 @@ def make_twip_coupon(t, fixing, put, put_ko, ko, call_ki, ki, _bid):
             (f"≥ {up_lbl}", f"Call KI. Volta ao cupom de {cupom_lbl}."),
         ],
         "regime0": f"Fora das barreiras: cupom de {cupom_lbl}. No meio, a queda soma e a alta acompanha.",
+        "asset_html": note,
         "speech": [
             (
                 "Para quem",
-                f"Cliente que quer um cupom de {cupom_lbl} em {t} ({prazo}) e ainda ganhar se o papel cair até {dn_lbl} ou subir até {up_lbl}.",
+                f"Cliente que quer um cupom de {cupom_lbl} em {t} ({prazo}) e ainda ganhar se o {ativo} cair até {dn_lbl} ou subir até {up_lbl}.",
             ),
             (
                 "Como encaixa",
