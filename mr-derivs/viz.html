@@ -108,6 +108,7 @@
     }
     .kpi span { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; }
     .kpi strong { font-size: 18px; margin-top: 4px; display: block; }
+    .kpi em { display: block; margin-top: 4px; font-style: normal; font-size: 13px; font-weight: 700; color: var(--accent); }
     .tbl-wrap {
       background: var(--panel);
       border: 1px solid var(--line);
@@ -693,29 +694,35 @@
       box.hidden = false;
       const last = series[series.length - 1];
       const asa = asas25(last);
+      const asas = series.map(asas25).filter(Boolean);
       const pctV = pctRank(series.map(r => r.sigma_atm), last.sigma_atm);
-      const rrs = series.map(asas25).filter(Boolean).map(a => a.rr);
-      const pctRr = asa ? pctRank(rrs, asa.rr) : null;
+      const pctRr = asa ? pctRank(asas.map(a => a.rr), asa.rr) : null;
+      const pctBf = asa ? pctRank(asas.map(a => a.bf), asa.bf) : null;
+      const posto = p => p != null ? Math.round(p) + "º na janela" : "n/d";
+      const card = (nome, valor, pct) => `<div><span>${nome}</span><strong>${valor}</strong><em>${pct}</em></div>`;
       kpi.innerHTML = [
-        ["IV ATM", pctVol(last.sigma_atm)],
-        ["Percentil da IV", pctV != null ? Math.round(pctV) + "º" : "n/d"],
-        ["Risk reversal 25Δ", asa ? pctRate(asa.rr) : "n/d"],
-        ["Percentil do RR", pctRr != null ? Math.round(pctRr) + "º" : "n/d"],
-        ["Butterfly 25Δ", asa ? pctRate(asa.bf) : "n/d"]
-      ].map(([nome, valor]) => `<div><span>${nome}</span><strong>${valor}</strong></div>`).join("");
+        card("IV ATM", pctVol(last.sigma_atm), posto(pctV)),
+        card("Risk reversal 25Δ", asa ? pctRate(asa.rr) : "n/d", posto(pctRr)),
+        card("Butterfly 25Δ", asa ? pctRate(asa.bf) : "n/d", posto(pctBf))
+      ].join("");
 
+      const d0 = series[0].refdate;
+      const d1 = last.refdate;
       const curvas = curvasDoPapel();
       termo.textContent = curvas.map(c => {
-        const atm = pctVol(c.last.sigma_atm);
-        const du = c.last.biz_days != null ? `${Math.round(c.last.biz_days)} DU` : "";
-        return c.viva
-          ? `${c.nome} ${atm} (${du})`
-          : `${c.nome} parou em ${fmtDataBR(c.last.refdate)}`;
+        if (!c.viva) return `${c.nome} parou em ${fmtDataBR(c.last.refdate)}`;
+        const pack = packDoPrazo(c.du);
+        const janela = (pack.series || []).filter(r => r.refdate >= d0 && r.refdate <= d1);
+        const ult = janela.length ? janela[janela.length - 1] : c.last;
+        const pct = pctRank(janela.map(r => Number(r.sigma_atm)), Number(ult.sigma_atm));
+        const du = ult.biz_days != null ? `${Math.round(ult.biz_days)} DU` : "";
+        const grau = pct != null ? `${Math.round(pct)}º` : "n/d";
+        return `${c.nome} ${pctVol(ult.sigma_atm)} · ${grau} (${du})`;
       }).join(" · ");
 
       const vivas = curvas.filter(c => c.viva && Number(c.last.sigma_atm) > 0 && Number(c.last.biz_days) > 0)
         .sort((a, b) => Number(a.last.biz_days) - Number(b.last.biz_days));
-      nota.textContent = "Risk reversal é a vol da call de 25 delta menos a vol da put de 25 delta, lidas na curva deste prazo. Negativo quer dizer put mais cara. Butterfly é a média das duas asas menos a ATM. A superfície usa só vencimentos que fecharam no último pregão, de 80% a 120% do forward. Não há ponto de 180 dias.";
+      nota.textContent = "O número verde é o percentil da leitura dentro da janela do gráfico. Risk reversal é a vol da call de 25 delta menos a vol da put de 25 delta. Negativo quer dizer put mais cara. Butterfly é a média das duas asas menos a ATM. A superfície usa só vencimentos que fecharam no último pregão, de 80% a 120% do forward. Não há ponto de 180 dias.";
       desenharSuperficie(vivas, chart);
     }
 
