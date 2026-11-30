@@ -84,6 +84,7 @@
       padding: 8px 4px 4px;
       min-height: 320px;
     }
+    #chartSuperficie { min-height: 480px; height: 480px; }
     .alert {
       background: #3d2a12;
       border: 1px solid #b45309;
@@ -327,6 +328,13 @@
     </section>
     <div id="chartVol" class="chart"></div>
     <div id="chartSkew" class="chart"></div>
+    <section class="sugestao" id="posicao" hidden>
+      <h2>Posicionamento da curva</h2>
+      <div class="kpi" id="posicaoKpi"></div>
+      <p class="nums" id="posicaoTermo"></p>
+      <p class="nums" id="posicaoNota"></p>
+      <div id="chartSuperficie" class="chart" hidden></div>
+    </section>
     <section class="sugestao" id="caudas" hidden>
       <h2>Retornos do papel</h2>
       <div class="btn-row" id="retPresets">
@@ -566,6 +574,7 @@
         document.getElementById("exVols").hidden = true;
         document.getElementById("exFormula").hidden = true;
         renderCaudas();
+        renderPosicao([]);
         Plotly.purge("chartVol");
         Plotly.purge("chartSkew");
         return;
@@ -608,7 +617,147 @@
         yaxis: { title: "Skew", gridcolor: "#2a3f5f" },
         yaxis2: { title: "Smile", overlaying: "y", side: "right", gridcolor: "transparent" }
       }, { responsive: true });
+      renderPosicao(series);
       renderCaudas();
+    }
+
+    function ivPeloSn(atm, skew, smile, sn) {
+      if (!(atm > 0) || !Number.isFinite(sn)) return null;
+      const sk = Number.isFinite(Number(skew)) ? Number(skew) : 0;
+      const sm = Number.isFinite(Number(smile)) ? Number(smile) : 0;
+      const iv = atm + sk * sn + (sm / 2) * sn * sn;
+      return iv > 0 ? iv : null;
+    }
+
+    function asas25(row) {
+      const atm = Number(row && row.sigma_atm);
+      const du = Number(row && row.biz_days);
+      if (!(atm > 0) || !(du > 0)) return null;
+      const half = 0.5 * atm * Math.sqrt(du / 252);
+      const z = 0.67448975;
+      const ivc = ivPeloSn(atm, row.skew, row.smile, half + z);
+      const ivp = ivPeloSn(atm, row.skew, row.smile, half - z);
+      if (ivc == null || ivp == null) return null;
+      return { ivc, ivp, rr: ivc - ivp, bf: (ivc + ivp) / 2 - atm };
+    }
+
+    function curvasDoPapel() {
+      const fim = fimDoPapel();
+      return ["21", "42", "63"].map(du => {
+        const pack = packDoPrazo(du);
+        if (!pack || !(pack.series || []).length) return null;
+        const last = pack.series[pack.series.length - 1];
+        const viva = !!(fim && last.refdate && last.refdate >= fim);
+        return { du, last, viva, nome: PRAZO_LABEL[du] || du };
+      }).filter(Boolean);
+    }
+
+    function renderPosicao(series) {
+      const box = document.getElementById("posicao");
+      const kpi = document.getElementById("posicaoKpi");
+      const termo = document.getElementById("posicaoTermo");
+      const nota = document.getElementById("posicaoNota");
+      const chart = document.getElementById("chartSuperficie");
+      if (!box) return;
+      if (!series.length) {
+        box.hidden = true;
+        if (window.Plotly) Plotly.purge("chartSuperficie");
+        return;
+      }
+      box.hidden = false;
+      const last = series[series.length - 1];
+      const asa = asas25(last);
+      const pctV = pctRank(series.map(r => r.sigma_atm), last.sigma_atm);
+      const rrs = series.map(asas25).filter(Boolean).map(a => a.rr);
+      const pctRr = asa ? pctRank(rrs, asa.rr) : null;
+      kpi.innerHTML = [
+        ["IV ATM", pctVol(last.sigma_atm)],
+        ["Percentil da IV", pctV != null ? Math.round(pctV) + "º" : "n/d"],
+        ["Risk reversal 25Δ", asa ? pctRate(asa.rr) : "n/d"],
+        ["Percentil do RR", pctRr != null ? Math.round(pctRr) + "º" : "n/d"],
+        ["Butterfly 25Δ", asa ? pctRate(asa.bf) : "n/d"]
+      ].map(([nome, valor]) => `<div><span>${nome}</span><strong>${valor}</strong></div>`).join("");
+
+      const curvas = curvasDoPapel();
+      termo.textContent = curvas.map(c => {
+        const atm = pctVol(c.last.sigma_atm);
+        const du = c.last.biz_days != null ? `${Math.round(c.last.biz_days)} DU` : "";
+        return c.viva
+          ? `${c.nome} ${atm} (${du})`
+          : `${c.nome} parou em ${fmtDataBR(c.last.refdate)}`;
+      }).join(" · ");
+
+      const vivas = curvas.filter(c => c.viva && Number(c.last.sigma_atm) > 0 && Number(c.last.biz_days) > 0)
+        .sort((a, b) => Number(a.last.biz_days) - Number(b.last.biz_days));
+      nota.textContent = "Risk reversal é a vol da call de 25 delta menos a vol da put de 25 delta, lidas na curva deste prazo. Negativo quer dizer put mais cara. Butterfly é a média das duas asas menos a ATM. A superfície usa só vencimentos que fecharam no último pregão, de 80% a 120% do forward. Não há ponto de 180 dias.";
+      desenharSuperficie(vivas, chart);
+    }
+
+    function desenharSuperficie(vivas, chart) {
+      if (!window.Plotly) return;
+      if (!vivas.length) {
+        chart.hidden = true;
+        Plotly.purge("chartSuperficie");
+        return;
+      }
+      chart.hidden = false;
+      const moneys = [];
+      for (let m = 0.8; m <= 1.2001; m += 0.02) moneys.push(Math.round(m * 1000) / 1000);
+      const cena = {
+        bgcolor: "#122238",
+        xaxis: { title: "K/F", type: "linear", gridcolor: "#2a3f5f", color: "#e8eef5" },
+        yaxis: { title: "Prazo (DU)", type: "linear", gridcolor: "#2a3f5f", color: "#e8eef5" },
+        zaxis: { title: "IV (%)", type: "linear", gridcolor: "#2a3f5f", color: "#e8eef5" },
+        camera: { eye: { x: 1.6, y: -1.5, z: 0.9 } }
+      };
+      if (vivas.length === 1) {
+        const row = vivas[0].last;
+        const atm = Number(row.sigma_atm);
+        const du = Number(row.biz_days);
+        const ys = moneys.map(m => {
+          const sn = Math.log(m) / (atm * Math.sqrt(du / 252));
+          const iv = ivPeloSn(atm, row.skew, row.smile, sn);
+          return iv == null ? null : iv * 100;
+        });
+        Plotly.newPlot("chartSuperficie", [{
+          x: moneys.map(m => m * 100),
+          y: ys,
+          type: "scatter",
+          mode: "lines",
+          name: `${Math.round(du)} DU`,
+          line: { color: "#6eb5ff", width: 2 }
+        }], {
+          ...plotLayout,
+          title: `Smile do vencimento vivo (${Math.round(du)} DU). Falta um segundo prazo no mesmo pregão para a superfície.`,
+          xaxis: { title: "K/F (%)", type: "linear", gridcolor: "#2a3f5f" },
+          yaxis: { title: "IV (%)", type: "linear", gridcolor: "#2a3f5f" }
+        }, { responsive: true });
+        return;
+      }
+      const y = vivas.map(c => Math.round(Number(c.last.biz_days)));
+      const z = vivas.map(c => {
+        const atm = Number(c.last.sigma_atm);
+        const du = Number(c.last.biz_days);
+        return moneys.map(m => {
+          const sn = Math.log(m) / (atm * Math.sqrt(du / 252));
+          const iv = ivPeloSn(atm, c.last.skew, c.last.smile, sn);
+          return iv == null ? null : Math.round(iv * 10000) / 100;
+        });
+      });
+      Plotly.newPlot("chartSuperficie", [{
+        type: "surface",
+        x: moneys.map(m => Math.round(m * 100)),
+        y,
+        z,
+        colorscale: "Blues",
+        colorbar: { title: "IV %", tickfont: { color: "#e8eef5" }, titlefont: { color: "#e8eef5" } },
+        contours: { z: { show: true, usecolormap: true, project: { z: true } } }
+      }], {
+        ...plotLayout,
+        title: "Superfície dos vencimentos vivos",
+        margin: { l: 0, r: 0, t: 40, b: 0 },
+        scene: cena
+      }, { responsive: true });
     }
 
     function precosDoPapel() {
@@ -1458,6 +1607,7 @@
         document.getElementById("kpi").innerHTML = "";
         Plotly.purge("chartVol");
         Plotly.purge("chartSkew");
+        renderPosicao([]);
         renderCaudas();
         return;
       }
