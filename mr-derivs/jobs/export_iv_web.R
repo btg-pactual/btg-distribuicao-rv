@@ -16,6 +16,10 @@ source(file.path(job_root, "vol_implicita_11.R"), local = FALSE)
 if (!requireNamespace("jsonlite", quietly = TRUE)) {
   stop("jsonlite necessario")
 }
+if (!requireNamespace("zoo", quietly = TRUE)) {
+  stop("zoo necessario (vol_mm no export web)")
+}
+suppressPackageStartupMessages(library(zoo))
 
 args <- commandArgs(trailingOnly = TRUE)
 cache_dir <- if (length(args) >= 1 && nzchar(args[[1]])) args[[1]] else DEFAULT_RB3_CACHE
@@ -27,6 +31,8 @@ if (!is.finite(dias) || dias < 30L) dias <- 365L
 tickers_env <- Sys.getenv("MR_DERIVS_WEB_TICKERS", unset = "")
 tickers <- if (nzchar(tickers_env)) {
   unique(trimws(strsplit(tickers_env, ",", fixed = TRUE)[[1]]))
+} else if (exists("TICKERS_WEB_20", inherits = TRUE)) {
+  TICKERS_WEB_20
 } else {
   TICKERS_SEED_24M
 }
@@ -43,7 +49,7 @@ serialize_series <- function(fvol_ts) {
   }
   keep <- intersect(
     c(
-      "refdate", "sigma_atm", "vol_mm", "skew", "smile", "vol_realizada",
+      "refdate", "underlying_price", "sigma_atm", "vol_mm", "skew", "smile", "vol_realizada",
       "vol_realizada_fwd", "premio_iv", "pct_vol", "pct_skew", "pct_smile",
       "carry_aa", "biz_days", "maturity_date", "n_points", "r2"
     ),
@@ -94,53 +100,86 @@ manifest <- list(
 job_log("=== EXPORT IV WEB ===")
 job_log("Cache: ", cache_dir, " | dias UI: ", dias, " | tickers: ", length(tickers))
 
+PRAZOS_DU <- c(`1` = 21L, `2` = 42L, `3` = 63L)
+
+exportar_prazo <- function(tk, pref, du) {
+  res <- rodar_vol_implicita(
+    ativo = pref,
+    ticker_spot = tk,
+    prefixo_opcoes = pref,
+    periodo_inicio = periodo_inicio,
+    periodo_fim = Sys.Date(),
+    data_inicio = data_inicio,
+    du_alvo = du,
+    atualizar_cache = FALSE,
+    retorno_leve = TRUE,
+    salvar_png = FALSE,
+    incluir_tabela_grafico = FALSE,
+    somente_dados = TRUE,
+    out_dir = file.path(job_root, "outputs_iv")
+  )
+  fvol <- enrich_fvol_for_web(res$fvol)
+  ser <- serialize_series(fvol)
+  bounds <- if (length(ser)) {
+    list(inicio = ser[[1]]$refdate, fim = ser[[length(ser)]]$refdate)
+  } else {
+    list(inicio = NA_character_, fim = NA_character_)
+  }
+  list(
+    du = as.integer(du),
+    meses = as.integer(names(PRAZOS_DU)[match(du, PRAZOS_DU)]),
+    bounds = bounds,
+    meta_datas = sanitize_meta(res$meta_datas),
+    series = ser
+  )
+}
+
 for (tk in tickers) {
   tk <- toupper(trimws(tk))
   if (!nzchar(tk)) next
   pref <- substr(tk, 1, 4)
   job_log("Ticker ", tk, "...")
-  payload <- tryCatch({
-    res <- rodar_vol_implicita(
-      ativo = pref,
-      ticker_spot = tk,
-      prefixo_opcoes = pref,
-      periodo_inicio = periodo_inicio,
-      periodo_fim = Sys.Date(),
-      data_inicio = data_inicio,
-      atualizar_cache = FALSE,
-      retorno_leve = TRUE,
-      salvar_png = FALSE,
-      incluir_tabela_grafico = FALSE,
-      somente_dados = TRUE,
-      out_dir = file.path(job_root, "outputs_iv")
-    )
-    fvol <- enrich_fvol_for_web(res$fvol)
-    ser <- serialize_series(fvol)
-    bounds <- if (length(ser)) {
-      list(
-        inicio = ser[[1]]$refdate,
-        fim = ser[[length(ser)]]$refdate
+  prazos <- list()
+  erros_prazo <- list()
+  for (du in PRAZOS_DU) {
+    job_log("  prazo ", du, " DU")
+    one <- tryCatch(exportar_prazo(tk, pref, du), error = function(e) e)
+    if (inherits(one, "error")) {
+      job_log("  ERRO ", tk, " ", du, " DU: ", conditionMessage(one))
+      erros_prazo[[length(erros_prazo) + 1L]] <- list(
+        du = as.integer(du),
+        mensagem = conditionMessage(one)
+      )
+    } else if (!length(one$series)) {
+      erros_prazo[[length(erros_prazo) + 1L]] <- list(
+        du = as.integer(du),
+        mensagem = "Serie vazia"
       )
     } else {
-      list(inicio = NA_character_, fim = NA_character_)
+      prazos[[as.character(du)]] <- one
     }
-    list(
-      ticker = tk,
-      ativo = pref,
-      meta_datas = sanitize_meta(res$meta_datas),
-      bounds = bounds,
-      series = ser
-    )
-  }, error = function(e) {
-    job_log("  ERRO ", tk, ": ", conditionMessage(e))
-    manifest$erros <<- c(
+  }
+  if (!length(prazos)) {
+    # No topo do script, $<<- procura o objeto no ambiente pai e nao acha.
+    manifest$erros <- c(
       manifest$erros,
-      list(list(ticker = tk, mensagem = conditionMessage(e)))
+      list(list(ticker = tk, mensagem = paste(vapply(erros_prazo, function(e) {
+        paste0(e$du, " DU: ", e$mensagem)
+      }, character(1)), collapse = " | ")))
     )
-    NULL
-  })
-
-  if (is.null(payload)) next
+    job_log("  sem curva para ", tk, "; segue o proximo ativo")
+    next
+  }
+  base <- if (!is.null(prazos[["21"]])) prazos[["21"]] else prazos[[1]]
+  payload <- list(
+    ticker = tk,
+    ativo = pref,
+    meta_datas = base$meta_datas,
+    bounds = base$bounds,
+    series = base$series,
+    prazos = prazos,
+    erros_prazo = erros_prazo
+  )
   out_file <- file.path(out_dir, paste0(tk, ".json"))
   jsonlite::write_json(payload, out_file, auto_unbox = TRUE, pretty = FALSE, na = "null")
   n_pts <- length(payload$series)

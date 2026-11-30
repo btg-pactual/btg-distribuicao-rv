@@ -6,11 +6,11 @@
       "ticker": "VALE3",
       "source": "Yahoo Finance VALE3.SA",
       "high": 91.62,
-      "low": 54.92,
-      "last": 55.43,
-      "n_days": 248,
-      "as_of": "2026-11-25",
-      "as_of_br": "25/11/2026"
+      "low": 54.61,
+      "last": 58.73,
+      "n_days": 247,
+      "as_of": "2026-11-28",
+      "as_of_br": "28/11/2026"
     },
     "PETR4": {
       "ticker": "PETR4",
@@ -26,31 +26,31 @@
       "ticker": "AXIA3",
       "source": "Yahoo Finance AXIA3.SA",
       "high": 67.84,
-      "low": 0.0,
-      "last": 45.52,
+      "low": 45.22,
+      "last": 48.77,
       "n_days": 247,
-      "as_of": "2026-11-25",
-      "as_of_br": "25/11/2026"
+      "as_of": "2026-11-28",
+      "as_of_br": "28/11/2026"
     },
     "ROXO34": {
       "ticker": "ROXO34",
       "source": "Yahoo Finance ROXO34.SA",
       "high": 16.57,
-      "low": 0.0,
-      "last": 11.69,
+      "low": 9.47,
+      "last": 12.4,
       "n_days": 247,
-      "as_of": "2026-11-25",
-      "as_of_br": "25/11/2026"
+      "as_of": "2026-11-28",
+      "as_of_br": "28/11/2026"
     },
     "ITUB4": {
       "ticker": "ITUB4",
       "source": "Yahoo Finance ITUB4.SA",
       "high": 50.85,
-      "low": 0.0,
-      "last": 39.73,
+      "low": 37.35,
+      "last": 42.56,
       "n_days": 247,
-      "as_of": "2026-11-25",
-      "as_of_br": "25/11/2026"
+      "as_of": "2026-11-28",
+      "as_of_br": "28/11/2026"
     },
     "EMBJ3": {
       "ticker": "EMBJ3",
@@ -66,21 +66,21 @@
       "ticker": "EQTL3",
       "source": "Yahoo Finance EQTL3.SA",
       "high": 51.26,
-      "low": 0.0,
-      "last": 32.74,
+      "low": 31.36,
+      "last": 37.73,
       "n_days": 247,
-      "as_of": "2026-11-25",
-      "as_of_br": "25/11/2026"
+      "as_of": "2026-11-28",
+      "as_of_br": "28/11/2026"
     },
     "PACB11": {
       "ticker": "PACB11",
       "source": "Yahoo Finance PACB11.SA",
       "high": 12.72,
-      "low": 0.0,
-      "last": 10.94,
+      "low": 10.24,
+      "last": 11.14,
       "n_days": 246,
-      "as_of": "2026-11-25",
-      "as_of_br": "25/11/2026"
+      "as_of": "2026-11-28",
+      "as_of_br": "28/11/2026"
     },
     "PTAX": {
       "ticker": "PTAX",

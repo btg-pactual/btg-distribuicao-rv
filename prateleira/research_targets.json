@@ -30,22 +30,22 @@
   "AXIA3": {
     "ticker": "AXIA3",
     "url": "https://content.btgpactual.com/research/ativo/AXIA3",
-    "price": 45.71,
-    "last_trade": "2026-11-24T21:05:56",
+    "price": 50.67,
+    "last_trade": "2026-11-27T22:27:53",
     "sector": "Serviços Básicos",
     "company": "Axia Energia",
     "rec": "COMPRA",
     "rec_lbl": "Compra",
     "rec_cls": "buy",
-    "date": "2026-11-05T12:38:20.128Z",
+    "date": "2026-11-27T03:00:00.000Z",
     "target": 83.0,
     "bullets": [
-      "A Axia reportou no 3T26 EBITDA regulatório ajustado de R$6,21 bi, em linha com a estimativa e ~5% acima do 3T25, com margem EBITDA ajustada de 61,9%; a geração sustentou o trimestre, com margem de contribuição de R$3,07 bi ante R$2,8 bi…",
-      "Na linha final, o lucro regulatório somou R$3,37 bi e o lucro líquido IFRS ficou em R$1,1 bi, beneficiados por despesas financeiras líquidas de R$1,6 bi, bem abaixo do esperado, equivalência patrimonial de R$709 mi e imposto de renda de…",
-      "No balanço energético, a exposição a preços em 2027 caiu para 19%–41%, de 27%–43%, com envelope mantido em ~R$200–230/MWh, enquanto em 2028 a exposição ficou em 23%–56% e o envelope subiu para ~R$200–240/MWh, de ~R$190–230/MWh."
+      "No 3T26, a Axia reportou EBITDA regulatório ajustado de R$6,21 bi, em linha com a estimativa e ~5% acima do 3T25, com margem EBITDA de 61,9%.",
+      "A geração sustentou o resultado, com margem de contribuição de R$3,07 bi ante R$2,8 bi um ano antes, enquanto o PMSO caiu para R$1,38 bi, abaixo de R$1,52 bi esperados, compensando provisões ajustadas mais altas, de R$190 mi. Na linha…",
+      "Em 2028, ficou em 23–56%, com preço subindo para R$200–240/MWh, de R$190–230/MWh. Em transmissão, a troca de ativos com a Alupar levará a Axia a 100% da TNE, ativo com RAP de R$588 mi, em troca de 49% da STN, com RAP de R$170 mi, mais…"
     ],
-    "summary_date": "2026-11-05 12:39:17.605811+00:00",
-    "upside": 81.57952308028878
+    "summary_date": "2026-11-27 16:55:50.103179+00:00",
+    "upside": 63.8050128281034
   },
   "WEGE3": {
     "ticker": "WEGE3",
@@ -158,8 +158,8 @@
   "ITUB4": {
     "ticker": "ITUB4",
     "url": "https://content.btgpactual.com/research/ativo/ITUB4",
-    "price": 39.74,
-    "last_trade": "2026-11-24T21:05:36",
+    "price": 42.73,
+    "last_trade": "2026-11-27T22:39:58",
     "sector": "Financeiro",
     "company": "Itaú Unibanco",
     "rec": "COMPRA",
@@ -173,7 +173,7 @@
       "Na qualidade de ativos, a inadimplência curta caiu para 1,7%, a acima de 90 dias subiu para 2,0%, a carteira renegociada ficou em 2,6% do total e o custo de crédito líquido foi de R$9,2 bi."
     ],
     "summary_date": "2026-11-04 11:26:42.061062+00:00",
-    "upside": 33.36688475088072
+    "upside": 24.034636087058292
   },
   "PETR4": {
     "ticker": "PETR4",
@@ -198,8 +198,8 @@
   "VALE3": {
     "ticker": "VALE3",
     "url": "https://content.btgpactual.com/research/ativo/VALE3",
-    "price": 55.44,
-    "last_trade": "2026-11-25T13:33:56",
+    "price": 57.19,
+    "last_trade": "2026-11-27T22:39:58",
     "sector": "Mineração & Siderurgia",
     "company": "Vale",
     "rec": "COMPRA",
@@ -213,7 +213,7 @@
       "O fluxo de caixa livre foi o destaque, em US$1,4 bi, equivalente a yield anualizado de 9–12%, com capex de US$1,25 bi no trimestre e expectativa de capex de 2026 no piso de US$5,4–5,7 bi. A dívida líquida expandida ficou em US$16,4–16,6…"
     ],
     "summary_date": "2026-11-18 19:36:24.590480+00:00",
-    "upside": 35.28138528138529
+    "upside": 31.141808008393078
   },
   "EMBJ3": {
     "ticker": "EMBJ3",
@@ -274,8 +274,8 @@
   "ROXO34": {
     "ticker": "ROXO34",
     "url": "https://content.btgpactual.com/research/ativo/ROXO34",
-    "price": 11.73,
-    "last_trade": "2026-11-24T21:08:00",
+    "price": 12.23,
+    "last_trade": "2026-11-27T22:25:17",
     "sector": "Financeiro",
     "company": "Nubank",
     "rec": "COMPRA",
@@ -289,7 +289,7 @@
       "A administração também destacou ROE acima de 60% no Brasil ajustado pelo excesso de capital e eficiência na faixa de 15%. Nas frentes de crescimento, o México atingiu mais de 16 mi de clientes, a Colômbia 6,1 mi, a base de PMEs já…"
     ],
     "summary_date": "2026-11-16 11:45:42.201279+00:00",
-    "upside": 79.02813299232736
+    "upside": 71.70891251022076
   },
   "GOGL34": {
     "ticker": "GOGL34",
@@ -378,8 +378,8 @@
   "BOVA11": {
     "ticker": "BOVA11",
     "url": "https://content.btgpactual.com/research/ativo/BOVA11",
-    "price": 161.49,
-    "last_trade": "2026-11-24T21:18:38",
+    "price": 174.01,
+    "last_trade": "2026-11-27T22:38:37",
     "sector": "Fundos de Índice",
     "company": "Ishares Ibovespa Fundo de Índice"
   },
@@ -442,22 +442,22 @@
   "EQTL3": {
     "ticker": "EQTL3",
     "url": "https://content.btgpactual.com/research/ativo/EQTL3",
-    "price": 33.55,
-    "last_trade": "2026-11-24T21:05:56",
+    "price": 38.46,
+    "last_trade": "2026-11-27T22:30:55",
     "sector": "Serviços Básicos",
     "company": "Equatorial",
     "rec": "COMPRA",
     "rec_lbl": "Compra",
     "rec_cls": "buy",
-    "date": "2026-11-24T12:21:23.287Z",
+    "date": "2026-11-27T03:00:00.000Z",
     "target": 69.0,
     "bullets": [
-      "A Equatorial reportou no 3T26 EBITDA ajustado de R$2,96 bi, alta de 7% a/a, ligeiramente abaixo da estimativa de R$3,04 bi.",
-      "Distribuição foi o principal destaque, com R$2,79 bi, +9% a/a, apoiada por Celg e CEA, enquanto Echoenergia e CSA ficaram abaixo do esperado. O lucro líquido consolidado somou R$934 mi e o lucro ajustado, excluindo itens não recorrentes…",
-      "As perdas consolidadas ficaram em 18,1%, ainda 80 bps abaixo do limite regulatório, e a Echoenergia gerou 1.508 GWh, +14,3% a/a, embora com curtailment ainda elevado de 12,3% em eólica e 43,0% em solar. Entre os vetores regulatórios, a…"
+      "A Equatorial reportou EBITDA ajustado de R$2,96 bi no 3T26, alta de 7% a/a, ligeiramente abaixo da estimativa de R$3,04 bi, com distribuição sustentando o resultado em R$2,79 bi, +9% a/a, enquanto Echoenergia e CSA ficaram mais fracas…",
+      "Na prévia operacional, o consumo de distribuição avançou 4,9% a/a, com destaque para CEA e Ceal, as perdas consolidadas ficaram em 18,1%, ainda 80 bps abaixo do limite regulatório de 18,9%, e a Echoenergia gerou 1.508 GWh, +14,3% a/a…",
+      "No campo regulatório, a companhia segue exposta à revisão de perdas não técnicas e inadimplência: na proposta da ANEEL, a Equatorial PA aparece com R$639,657 mi em perdas não técnicas regulatórias e 31,88%, além de R$311,634 mi em…"
     ],
-    "summary_date": "2026-11-24 12:22:20.538529+00:00",
-    "upside": 105.66318926974665
+    "summary_date": "2026-11-27 18:01:23.461530+00:00",
+    "upside": 79.40717628705147
   },
   "VBBR3": {
     "ticker": "VBBR3",
@@ -774,22 +774,22 @@
   "MOTV3": {
     "ticker": "MOTV3",
     "url": "https://content.btgpactual.com/research/ativo/MOTV3",
-    "price": 16.05,
-    "last_trade": "2026-11-25T13:33:51",
+    "price": 17.79,
+    "last_trade": "2026-11-27T22:31:24",
     "sector": "Infraestrutura",
     "company": "Motiva",
     "rec": "COMPRA",
     "rec_lbl": "Compra",
     "rec_cls": "buy",
-    "date": "2026-11-01T00:00:00.000Z",
+    "date": "2026-11-27T03:00:00.000Z",
     "target": 18.0,
     "bullets": [
-      "No 3T26, a Motiva reportou receita líquida ajustada de R$3,9 bi, +13% a/a, EBITDA ajustado de R$2,6 bi, +12% a/a, com margem de 66,3%, acima da estimativa de 65,8%, e lucro líquido ajustado de R$750 mi, +10% a/a. Em rodovias, o tráfego…",
-      "Em mobilidade urbana, o tráfego ficou estável, mas a receita ex-construção caiu 45% a/a, para R$1 bi, pela ausência de efeitos extraordinários registrados na ViaQuatro em 2025. Na estrutura de capital, a alavancagem recuou para 3,2x…",
-      "Incluindo SPVias e AutoBAn, a cobertura sobe para 70% da receita e 75% do EBITDA, limitando a sensibilidade a uma desaceleração do PIB. Em cenário de queda de 2% do PIB, a retração física de 3% no tráfego seria reduzida para 2,83% após…"
+      "No 3T26, a Motiva reportou receita líquida ajustada de R$3,9 bi, +13% a/a, EBITDA ajustado de R$2,6 bi, +12% a/a, com margem de 66,3%, e lucro líquido ajustado de R$750 mi, +10% a/a; em rodovias, o tráfego comparável cresceu 2% e a…",
+      "Na estrutura de capital, a alavancagem caiu para 3,2x Dívida Líquida/EBITDA no trimestre e a venda da plataforma de aeroportos para a ASUR, concluída por R$5,2 bi, reforça a desalavancagem para cerca de 3,0x pro forma, além de…",
+      "Entre as alavancas de valor, o pipeline brownfield supera R$20 bi em investimentos potenciais, com VPL estimado em ~R$3,8 bi, ou ~R$1,9 por ação, concentrado em aditivos como SPVias, AutoBAn, ViaCosteira/Morro dos Cavalos e Linhas 5 e…"
     ],
-    "summary_date": "2026-10-29 10:22:56.999485+00:00",
-    "upside": 12.149532710280365
+    "summary_date": "2026-11-27 18:12:44.459578+00:00",
+    "upside": 1.180438448566612
   },
   "RDOR3": {
     "ticker": "RDOR3",
@@ -830,8 +830,8 @@
   "ABEV3": {
     "ticker": "ABEV3",
     "url": "https://content.btgpactual.com/research/ativo/ABEV3",
-    "price": 16.19,
-    "last_trade": "2026-11-25T13:33:38",
+    "price": 16.26,
+    "last_trade": "2026-11-27T22:39:45",
     "sector": "Alimentos & Bebidas",
     "company": "Ambev",
     "rec": "COMPRA",
@@ -845,7 +845,7 @@
       "O resultado final confirmou a fraqueza de volumes e de pricing no Brasil, embora CAC tenha entregue EBITDA de R$ 1,2 bi e margem de 47,3%, enquanto LAS somou R$ 1,1 bi e o Canadá ficou em R$ 808 mi. O LPA normalizado foi de R$ 0,27…"
     ],
     "summary_date": "2026-11-09 11:38:22.119454+00:00",
-    "upside": 23.533045089561444
+    "upside": 23.0012300123001
   },
   "ANTH34": {
     "ticker": "ANTH34",
