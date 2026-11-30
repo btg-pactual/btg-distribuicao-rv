@@ -80,12 +80,12 @@ OVERVIEW_OPS: list[dict] = [
         "href": "./ops/smart-up-dolb11-ki137-25meses/index.html",
     },
     {
-        "title": "Call KO com Rebate · T1TW34",
+        "title": "Smart Hedge · ENEV3",
         "blurb": (
-            "T1TW34 é o BDR da Take-Two, dona da Rockstar. GTA VI lançou em 19/11. "
-            "Call até a barreira de 123%; no KO, rebate de +11% sobre o prêmio de 4,50%."
+            "Smart Hedge sobre Eneva, 12 meses. Piso de 0% na put de 100%. "
+            "Até a barreira de 152,14%, acompanha o ativo. Se a barreira for atingida, o retorno fica em +10%."
         ),
-        "href": "./ops/call-ko-rebate-t1tw34-1mes/index.html",
+        "href": "./ops/smart-hedge-enev3-put100-12meses/index.html",
     },
     {
         "title": "Smart Coupon · ANTH34",
@@ -426,6 +426,11 @@ SECTOR_FALLBACK = {
     "MOTV3": "Transporte / Infraestrutura",
     "RDOR3": "Saúde",
     "DOLB11": "Câmbio / Dólar (ETF)",
+    "INBR34": "Financeiro (BDR)",
+    "FLRY3": "Saúde",
+    "LREN3": "Varejo",
+    "NASD11": "Índice (ETF)",
+    "ENEV3": "Energia",
     "VBBR3": "Energia",
     "BBAS3": "Financeiro",
     "ABEV3": "Bebidas",
@@ -469,6 +474,10 @@ COMPANY_FALLBACK = {
     "MOTV3": "Motiva",
     "RDOR3": "Rede D'Or",
     "DOLB11": "Dólar",
+    "INBR34": "Inter & Co",
+    "FLRY3": "Fleury",
+    "NASD11": "Trend Nasdaq 100",
+    "ENEV3": "Eneva",
     "T1TW34": "Take-Two Interactive",
     "ANTH34": "Anthropic",
     "BBAS3": "Banco do Brasil",
@@ -3822,8 +3831,17 @@ def main():
         if week:
             REF = week.ref
             soc_rows = week.SOC
-            smart_rows = week.SMART
-            smart_coupon_rows = week.SMART_COUPON
+            smart_rows = []
+            smart_coupon_rows = list(week.SMART_COUPON)
+            # Na aba 30.11 as ANTH34 estão em Smart Hedge, mas put = call acima do par: é Smart Coupon.
+            for row in week.SMART:
+                ticker, fixing, put, call, ki, _bid = row
+                if ticker == "ANTH34" and put == call and put > 100:
+                    smart_coupon_rows.append((ticker, fixing, put, call, ki))
+                else:
+                    smart_rows.append(row)
+            week.SMART = smart_rows
+            week.SMART_COUPON = smart_coupon_rows
             acel_rows = week.ACEL_KO
             acel_dyn_rows = week.ACEL_DYN
             triplo_rows = week.TRIPLO
