@@ -575,6 +575,7 @@
         { label: "Vol ATM", key: "sigma_atm", kind: "vol" },
         { label: "Skew", key: "skew", kind: "vol" },
         { label: "Smile", key: "smile", kind: "vol" },
+        { label: "Carrego", key: "carry_aa", kind: "vol" },
         { label: "R²", key: "r2", kind: "r2" },
         { label: "Pontos", key: "n_points", kind: "pontos" }
       ];
@@ -609,10 +610,12 @@
       document.getElementById("banner").hidden = true;
       const last = series[series.length - 1];
       const pctV = pctRank(series.map(r => r.sigma_atm), last.sigma_atm);
+      const carryNow = Number(last.carry_aa);
       document.getElementById("kpi").innerHTML = `
         <div><span>Vol ATM (fim período)</span><strong>${pctVol(last.sigma_atm)}</strong></div>
         <div><span>Skew</span><strong>${last.skew != null ? pctRate(last.skew) : "n/d"}</strong></div>
         <div><span>Smile</span><strong>${last.smile != null ? pctRate(last.smile) : "n/d"}</strong></div>
+        <div><span>Carrego a.a.</span><strong>${Number.isFinite(carryNow) ? pctVol(carryNow) : "n/d"}</strong></div>
         <div><span>Percentil vol</span><strong>${pctV != null ? Math.round(pctV) + "º" : "n/d"}</strong></div>
       `;
       renderTable(series);
@@ -698,12 +701,15 @@
       const pctV = pctRank(series.map(r => r.sigma_atm), last.sigma_atm);
       const pctRr = asa ? pctRank(asas.map(a => a.rr), asa.rr) : null;
       const pctBf = asa ? pctRank(asas.map(a => a.bf), asa.bf) : null;
+      const carryNow = Number(last.carry_aa);
+      const pctC = Number.isFinite(carryNow) ? pctRank(series.map(r => Number(r.carry_aa)), carryNow) : null;
       const posto = p => p != null ? Math.round(p) + "º na janela" : "n/d";
       const card = (nome, valor, pct) => `<div><span>${nome}</span><strong>${valor}</strong><em>${pct}</em></div>`;
       kpi.innerHTML = [
         card("IV ATM", pctVol(last.sigma_atm), posto(pctV)),
         card("Risk reversal 25Δ", asa ? pctRate(asa.rr) : "n/d", posto(pctRr)),
-        card("Butterfly 25Δ", asa ? pctRate(asa.bf) : "n/d", posto(pctBf))
+        card("Butterfly 25Δ", asa ? pctRate(asa.bf) : "n/d", posto(pctBf)),
+        card("Carrego", Number.isFinite(carryNow) ? pctVol(carryNow) : "n/d", posto(pctC))
       ].join("");
 
       const d0 = series[0].refdate;
@@ -717,12 +723,13 @@
         const pct = pctRank(janela.map(r => Number(r.sigma_atm)), Number(ult.sigma_atm));
         const du = ult.biz_days != null ? `${Math.round(ult.biz_days)} DU` : "";
         const grau = pct != null ? `${Math.round(pct)}º` : "n/d";
-        return `${c.nome} ${pctVol(ult.sigma_atm)} · ${grau} (${du})`;
+        const carry = Number.isFinite(Number(ult.carry_aa)) ? ` · carrego ${pctVol(ult.carry_aa)}` : "";
+        return `${c.nome} ${pctVol(ult.sigma_atm)} · ${grau} (${du})${carry}`;
       }).join(" · ");
 
       const vivas = curvas.filter(c => c.viva && Number(c.last.sigma_atm) > 0 && Number(c.last.biz_days) > 0)
         .sort((a, b) => Number(a.last.biz_days) - Number(b.last.biz_days));
-      nota.textContent = "O número verde é o percentil da leitura dentro da janela do gráfico. Risk reversal é a vol da call de 25 delta menos a vol da put de 25 delta. Negativo quer dizer put mais cara. Butterfly é a média das duas asas menos a ATM. A superfície usa só vencimentos que fecharam no último pregão, de 80% a 120% do forward. Não há ponto de 180 dias.";
+      nota.textContent = "O número verde é o percentil da leitura dentro da janela do gráfico. Carrego é o dividendo implícito do par call/put, ao ano. Positivo deixa o futuro abaixo do spot crescido na Selic. Risk reversal é a vol da call de 25 delta menos a vol da put de 25 delta. Negativo quer dizer put mais cara. Butterfly é a média das duas asas menos a ATM. A superfície usa só vencimentos que fecharam no último pregão, de 80% a 120% do forward. Não há ponto de 180 dias.";
       desenharSuperficie(vivas, chart);
     }
 
