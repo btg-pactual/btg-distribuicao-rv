@@ -1930,9 +1930,6 @@
       if (qPrazo && packDoPrazo(qPrazo)) document.getElementById("prazo").value = qPrazo;
       else if (!packDoPrazo(document.getElementById("prazo").value)) document.getElementById("prazo").value = "21";
       aplicarPrazo(true);
-      if (MODELO === "juros" && manifestGlobal && manifestGlobal.carrego !== "juros") {
-        showBanner("Esta página é q = 0. A série que está na tela ainda saiu da paridade call/put. A curva com q = 0 entra no próximo cálculo.");
-      }
     }
 
     (async () => {
