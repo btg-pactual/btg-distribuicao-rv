@@ -71,6 +71,26 @@ serialize_series <- function(fvol_ts) {
   out
 }
 
+strikes_do_fit <- function(fvol) {
+  if (is.null(fvol) || !nrow(fvol) || !"fit_data" %in% names(fvol)) return(list())
+  fd <- fvol$fit_data[[nrow(fvol)]]
+  if (is.null(fd) || !is.data.frame(fd) || !nrow(fd)) return(list())
+  preciso <- c("strike_price", "impvol", "forward", "type")
+  if (!all(preciso %in% names(fd))) return(list())
+  ok <- is.finite(fd$strike_price) & is.finite(fd$impvol) & fd$impvol > 0 &
+    is.finite(fd$forward) & fd$forward > 0
+  fd <- fd[ok, , drop = FALSE]
+  if (!nrow(fd)) return(list())
+  lapply(seq_len(nrow(fd)), function(i) {
+    list(
+      k = round(as.numeric(fd$strike_price[i]), 4),
+      iv = round(as.numeric(fd$impvol[i]), 6),
+      m = round(as.numeric(fd$strike_price[i]) / as.numeric(fd$forward[i]), 4),
+      lado = if (identical(as.character(fd$type[i]), "put")) "put" else "call"
+    )
+  })
+}
+
 enrich_fvol_for_web <- function(fvol) {
   if (is.null(fvol) || !nrow(fvol)) return(fvol)
   if ("fit_data" %in% names(fvol)) fvol$fit_data <- NULL
@@ -118,6 +138,7 @@ exportar_prazo <- function(tk, pref, du) {
     somente_dados = TRUE,
     out_dir = file.path(job_root, "outputs_iv")
   )
+  strikes <- strikes_do_fit(res$fvol)
   fvol <- enrich_fvol_for_web(res$fvol)
   ser <- serialize_series(fvol)
   bounds <- if (length(ser)) {
@@ -130,7 +151,8 @@ exportar_prazo <- function(tk, pref, du) {
     meses = as.integer(names(PRAZOS_DU)[match(du, PRAZOS_DU)]),
     bounds = bounds,
     meta_datas = sanitize_meta(res$meta_datas),
-    series = ser
+    series = ser,
+    strikes = strikes
   )
 }
 
