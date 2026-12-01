@@ -1,0 +1,289 @@
+{
+  "atualizado_em": "2026-12-01T07:31:13-0300",
+  "periodo_dias": 365,
+  "periodo_inicio": "2025-12-01",
+  "tickers": [
+    {
+      "ticker": "BOVA11",
+      "n_pontos": 245,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "IBOV11",
+      "n_pontos": 217,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "SMAL11",
+      "n_pontos": 242,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "PETR4",
+      "n_pontos": 243,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "VALE3",
+      "n_pontos": 243,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "ITUB4",
+      "n_pontos": 241,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "BBDC4",
+      "n_pontos": 245,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "BBAS3",
+      "n_pontos": 245,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "BPAC11",
+      "n_pontos": 235,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "BBSE3",
+      "n_pontos": 240,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "ITSA4",
+      "n_pontos": 240,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "ABEV3",
+      "n_pontos": 238,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "WEGE3",
+      "n_pontos": 241,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "RENT3",
+      "n_pontos": 234,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "EQTL3",
+      "n_pontos": 236,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "RADL3",
+      "n_pontos": 234,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "LREN3",
+      "n_pontos": 237,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "MGLU3",
+      "n_pontos": 227,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "VIVT3",
+      "n_pontos": 229,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "VIVA3",
+      "n_pontos": 226,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "CSAN3",
+      "n_pontos": 231,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "PRIO3",
+      "n_pontos": 239,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "SUZB3",
+      "n_pontos": 237,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "GGBR4",
+      "n_pontos": 240,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "CSNA3",
+      "n_pontos": 233,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "USIM5",
+      "n_pontos": 239,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "GOAU4",
+      "n_pontos": 233,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "EMBJ3",
+      "n_pontos": 240,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "AXIA3",
+      "n_pontos": 230,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "CPLE3",
+      "n_pontos": 221,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-02",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "UGPA3",
+      "n_pontos": 233,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "VBBR3",
+      "n_pontos": 236,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "ASAI3",
+      "n_pontos": 234,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "BEEF3",
+      "n_pontos": 232,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "MRVE3",
+      "n_pontos": 232,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "CYRE3",
+      "n_pontos": 232,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "COGN3",
+      "n_pontos": 213,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "SMFT3",
+      "n_pontos": 151,
+      "ultima": "2026-11-27",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-27"
+    },
+    {
+      "ticker": "BRAV3",
+      "n_pontos": 201,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    },
+    {
+      "ticker": "MOVI3",
+      "n_pontos": 174,
+      "ultima": "2026-11-30",
+      "inicio": "2025-12-01",
+      "fim": "2026-11-30"
+    }
+  ],
+  "erros": [],
+  "carrego": "pcp"
+}

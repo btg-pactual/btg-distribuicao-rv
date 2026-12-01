@@ -37,7 +37,11 @@ tickers <- if (nzchar(tickers_env)) {
   TICKERS_SEED_24M
 }
 
-out_dir <- file.path(job_root, "data", "web")
+carrego_modo <- Sys.getenv("MR_DERIVS_CARREGO", unset = "juros")
+if (!carrego_modo %in% c("juros", "pcp")) carrego_modo <- "juros"
+pasta_web <- if (identical(carrego_modo, "pcp")) "web-pcp" else "web"
+
+out_dir <- file.path(job_root, "data", pasta_web)
 if (!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 periodo_inicio <- Sys.Date() - dias
@@ -111,6 +115,7 @@ sanitize_meta <- function(meta) {
 
 manifest <- list(
   atualizado_em = format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z", tz = "America/Sao_Paulo"),
+  carrego = carrego_modo,
   periodo_dias = dias,
   periodo_inicio = format(periodo_inicio, "%Y-%m-%d"),
   tickers = list(),
@@ -118,7 +123,7 @@ manifest <- list(
 )
 
 job_log("=== EXPORT IV WEB ===")
-job_log("Cache: ", cache_dir, " | dias UI: ", dias, " | tickers: ", length(tickers))
+job_log("Cache: ", cache_dir, " | dias UI: ", dias, " | carrego: ", carrego_modo, " | pasta: ", pasta_web, " | tickers: ", length(tickers))
 
 PRAZOS_DU <- c(`1` = 21L, `2` = 42L, `3` = 63L)
 
@@ -131,7 +136,7 @@ exportar_prazo <- function(tk, pref, du) {
     periodo_fim = Sys.Date(),
     data_inicio = data_inicio,
     du_alvo = du,
-    carrego = "juros",
+    carrego = carrego_modo,
     atualizar_cache = FALSE,
     retorno_leve = TRUE,
     salvar_png = FALSE,

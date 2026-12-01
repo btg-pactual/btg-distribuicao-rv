@@ -97,7 +97,7 @@ jobs:
           MR_DERIVS_WEB_DIAS: "365"
         run: |
           set -euo pipefail
-          Rscript mr-derivs/jobs/export_iv_web.R "${{ github.workspace }}/mr-derivs/.rb3_cache" 365
+          MR_DERIVS_CARREGO=juros Rscript mr-derivs/jobs/export_iv_web.R "${{ github.workspace }}/mr-derivs/.rb3_cache" 365
           if [ -f mr-derivs/jobs/export_quant_web.R ]; then
             Rscript mr-derivs/jobs/export_quant_web.R "${{ github.workspace }}/mr-derivs/.rb3_cache" 365
           else
@@ -109,7 +109,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add mr-derivs/data/cotahist_status.json mr-derivs/data/web/
+          git add mr-derivs/data/cotahist_status.json mr-derivs/data/web/ mr-derivs/data/web-pcp/
           if git diff --staged --quiet; then
             echo "sem mudança em cotahist_status.json / data/web"
             exit 0

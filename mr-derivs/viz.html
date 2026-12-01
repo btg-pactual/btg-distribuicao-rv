@@ -33,9 +33,20 @@
     }
     .brand {
       display: flex;
-      align-items: center;
-      gap: 12px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
     }
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+    .metodos { display: flex; gap: 18px; }
+    .metodos a {
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 2px;
+    }
+    .metodos a.on { color: var(--text); border-bottom-color: var(--accent); }
     .brand h1 {
       font-size: 36px;
       font-weight: 700;
@@ -243,6 +254,7 @@
 <body>
   <header>
     <div class="brand">
+      <div class="brand-row">
       <svg class="chopp" viewBox="0 0 80 96" role="img" aria-label="Copo de chopp">
         <defs>
           <linearGradient id="choppBeer" x1="0" y1="0" x2="0" y2="1">
@@ -276,6 +288,11 @@
         <path d="M25 36 C24 48 26 60 29 68" stroke="#ffffff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round" fill="none"/>
       </svg>
       <h1>Mr<span>.</span> Derivs</h1>
+      </div>
+      <nav class="metodos" aria-label="Metodologia">
+        <a id="linkJuros" href="viz.html?modelo=juros">q = 0</a>
+        <a id="linkPcp" href="viz.html?modelo=pcp">paridade call/put</a>
+      </nav>
     </div>
     <div class="controls">
       <div>
@@ -433,6 +450,9 @@
     </section>
   </main>
   <script>
+    const MODELO = new URLSearchParams(location.search).get("modelo") === "pcp" ? "pcp" : "juros";
+    const DATA_DIR = MODELO === "pcp" ? "data/web-pcp" : "data/web";
+
     const TICKERS_FALLBACK = [
       "BOVA11", "IBOV11", "SMAL11", "PETR4", "VALE3", "ITUB4", "BBDC4", "BBAS3", "BPAC11", "BBSE3", "ITSA4",
       "ABEV3", "WEGE3", "RENT3", "EQTL3", "RADL3", "LREN3", "MGLU3", "VIVT3", "VIVA3",
@@ -755,7 +775,7 @@
 
       const vivas = curvas.filter(c => c.viva && Number(c.last.sigma_atm) > 0 && Number(c.last.biz_days) > 0)
         .sort((a, b) => Number(a.last.biz_days) - Number(b.last.biz_days));
-      nota.textContent = "O número verde é o percentil da leitura dentro da janela do gráfico. Erro quadrático é o desvio típico da curva contra os strikes, em pontos de vol, com mais peso no strike que negociou mais. O futuro da vol é o spot crescido na taxa de juros, com carrego q igual a zero. Risk reversal é a vol da call de 25 delta menos a vol da put de 25 delta. Negativo quer dizer put mais cara. Butterfly é a média das duas asas menos a ATM. A curva em delta é o prazo selecionado: à esquerda a asa da put, à direita a da call, e a linha é a parábola. Os pontos são os strikes que entraram no ajuste do último pregão, quando o cálculo já os gravou. A superfície junta os vencimentos vivos. Sem esses strikes, a malha fica de 80% a 120% do futuro.";
+      nota.textContent = "O número verde é o percentil da leitura dentro da janela do gráfico. Erro quadrático é o desvio típico da curva contra os strikes, em pontos de vol, com mais peso no strike que negociou mais. " + (MODELO === "pcp" ? "O futuro da vol sai da paridade call/put: carrego positivo deixa o futuro abaixo do spot crescido na Selic." : "O futuro da vol é o spot crescido na taxa de juros, com carrego q igual a zero.") + " Risk reversal é a vol da call de 25 delta menos a vol da put de 25 delta. Negativo quer dizer put mais cara. Butterfly é a média das duas asas menos a ATM. A curva em delta é o prazo selecionado: à esquerda a asa da put, à direita a da call, e a linha é a parábola. Os pontos são os strikes que entraram no ajuste do último pregão, quando o cálculo já os gravou. A superfície junta os vencimentos vivos. Sem esses strikes, a malha fica de 80% a 120% do futuro.";
       const prazoSel = document.getElementById("prazo").value;
       desenharCurvaDelta(last, curvas.find(c => c.du === prazoSel));
       desenharSuperficie(vivas, chart);
@@ -1451,7 +1471,7 @@
 
     async function loadSpots() {
       try {
-        const r = await fetch("data/web/spots.json", { cache: "no-store" });
+        const r = await fetch(`${DATA_DIR}/spots.json`, { cache: "no-store" });
         if (!r.ok) return null;
         return await r.json();
       } catch (e) {
@@ -1535,7 +1555,7 @@
       }
       document.getElementById("barContexto").textContent = `Carregando ${v}…`;
       try {
-        const r = await fetch(`data/web/${v}.json`, { cache: "no-store" });
+        const r = await fetch(`${DATA_DIR}/${v}.json`, { cache: "no-store" });
         if (!r.ok) throw new Error("sem json");
         barPayload = await r.json();
       } catch (e) {
@@ -1818,7 +1838,7 @@
 
     async function loadManifest() {
       try {
-        const r = await fetch("data/web/manifest.json", { cache: "no-store" });
+        const r = await fetch(`${DATA_DIR}/manifest.json`, { cache: "no-store" });
         if (!r.ok) throw new Error("manifest HTTP " + r.status);
         return await r.json();
       } catch (e) {
@@ -1892,9 +1912,9 @@
 
     async function loadTicker(ticker) {
       document.getElementById("banner").hidden = true;
-      const r = await fetch(`data/web/${ticker}.json`, { cache: "no-store" });
+      const r = await fetch(`${DATA_DIR}/${ticker}.json`, { cache: "no-store" });
       if (!r.ok) {
-        showBanner(`Sem dados para ${ticker}. O job diário publica data/web/${ticker}.json.`);
+        showBanner(`Sem dados para ${ticker}. O job diário publica ${DATA_DIR}/${ticker}.json.`);
         const aviso = document.getElementById("alertaPrazo");
         if (aviso) aviso.hidden = true;
         payload = null;
@@ -1910,10 +1930,23 @@
       if (qPrazo && packDoPrazo(qPrazo)) document.getElementById("prazo").value = qPrazo;
       else if (!packDoPrazo(document.getElementById("prazo").value)) document.getElementById("prazo").value = "21";
       aplicarPrazo(true);
+      if (MODELO === "juros" && manifestGlobal && manifestGlobal.carrego !== "juros") {
+        showBanner("Esta página é q = 0. A série que está na tela ainda saiu da paridade call/put. A curva com q = 0 entra no próximo cálculo.");
+      }
     }
 
     (async () => {
       try {
+        const manter = (id, modelo) => {
+          const a = document.getElementById(id);
+          if (!a) return;
+          const p = new URLSearchParams(location.search);
+          p.set("modelo", modelo);
+          a.href = "viz.html?" + p.toString();
+          a.classList.toggle("on", MODELO === modelo);
+        };
+        manter("linkJuros", "juros");
+        manter("linkPcp", "pcp");
         manifestGlobal = await loadManifest();
         fillTickerSelect(manifestGlobal);
         const sel = document.getElementById("ticker");
