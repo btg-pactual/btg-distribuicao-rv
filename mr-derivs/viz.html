@@ -84,6 +84,7 @@
       min-height: 320px;
     }
     #chartSuperficie { min-height: 480px; height: 480px; }
+    #chartDelta { min-height: 420px; height: 420px; }
     #chartDistSkew { min-height: 280px; height: 280px; }
     .alert {
       background: #3d2a12;
@@ -362,6 +363,7 @@
       <div class="kpi" id="posicaoKpi"></div>
       <p class="nums" id="posicaoTermo"></p>
       <p class="nums" id="posicaoNota"></p>
+      <div id="chartDelta" class="chart" hidden></div>
       <div id="chartSuperficie" class="chart" hidden></div>
     </section>
     <section class="sugestao" id="caudas" hidden>
@@ -709,7 +711,10 @@
       if (!box) return;
       if (!series.length) {
         box.hidden = true;
-        if (window.Plotly) Plotly.purge("chartSuperficie");
+        if (window.Plotly) {
+          Plotly.purge("chartDelta");
+          Plotly.purge("chartSuperficie");
+        }
         return;
       }
       box.hidden = false;
@@ -750,7 +755,9 @@
 
       const vivas = curvas.filter(c => c.viva && Number(c.last.sigma_atm) > 0 && Number(c.last.biz_days) > 0)
         .sort((a, b) => Number(a.last.biz_days) - Number(b.last.biz_days));
-      nota.textContent = "O número verde é o percentil da leitura dentro da janela do gráfico. Erro quadrático é o desvio típico da curva contra os strikes, em pontos de vol, com mais peso no strike que negociou mais. Carrego é o dividendo implícito do par call/put, ao ano. Positivo deixa o futuro abaixo do spot crescido na Selic. Risk reversal é a vol da call de 25 delta menos a vol da put de 25 delta. Negativo quer dizer put mais cara. Butterfly é a média das duas asas menos a ATM. A superfície usa os strikes que entraram no ajuste do último pregão de cada vencimento vivo. A curva por cima é a parábola. Sem esses strikes, a malha fica de 80% a 120% do futuro.";
+      nota.textContent = "O número verde é o percentil da leitura dentro da janela do gráfico. Erro quadrático é o desvio típico da curva contra os strikes, em pontos de vol, com mais peso no strike que negociou mais. Carrego é o dividendo implícito do par call/put, ao ano. Positivo deixa o futuro abaixo do spot crescido na Selic. Risk reversal é a vol da call de 25 delta menos a vol da put de 25 delta. Negativo quer dizer put mais cara. Butterfly é a média das duas asas menos a ATM. A curva em delta é o prazo selecionado: à esquerda a asa da put, à direita a da call, e a linha é a parábola. Os pontos são os strikes que entraram no ajuste do último pregão, quando o cálculo já os gravou. A superfície junta os vencimentos vivos. Sem esses strikes, a malha fica de 80% a 120% do futuro.";
+      const prazoSel = document.getElementById("prazo").value;
+      desenharCurvaDelta(last, curvas.find(c => c.du === prazoSel));
       desenharSuperficie(vivas, chart);
     }
 
@@ -790,6 +797,86 @@
         });
       });
       return { x, y, z };
+    }
+
+    function cdfNormal(x) {
+      const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741;
+      const a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+      const sign = x < 0 ? -1 : 1;
+      const t = 1 / (1 + p * Math.abs(x) / Math.SQRT2);
+      const erf = 1 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x / 2);
+      return 0.5 * (1 + sign * erf);
+    }
+
+    function deltaCallDe(m, iv, du) {
+      if (!(m > 0) || !(iv > 0) || !(du > 0)) return null;
+      const sqrtT = Math.sqrt(du / 252);
+      const d1 = -Math.log(m) / (iv * sqrtT) + iv * sqrtT / 2;
+      const d = cdfNormal(d1);
+      return d > 0.02 && d < 0.98 ? d : null;
+    }
+
+    function desenharCurvaDelta(last, curva) {
+      const chart = document.getElementById("chartDelta");
+      if (!chart || !window.Plotly) return;
+      const atm = Number(last && last.sigma_atm);
+      const du = Number(last && last.biz_days);
+      if (!(atm > 0) || !(du > 0)) {
+        chart.hidden = true;
+        Plotly.purge("chartDelta");
+        return;
+      }
+      const xs = [], ys = [];
+      for (let sn = -2; sn <= 2.0001; sn += 0.04) {
+        const iv = ivPeloSn(atm, last.skew, last.smile, sn);
+        if (iv == null) continue;
+        const m = Math.exp(sn * atm * Math.sqrt(du / 252));
+        const d = deltaCallDe(m, iv, du);
+        if (d == null) continue;
+        xs.push(Math.round(d * 1000) / 10);
+        ys.push(Math.round(iv * 10000) / 100);
+      }
+      if (xs.length < 5) {
+        chart.hidden = true;
+        Plotly.purge("chartDelta");
+        return;
+      }
+      const traces = [{
+        x: xs, y: ys, type: "scatter", mode: "lines", name: "Curva",
+        line: { color: "#f87171", width: 2.5 }
+      }];
+      const strikes = strikesDaCurva(curva);
+      ["call", "put"].forEach(lado => {
+        const pts = strikes.map(s => {
+          const d = deltaCallDe(s.m, s.iv, du);
+          return d == null ? null : { d: Math.round(d * 1000) / 10, iv: Math.round(s.iv * 10000) / 100, m: s.m };
+        }).filter(Boolean);
+        if (!pts.length) return;
+        traces.push({
+          x: pts.map(p => p.d),
+          y: pts.map(p => p.iv),
+          text: pts.map(p => "K/F " + Math.round(p.m * 1000) / 10),
+          type: "scatter",
+          mode: "markers",
+          name: lado === "put" ? "Put" : "Call",
+          hovertemplate: "%{text}<br>delta %{x:.1f}<br>IV %{y:.2f}%<extra>" + (lado === "put" ? "Put" : "Call") + "</extra>",
+          marker: { color: lado === "put" ? "#4ade80" : "#e5e7eb", size: 7, line: { color: "#0f1c2e", width: 0.5 } }
+        });
+      });
+      const nome = (curva && curva.nome) || PRAZO_LABEL[document.getElementById("prazo").value] || "";
+      const venc = last.maturity_date ? fmtDataBR(String(last.maturity_date).slice(0, 10)) : "";
+      chart.hidden = false;
+      Plotly.newPlot("chartDelta", traces, {
+        ...plotLayout,
+        title: `Curva em delta · ${nome}${venc ? " · venc. " + venc : ""} · ${Math.round(du)} DU`,
+        margin: { l: 52, r: 18, t: 42, b: 48 },
+        xaxis: { title: "Delta (%)", type: "linear", range: [97, 3], dtick: 10, gridcolor: "#2a3f5f" },
+        yaxis: { title: "IV (%)", type: "linear", gridcolor: "#2a3f5f" },
+        shapes: [25, 50, 75].map(x => ({
+          type: "line", x0: x, x1: x, y0: 0, y1: 1, yref: "paper",
+          line: { color: "#2a3f5f", width: 1, dash: "dot" }
+        }))
+      }, { responsive: true });
     }
 
     function desenharSuperficie(vivas, chart) {
