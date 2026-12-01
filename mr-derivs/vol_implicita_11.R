@@ -868,6 +868,15 @@ calibrar_fvol_dia <- function(df) {
   if (nrow(df_fit) < 3 || length(unique(round(df_fit$sn, 8))) < 3) return(NULL)
 
   r2_fit <- summary(fit)$r.squared
+  resid_fit <- stats::residuals(fit)
+  peso_fit <- stats::weights(fit)
+  if (is.null(peso_fit)) peso_fit <- rep(1, length(resid_fit))
+  ok_fit <- is.finite(resid_fit) & is.finite(peso_fit) & peso_fit > 0
+  erro_quad <- if (any(ok_fit)) {
+    sqrt(sum(peso_fit[ok_fit] * resid_fit[ok_fit]^2) / sum(peso_fit[ok_fit]))
+  } else {
+    NA_real_
+  }
   is_mensal_dia <- eh_vencimento_mensal(atm_row$maturity_date[1])
   # Semanal fino com fit ruim: descarta. Mensal (3a semana) ou smile liquido: mantem
   # (evento tipo pos-eleicao pode ter vol alta com R2 ainda util).
@@ -891,6 +900,7 @@ calibrar_fvol_dia <- function(df) {
     smile = smile_fvol,
     n_points = nrow(df_fit),
     r2 = r2_fit,
+    erro_quad = erro_quad,
     fit_data = list(df_fit)
   )
 }

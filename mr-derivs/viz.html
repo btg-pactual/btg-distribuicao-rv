@@ -552,6 +552,16 @@
       const max = Math.max(...vals);
       const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
       const diff = cur != null ? cur - mean : null;
+      if (kind === "erro") {
+        const fmt = v => v == null || !Number.isFinite(v) ? "n/d" : (v * 100).toFixed(2) + " vol";
+        const d = diff == null || !Number.isFinite(diff)
+          ? "n/d"
+          : (diff > 0 ? "+" : "") + (diff * 100).toFixed(2) + " vol";
+        return {
+          cur: fmt(cur), min: fmt(min), max: fmt(max), mean: fmt(mean),
+          pct: pctTxt, diff: d
+        };
+      }
       if (kind === "r2") {
         return {
           cur: fmtNum(cur, 2), min: fmtNum(min, 2), max: fmtNum(max, 2), mean: fmtNum(mean, 2),
@@ -577,6 +587,7 @@
         { label: "Smile", key: "smile", kind: "vol" },
         { label: "Carrego", key: "carry_aa", kind: "vol" },
         { label: "R²", key: "r2", kind: "r2" },
+        { label: "Erro quadrático", key: "erro_quad", kind: "erro" },
         { label: "Pontos", key: "n_points", kind: "pontos" }
       ];
       const tbody = document.querySelector("#tblPct tbody");
@@ -611,11 +622,13 @@
       const last = series[series.length - 1];
       const pctV = pctRank(series.map(r => r.sigma_atm), last.sigma_atm);
       const carryNow = Number(last.carry_aa);
+      const erroNow = Number(last.erro_quad);
       document.getElementById("kpi").innerHTML = `
         <div><span>Vol ATM (fim período)</span><strong>${pctVol(last.sigma_atm)}</strong></div>
         <div><span>Skew</span><strong>${last.skew != null ? pctRate(last.skew) : "n/d"}</strong></div>
         <div><span>Smile</span><strong>${last.smile != null ? pctRate(last.smile) : "n/d"}</strong></div>
         <div><span>Carrego a.a.</span><strong>${Number.isFinite(carryNow) ? pctVol(carryNow) : "n/d"}</strong></div>
+        <div><span>Erro quadrático</span><strong>${Number.isFinite(erroNow) ? (erroNow * 100).toFixed(2) + " vol" : "n/d"}</strong></div>
         <div><span>Percentil vol</span><strong>${pctV != null ? Math.round(pctV) + "º" : "n/d"}</strong></div>
       `;
       renderTable(series);
@@ -703,13 +716,16 @@
       const pctBf = asa ? pctRank(asas.map(a => a.bf), asa.bf) : null;
       const carryNow = Number(last.carry_aa);
       const pctC = Number.isFinite(carryNow) ? pctRank(series.map(r => Number(r.carry_aa)), carryNow) : null;
+      const erroNow = Number(last.erro_quad);
+      const pctE = Number.isFinite(erroNow) ? pctRank(series.map(r => Number(r.erro_quad)), erroNow) : null;
       const posto = p => p != null ? Math.round(p) + "º na janela" : "n/d";
       const card = (nome, valor, pct) => `<div><span>${nome}</span><strong>${valor}</strong><em>${pct}</em></div>`;
       kpi.innerHTML = [
         card("IV ATM", pctVol(last.sigma_atm), posto(pctV)),
         card("Risk reversal 25Δ", asa ? pctRate(asa.rr) : "n/d", posto(pctRr)),
         card("Butterfly 25Δ", asa ? pctRate(asa.bf) : "n/d", posto(pctBf)),
-        card("Carrego", Number.isFinite(carryNow) ? pctVol(carryNow) : "n/d", posto(pctC))
+        card("Carrego", Number.isFinite(carryNow) ? pctVol(carryNow) : "n/d", posto(pctC)),
+        card("Erro quadrático", Number.isFinite(erroNow) ? (erroNow * 100).toFixed(2) + " vol" : "n/d", posto(pctE))
       ].join("");
 
       const d0 = series[0].refdate;
@@ -729,7 +745,7 @@
 
       const vivas = curvas.filter(c => c.viva && Number(c.last.sigma_atm) > 0 && Number(c.last.biz_days) > 0)
         .sort((a, b) => Number(a.last.biz_days) - Number(b.last.biz_days));
-      nota.textContent = "O número verde é o percentil da leitura dentro da janela do gráfico. Carrego é o dividendo implícito do par call/put, ao ano. Positivo deixa o futuro abaixo do spot crescido na Selic. Risk reversal é a vol da call de 25 delta menos a vol da put de 25 delta. Negativo quer dizer put mais cara. Butterfly é a média das duas asas menos a ATM. A superfície usa só vencimentos que fecharam no último pregão, de 80% a 120% do forward. Não há ponto de 180 dias.";
+      nota.textContent = "O número verde é o percentil da leitura dentro da janela do gráfico. Erro quadrático é o desvio típico da curva contra os strikes, em pontos de vol, com mais peso no strike que negociou mais. Carrego é o dividendo implícito do par call/put, ao ano. Positivo deixa o futuro abaixo do spot crescido na Selic. Risk reversal é a vol da call de 25 delta menos a vol da put de 25 delta. Negativo quer dizer put mais cara. Butterfly é a média das duas asas menos a ATM. A superfície usa só vencimentos que fecharam no último pregão, de 80% a 120% do forward. Não há ponto de 180 dias.";
       desenharSuperficie(vivas, chart);
     }
 
@@ -1071,7 +1087,8 @@
 
       if (fraco) {
         estrutura = volCara ? "Venda de vol no ATM" : volBarata ? "Compra de vol no ATM" : "Trava perto do ATM";
-        porque = `O ajuste da curva de ${prazo} está fraco (R² ${last.r2 != null ? Number(last.r2).toFixed(2) : "n/d"}, ${last.n_points != null ? Math.round(last.n_points) : "?"} pontos). A leitura usa o nível da vol ATM.`;
+        const erroTxt = Number.isFinite(Number(last.erro_quad)) ? `, erro ${(Number(last.erro_quad) * 100).toFixed(2)} vol` : "";
+        porque = `O ajuste da curva de ${prazo} está fraco (R² ${last.r2 != null ? Number(last.r2).toFixed(2) : "n/d"}, ${last.n_points != null ? Math.round(last.n_points) : "?"} pontos${erroTxt}). A leitura usa o nível da vol ATM.`;
         cuidado = "Skew e smile deste pregão ficam de fora da estrutura.";
       } else if (volCara && smileCaro) {
         estrutura = "Iron condor ou strangle vendido";

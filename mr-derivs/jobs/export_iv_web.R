@@ -51,7 +51,7 @@ serialize_series <- function(fvol_ts) {
     c(
       "refdate", "underlying_price", "sigma_atm", "vol_mm", "skew", "smile", "vol_realizada",
       "vol_realizada_fwd", "premio_iv", "pct_vol", "pct_skew", "pct_smile",
-      "carry_aa", "biz_days", "maturity_date", "n_points", "r2"
+      "carry_aa", "biz_days", "maturity_date", "n_points", "r2", "erro_quad"
     ),
     names(fvol_ts)
   )
