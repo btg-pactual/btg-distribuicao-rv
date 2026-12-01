@@ -131,6 +131,7 @@ exportar_prazo <- function(tk, pref, du) {
     periodo_fim = Sys.Date(),
     data_inicio = data_inicio,
     du_alvo = du,
+    carrego = "juros",
     atualizar_cache = FALSE,
     retorno_leve = TRUE,
     salvar_png = FALSE,

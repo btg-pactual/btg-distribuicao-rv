@@ -1234,7 +1234,7 @@ ui <- fluidPage(
       ),
       numericInput("du_tol", "Tolerancia DU", 10, min = 1, max = 30),
       numericInput("janela_mm", "Janela vol realizada / MM", 21, min = 5, max = 126),
-      selectInput("carrego", "Carrego BSM", c("pcp", "btc", "hibrido"), selected = "pcp"),
+      selectInput("carrego", "Carrego BSM", c("juros", "pcp", "btc", "hibrido"), selected = "juros"),
       checkboxInput("venc_mensal", "Apenas vencimento mensal", TRUE),
       checkboxInput("atualizar_cache", "Atualizar cache rb3", TRUE),
       checkboxInput(

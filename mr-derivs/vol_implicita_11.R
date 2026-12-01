@@ -210,7 +210,7 @@ rodar_vol_implicita <- function(
   atm_band = 0.03,
   iv_atm_min = 0.05,
   iv_atm_max = 1.00,
-  carrego = c("pcp", "btc", "hibrido"),
+  carrego = c("juros", "pcp", "btc", "hibrido"),
   max_fw_rel_pcp = 0.15,
   cache_dir = DEFAULT_RB3_CACHE,
   out_dir = getwd(),
@@ -271,7 +271,10 @@ message(sprintf(">>> Ativo: %s | prefixo opcoes: %s | periodo: %s a %s | DU alvo
                 ifelse(is.null(PERIODO_FIM), "hoje", as.character(PERIODO_FIM)),
                 DU_ALVO, DU_TOL))
 message(sprintf(">>> Vencimentos: %s", ifelse(USAR_APENAS_VENCIMENTO_MENSAL, "mensais apenas", "mensais + semanais")))
-message(sprintf(">>> Carrego BSM: %s", MODO_CARREGO))
+message(sprintf(
+  ">>> Carrego BSM: %s",
+  if (identical(MODO_CARREGO, "juros")) "q=0, somente juros" else MODO_CARREGO
+))
 
 # =============================================================================
 # 2. CALENDÁRIO + DATA FIM
@@ -404,6 +407,8 @@ if (MODO_CARREGO %in% c("btc", "hibrido")) {
     if (!is.null(btg_snap)) dplyr::n_distinct(btg_snap$ticker) else 0L,
     if (!is.null(btg_snap)) as.character(max(btg_snap$snapshot_date)) else "sem cache"
   ))
+} else if (identical(MODO_CARREGO, "juros")) {
+  message(">>> Carrego q=0. Futuro = spot crescido na taxa de juros.")
 } else {
   message(">>> Carrego via put-call parity (sem cache BTC)")
 }
@@ -645,21 +650,25 @@ calcular_iv_dia <- function(dt) {
 
   if (nrow(op_base) == 0) return(NULL)
 
-  op_base <- adicionar_yield_opcoes(
-    op_base,
-    spot = close_underlying,
-    refdate = dt,
-    modo = MODO_CARREGO,
-    cache_dir = cache_dir,
-    pregao_atual = PREGAO_ATUAL,
-    btg_snap = btg_snap,
-    b3_df = b3_btc_df,
-    cal = CAL,
-    ticker = TICKER_SPOT,
-    atm_band = ATM_BAND,
-    max_fw_rel = MAX_FW_REL_PCP
-  )
-  if (is.null(op_base) || nrow(op_base) == 0) return(NULL)
+  if (identical(MODO_CARREGO, "juros")) {
+    op_base$yield <- 0
+  } else {
+    op_base <- adicionar_yield_opcoes(
+      op_base,
+      spot = close_underlying,
+      refdate = dt,
+      modo = MODO_CARREGO,
+      cache_dir = cache_dir,
+      pregao_atual = PREGAO_ATUAL,
+      btg_snap = btg_snap,
+      b3_df = b3_btc_df,
+      cal = CAL,
+      ticker = TICKER_SPOT,
+      atm_band = ATM_BAND,
+      max_fw_rel = MAX_FW_REL_PCP
+    )
+    if (is.null(op_base) || nrow(op_base) == 0) return(NULL)
+  }
 
   impvol_vec <- tryCatch(
     oplib::bsmimpvol(
@@ -722,6 +731,7 @@ dias_fallback_semanal <- if (nrow(op_all) > 0 && "fallback_semanal" %in% names(o
 if (dias_pulados > 0) {
   msg_carrego <- switch(
     MODO_CARREGO,
+    juros = "sem cotacao ou sem juros",
     pcp = "sem par PCP valido",
     btc = "sem taxa B3/BTG",
     hibrido = "sem par PCP nem taxa BTC"
