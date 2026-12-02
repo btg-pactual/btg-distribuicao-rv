@@ -22,6 +22,15 @@ on:
         options:
           - "true"
           - "false"
+      carrego:
+        description: "Serie a publicar. No horario das 19h publica as duas."
+        required: false
+        default: "juros"
+        type: choice
+        options:
+          - "juros"
+          - "pcp"
+          - "ambos"
 
 permissions:
   contents: write
@@ -97,7 +106,26 @@ jobs:
           MR_DERIVS_WEB_DIAS: "365"
         run: |
           set -euo pipefail
-          MR_DERIVS_CARREGO=juros Rscript mr-derivs/jobs/export_iv_web.R "${{ github.workspace }}/mr-derivs/.rb3_cache" 365
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            modo=ambos
+          else
+            modo="${{ github.event.inputs.carrego }}"
+            if [ -z "$modo" ]; then modo=juros; fi
+          fi
+          case "$modo" in
+            juros|pcp|ambos) ;;
+            *) modo=juros ;;
+          esac
+          publicar() {
+            echo "publica carrego $1"
+            MR_DERIVS_CARREGO="$1" Rscript mr-derivs/jobs/export_iv_web.R "${{ github.workspace }}/mr-derivs/.rb3_cache" 365
+          }
+          if [ "$modo" = "juros" ] || [ "$modo" = "ambos" ]; then
+            publicar juros
+          fi
+          if [ "$modo" = "pcp" ] || [ "$modo" = "ambos" ]; then
+            publicar pcp
+          fi
           if [ -f mr-derivs/jobs/export_quant_web.R ]; then
             Rscript mr-derivs/jobs/export_quant_web.R "${{ github.workspace }}/mr-derivs/.rb3_cache" 365
           else
