@@ -1788,6 +1788,30 @@
       q.set("from", document.getElementById("dIni").value);
       q.set("to", document.getElementById("dFim").value);
       history.replaceState(null, "", "?" + q.toString());
+      sincronizarAtivo();
+    }
+
+    function atualizarLinksMetodologia() {
+      const tk = document.getElementById("ticker").value;
+      const base = new URLSearchParams(location.search);
+      if (tk) base.set("ticker", tk);
+      const aplicar = (id, modelo) => {
+        const a = document.getElementById(id);
+        if (!a) return;
+        const p = new URLSearchParams(base);
+        p.set("modelo", modelo);
+        a.href = "viz.html?" + p.toString();
+        a.classList.toggle("on", MODELO === modelo);
+      };
+      aplicar("linkJuros", "juros");
+      aplicar("linkPcp", "pcp");
+    }
+
+    function sincronizarAtivo() {
+      const tk = document.getElementById("ticker").value;
+      if (!tk) return;
+      try { localStorage.setItem("mrderivs.ticker", tk); } catch (e) {}
+      atualizarLinksMetodologia();
     }
 
     function setPreset(days) {
@@ -1861,7 +1885,10 @@
       });
       const params = new URLSearchParams(location.search);
       const q = params.get("ticker");
+      let salvo = "";
+      try { salvo = localStorage.getItem("mrderivs.ticker") || ""; } catch (e) {}
       if (q && tickers.includes(q)) sel.value = q;
+      else if (salvo && tickers.includes(salvo)) sel.value = salvo;
       document.getElementById("meta").textContent = manifest.atualizado_em
         ? `Série até ${manifest.periodo_inicio || "?"} · export ${manifest.atualizado_em}`
         : "Dados: export web (seed 24m)";
@@ -1934,20 +1961,17 @@
 
     (async () => {
       try {
-        const manter = (id, modelo) => {
-          const a = document.getElementById(id);
-          if (!a) return;
-          const p = new URLSearchParams(location.search);
-          p.set("modelo", modelo);
-          a.href = "viz.html?" + p.toString();
-          a.classList.toggle("on", MODELO === modelo);
-        };
-        manter("linkJuros", "juros");
-        manter("linkPcp", "pcp");
         manifestGlobal = await loadManifest();
         fillTickerSelect(manifestGlobal);
         const sel = document.getElementById("ticker");
         if (!sel.value && sel.options.length) sel.selectedIndex = 0;
+        window.addEventListener("storage", (e) => {
+          if (e.key !== "mrderivs.ticker" || !e.newValue || e.newValue === sel.value) return;
+          if (!Array.from(sel.options).some(o => o.value === e.newValue)) return;
+          sel.value = e.newValue;
+          loadTicker(sel.value);
+        });
+        sincronizarAtivo();
         document.getElementById("dIni").addEventListener("change", applyPeriod);
         document.getElementById("dFim").addEventListener("change", applyPeriod);
         document.querySelectorAll("header button.preset").forEach(btn => {
@@ -1960,7 +1984,10 @@
             renderCaudas();
           });
         });
-        sel.addEventListener("change", () => loadTicker(sel.value));
+        sel.addEventListener("change", () => {
+          sincronizarAtivo();
+          loadTicker(sel.value);
+        });
         document.getElementById("prazo").addEventListener("change", () => aplicarPrazo(false));
         document.getElementById("barAtivo").addEventListener("change", () => { aoMudarBarAtivo(); });
         document.getElementById("volFonte").addEventListener("change", () => aplicarDadosBarreira());
