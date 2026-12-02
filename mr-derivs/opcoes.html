@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mr. Derivs · opções</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+  <style>
+    :root {
+      --bg: #0a1628; --panel: #122238; --line: #2a3f5f;
+      --text: #e8eef5; --muted: #8fa3bc; --accent: #00c37a; --link: #6eb5ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Segoe UI, system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    header {
+      padding: 22px 24px 18px; border-bottom: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+    .brand h1 { font-size: 36px; font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
+    .brand h1 span { color: var(--accent); }
+    .chopp { width: 46px; height: 58px; flex: none; display: block; }
+    .metodos { display: flex; gap: 18px; }
+    .metodos a { color: var(--muted); font-size: 13px; text-decoration: none; border-bottom: 2px solid transparent; padding-bottom: 2px; }
+    .metodos a.on { color: var(--text); border-bottom-color: var(--accent); }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+    label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; display: block; margin-bottom: 4px; }
+    select {
+      background: var(--panel); color: var(--text); border: 1px solid var(--line);
+      border-radius: 4px; padding: 8px 10px; font-size: 14px; min-width: 140px;
+    }
+    main { padding: 18px 24px 40px; }
+    .alert {
+      background: #3d2a12; border: 1px solid #b45309; color: #fde68a;
+      padding: 14px 16px; border-radius: 6px; margin-bottom: 16px;
+    }
+    #chartPreco { min-height: 420px; height: 420px; margin-bottom: 16px; }
+    .tbl-wrap {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+      padding: 12px 14px 16px; overflow-x: auto;
+    }
+    .tbl-wrap h2 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--link); margin-bottom: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+    tr.sel td { color: var(--accent); }
+    tbody tr { cursor: pointer; }
+    .meta { color: var(--muted); font-size: 12px; margin: 0 0 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-row">
+        <svg class="chopp" viewBox="0 0 80 96" role="img" aria-label="Copo de chopp">
+          <defs>
+            <linearGradient id="choppBeer" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffe07a"/><stop offset="42%" stop-color="#f0a31c"/><stop offset="100%" stop-color="#c56a12"/>
+            </linearGradient>
+            <linearGradient id="choppGlass" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#f7fbfe"/><stop offset="50%" stop-color="#eef4fa"/><stop offset="100%" stop-color="#f7fbfe"/>
+            </linearGradient>
+            <clipPath id="choppIn"><path d="M20 30 H60 C59 46 55 60 51.2 70 H28.8 C25 60 21 46 20 30 Z"/></clipPath>
+          </defs>
+          <path d="M17 29 C17 44 23 60 27 71 L24 74 L24 82 Q24 88 30 88 L50 88 Q56 88 56 82 L56 74 L53 71 C57 60 63 44 63 29 Q63 22 40 22 Q17 22 17 29 Z" fill="url(#choppGlass)" stroke="#eef4fa" stroke-width="1.35"/>
+          <g clip-path="url(#choppIn)">
+            <rect x="16" y="44" width="48" height="32" fill="url(#choppBeer)"/>
+            <path d="M18 34 H62 V46 H18 Z" fill="#f4eee4"/>
+            <ellipse cx="40" cy="34" rx="20" ry="6.2" fill="#f7f2ea"/>
+          </g>
+          <path d="M25 36 C24 48 26 60 29 68" stroke="#ffffff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>
+        <h1>Mr<span>.</span> Derivs</h1>
+      </div>
+      <nav class="metodos" aria-label="Metodologia">
+        <a id="linkJuros" href="viz.html?modelo=juros">q = 0</a>
+        <a id="linkPcp" href="viz.html?modelo=pcp">paridade call/put</a>
+        <a id="linkOpcoes" class="on" href="opcoes.html">opções</a>
+      </nav>
+    </div>
+    <div class="controls">
+      <div>
+        <label for="ticker">Ativo</label>
+        <select id="ticker"></select>
+      </div>
+      <div>
+        <label for="tipo">Tipo</label>
+        <select id="tipo">
+          <option value="call">call</option>
+          <option value="put">put</option>
+          <option value="">call e put</option>
+        </select>
+      </div>
+      <div>
+        <label for="dist">Distância ao spot</label>
+        <select id="dist">
+          <option value="0.05">5%</option>
+          <option value="0.10" selected>10%</option>
+          <option value="0.15">15%</option>
+          <option value="0.20">20%</option>
+        </select>
+      </div>
+      <div>
+        <label for="venc">Vencimento</label>
+        <select id="venc"></select>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div id="banner" class="alert" hidden></div>
+    <p class="meta" id="meta"></p>
+    <div id="chartPreco"></div>
+    <div class="tbl-wrap">
+      <h2>Séries no filtro</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Série</th><th>Tipo</th><th>Strike</th><th>Vencimento</th><th>DU</th>
+            <th>Último</th><th>Preço</th><th>Spot</th><th>Volume R$</th>
+          </tr>
+        </thead>
+        <tbody id="corpo"></tbody>
+      </table>
+    </div>
+  </main>
+  <script>
+    const TICKERS = ["BOVA11","IBOV11","SMAL11","PETR4","VALE3","ITUB4","BBDC4","BBAS3","BPAC11","BBSE3","ITSA4","ABEV3","WEGE3","RENT3","EQTL3","RADL3","LREN3","MGLU3","VIVT3","VIVA3","CSAN3","PRIO3","SUZB3","GGBR4","CSNA3","USIM5","GOAU4","EMBJ3","AXIA3","CPLE3","UGPA3","VBBR3","ASAI3","BEEF3","MRVE3","CYRE3","COGN3","SMFT3","BRAV3","MOVI3"];
+    let pacote = null;
+    let escolhida = "";
+
+    function fmtData(iso) {
+      if (!iso) return "";
+      const [y, m, d] = iso.slice(0, 10).split("-");
+      return d + "/" + m + "/" + y;
+    }
+    function dinheiro(x) {
+      return Number(x).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function banner(msg) {
+      const el = document.getElementById("banner");
+      el.hidden = !msg;
+      el.textContent = msg || "";
+    }
+    function lembrar(tk) {
+      try { localStorage.setItem("mrderivs.ticker", tk); } catch (e) {}
+      const q = new URLSearchParams();
+      if (tk) q.set("ticker", tk);
+      const href = "viz.html?" + (tk ? "ticker=" + encodeURIComponent(tk) + "&" : "");
+      document.getElementById("linkJuros").href = href + "modelo=juros";
+      document.getElementById("linkPcp").href = href + "modelo=pcp";
+      document.getElementById("linkOpcoes").href = "opcoes.html" + (q.toString() ? "?" + q : "");
+      history.replaceState(null, "", "opcoes.html" + (q.toString() ? "?" + q : ""));
+    }
+    function lista(x) {
+      if (x == null) return [];
+      return Array.isArray(x) ? x : [x];
+    }
+    function normalizar(pac) {
+      pac.spot_d = lista(pac.spot_d);
+      pac.spot_p = lista(pac.spot_p);
+      (pac.series || []).forEach(s => {
+        s.d = lista(s.d);
+        s.p = lista(s.p);
+        s.v = lista(s.v);
+      });
+    }
+    function vencPadrao() {
+      const fim = pacote.spot_d[pacote.spot_d.length - 1] || "";
+      const tipo = document.getElementById("tipo").value;
+      const datas = [...new Set((pacote.series || []).filter(s => !tipo || s.t === tipo).map(s => s.venc).filter(Boolean))].sort();
+      const vivos = datas.filter(d => d >= fim);
+      return vivos[0] || datas[datas.length - 1] || "";
+    }
+    function spotNoDia(dia) {
+      const i = (pacote.spot_d || []).indexOf(dia);
+      return i >= 0 ? Number(pacote.spot_p[i]) : null;
+    }
+    function ultimoSpot() {
+      const p = pacote && pacote.spot_p;
+      return p && p.length ? Number(p[p.length - 1]) : null;
+    }
+    function seriesFiltradas() {
+      if (!pacote) return [];
+      const tipo = document.getElementById("tipo").value;
+      const dist = Number(document.getElementById("dist").value);
+      const venc = document.getElementById("venc").value;
+      const spot = ultimoSpot();
+      return (pacote.series || []).filter(s => {
+        if (tipo && s.t !== tipo) return false;
+        if (venc && s.venc !== venc) return false;
+        if (dist < 1 && spot > 0 && s.k > 0) {
+          if (Math.abs(s.k / spot - 1) > dist) return false;
+        }
+        return true;
+      }).sort((a, b) => {
+        const sa = ultimoSpot();
+        const da = sa > 0 ? Math.abs(a.k / sa - 1) : 0;
+        const db = sa > 0 ? Math.abs(b.k / sa - 1) : 0;
+        return da - db || a.k - b.k;
+      });
+    }
+    function encherVencimentos() {
+      const sel = document.getElementById("venc");
+      const atual = sel.value;
+      const tipo = document.getElementById("tipo").value;
+      const datas = [...new Set((pacote.series || []).filter(s => !tipo || s.t === tipo).map(s => s.venc).filter(Boolean))].sort();
+      sel.innerHTML = '<option value="">todos</option>' + datas.map(d => `<option value="${d}">${fmtData(d)}</option>`).join("");
+      if (datas.includes(atual)) sel.value = atual;
+    }
+    function desenhar(serie) {
+      const chart = document.getElementById("chartPreco");
+      if (!window.Plotly || !serie) {
+        if (window.Plotly) Plotly.purge("chartPreco");
+        return;
+      }
+      const spotX = [], spotY = [];
+      (serie.d || []).forEach(d => {
+        const p = spotNoDia(d);
+        if (p == null) return;
+        spotX.push(d);
+        spotY.push(p);
+      });
+      const layout = {
+        paper_bgcolor: "#122238", plot_bgcolor: "#122238",
+        font: { color: "#e8eef5", size: 12 },
+        margin: { l: 56, r: 56, t: 42, b: 40 },
+        legend: { orientation: "h", y: 1.12 },
+        title: `${serie.s} · ${serie.t} · strike ${dinheiro(serie.k)}${serie.venc ? " · venc. " + fmtData(serie.venc) : ""}`,
+        xaxis: { type: "date", gridcolor: "#2a3f5f" },
+        yaxis: { title: "Prêmio", type: "linear", gridcolor: "#2a3f5f", tickformat: ".2f" },
+        yaxis2: { title: "Spot", type: "linear", overlaying: "y", side: "right", showgrid: false, tickformat: ".2f" }
+      };
+      Plotly.newPlot("chartPreco", [
+        { x: serie.d, y: serie.p, name: "Prêmio", type: "scatter", mode: "lines", line: { color: "#f87171", width: 2 } },
+        { x: spotX, y: spotY, name: pacote.ticker, type: "scatter", mode: "lines", yaxis: "y2", line: { color: "#6eb5ff", width: 1.6 } }
+      ], layout, { responsive: true });
+    }
+    function render() {
+      const lista = seriesFiltradas();
+      const corpo = document.getElementById("corpo");
+      if (!lista.length) {
+        corpo.innerHTML = "";
+        document.getElementById("meta").textContent = "Nenhuma série nesse filtro.";
+        if (window.Plotly) Plotly.purge("chartPreco");
+        return;
+      }
+      if (!lista.some(s => s.s === escolhida)) escolhida = lista[0].s;
+      corpo.innerHTML = lista.map(s => {
+        const i = s.d.length - 1;
+        const spot = spotNoDia(s.d[i]);
+        return `<tr data-s="${s.s}" class="${s.s === escolhida ? "sel" : ""}">
+          <td>${s.s}</td><td>${s.t}</td><td>${dinheiro(s.k)}</td><td>${fmtData(s.venc)}</td>
+          <td>${s.du == null ? "" : s.du}</td><td>${fmtData(s.d[i])}</td><td>${dinheiro(s.p[i])}</td>
+          <td>${spot == null ? "" : dinheiro(spot)}</td><td>${Number(s.v[i] || 0).toLocaleString("pt-BR")}</td>
+        </tr>`;
+      }).join("");
+      const serie = lista.find(s => s.s === escolhida);
+      document.getElementById("meta").textContent = `${lista.length} séries · último spot ${dinheiro(ultimoSpot() || 0)} · ${pacote.atualizado_em || ""}`;
+      desenhar(serie);
+    }
+    async function carregar(tk) {
+      banner("");
+      escolhida = "";
+      const r = await fetch(`data/web-opcoes/${tk}.json`, { cache: "no-store" });
+      if (!r.ok) {
+        pacote = null;
+        document.getElementById("corpo").innerHTML = "";
+        if (window.Plotly) Plotly.purge("chartPreco");
+        banner(`Sem histórico de opções para ${tk}. O job publica data/web-opcoes/${tk}.json.`);
+        return;
+      }
+      pacote = await r.json();
+      normalizar(pacote);
+      encherVencimentos();
+      document.getElementById("venc").value = vencPadrao();
+      render();
+    }
+    (async () => {
+      let tickers = TICKERS;
+      try {
+        const r = await fetch("data/web-opcoes/manifest.json", { cache: "no-store" });
+        if (r.ok) {
+          const man = await r.json();
+          const lista = (man.tickers || []).map(t => t.ticker).filter(Boolean);
+          if (lista.length) tickers = lista;
+        }
+      } catch (e) {}
+      const sel = document.getElementById("ticker");
+      sel.innerHTML = tickers.map(t => `<option value="${t}">${t === "IBOV11" ? "IBOVESPA" : t}</option>`).join("");
+      const q = new URLSearchParams(location.search).get("ticker");
+      let salvo = "";
+      try { salvo = localStorage.getItem("mrderivs.ticker") || ""; } catch (e) {}
+      if (q && tickers.includes(q)) sel.value = q;
+      else if (salvo && tickers.includes(salvo)) sel.value = salvo;
+      lembrar(sel.value);
+      sel.addEventListener("change", () => { lembrar(sel.value); carregar(sel.value); });
+      document.getElementById("tipo").addEventListener("change", () => { encherVencimentos(); render(); });
+      document.getElementById("dist").addEventListener("change", render);
+      document.getElementById("venc").addEventListener("change", render);
+      document.getElementById("corpo").addEventListener("click", (ev) => {
+        const tr = ev.target.closest("tr");
+        if (!tr) return;
+        escolhida = tr.dataset.s;
+        render();
+      });
+      await carregar(sel.value);
+    })();
+  </script>
+</body>
+</html>

@@ -292,6 +292,7 @@
       <nav class="metodos" aria-label="Metodologia">
         <a id="linkJuros" href="viz.html?modelo=juros">q = 0</a>
         <a id="linkPcp" href="viz.html?modelo=pcp">paridade call/put</a>
+        <a id="linkOpcoes" href="opcoes.html">opções</a>
       </nav>
     </div>
     <div class="controls">
@@ -1924,6 +1925,12 @@
       };
       aplicar("linkJuros", "juros");
       aplicar("linkPcp", "pcp");
+      const op = document.getElementById("linkOpcoes");
+      if (op) {
+        const q = new URLSearchParams();
+        if (tk) q.set("ticker", tk);
+        op.href = "opcoes.html" + (q.toString() ? "?" + q.toString() : "");
+      }
     }
 
     function sincronizarAtivo() {

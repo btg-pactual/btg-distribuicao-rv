@@ -131,13 +131,16 @@ jobs:
           else
             echo "export_quant_web.R ausente neste commit; publica so a serie de IV"
           fi
+          if [ -f mr-derivs/jobs/export_opcoes_web.R ]; then
+            Rscript mr-derivs/jobs/export_opcoes_web.R "${{ github.workspace }}/mr-derivs/.rb3_cache" 365 || echo "busca de opcoes nao publicada"
+          fi
 
       - name: Commit status JSON
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add mr-derivs/data/cotahist_status.json mr-derivs/data/web/ mr-derivs/data/web-pcp/
+          git add mr-derivs/data/cotahist_status.json mr-derivs/data/web/ mr-derivs/data/web-pcp/ mr-derivs/data/web-opcoes/
           if git diff --staged --quiet; then
             echo "sem mudança em cotahist_status.json / data/web"
             exit 0
