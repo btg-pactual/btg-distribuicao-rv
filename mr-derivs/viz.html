@@ -378,6 +378,21 @@
     <section class="sugestao" id="posicao" hidden>
       <h2>Posicionamento da curva</h2>
       <div class="kpi" id="posicaoKpi"></div>
+      <div class="tbl-wrap" id="gregasWrap" hidden>
+        <h2>Gregas de uma opção · último pregão</h2>
+        <table class="pct" id="tblGregas">
+          <thead>
+            <tr>
+              <th>Ponto</th>
+              <th>Delta</th>
+              <th>Gama / 1%</th>
+              <th>Vega / vol</th>
+              <th>Theta / DU</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
       <p class="nums" id="posicaoTermo"></p>
       <p class="nums" id="posicaoNota"></p>
       <div id="chartDelta" class="chart" hidden></div>
@@ -729,8 +744,10 @@
       const nota = document.getElementById("posicaoNota");
       const chart = document.getElementById("chartSuperficie");
       if (!box) return;
-      if (!series.length) {
+        if (!series.length) {
         box.hidden = true;
+        const gregas = document.getElementById("gregasWrap");
+        if (gregas) gregas.hidden = true;
         if (window.Plotly) {
           Plotly.purge("chartDelta");
           Plotly.purge("chartSuperficie");
@@ -775,16 +792,112 @@
 
       const vivas = curvas.filter(c => c.viva && Number(c.last.sigma_atm) > 0 && Number(c.last.biz_days) > 0)
         .sort((a, b) => Number(a.last.biz_days) - Number(b.last.biz_days));
-      nota.textContent = "O número verde é o percentil da leitura dentro da janela do gráfico. Erro quadrático é o desvio típico da curva contra os strikes, em pontos de vol, com mais peso no strike que negociou mais. " + (MODELO === "pcp" ? "O futuro da vol sai da paridade call/put: carrego positivo deixa o futuro abaixo do spot crescido na Selic." : "O futuro da vol é o spot crescido na taxa de juros, com carrego q igual a zero.") + " Risk reversal é a vol da call de 25 delta menos a vol da put de 25 delta. Negativo quer dizer put mais cara. Butterfly é a média das duas asas menos a ATM. A curva em delta é o prazo selecionado: à esquerda a asa da put, à direita a da call, e a linha é a parábola. Os pontos são os strikes que entraram no ajuste do último pregão, quando o cálculo já os gravou. A superfície junta os vencimentos vivos. Sem esses strikes, a malha fica de 80% a 120% do futuro.";
+      nota.textContent = "O número verde é o percentil da leitura dentro da janela do gráfico. Erro quadrático é o desvio típico da curva contra os strikes, em pontos de vol, com mais peso no strike que negociou mais. " + (MODELO === "pcp" ? "O futuro da vol sai da paridade call/put: carrego positivo deixa o futuro abaixo do spot crescido na Selic." : "O futuro da vol é o spot crescido na taxa de juros, com carrego q igual a zero.") + " Risk reversal é a vol da call de 25 delta menos a vol da put de 25 delta. Negativo quer dizer put mais cara. Butterfly é a média das duas asas menos a ATM. A curva em delta é o prazo selecionado: à esquerda a asa da put, à direita a da call, e a linha é a parábola. Os pontos são os strikes que entraram no ajuste do último pregão, quando o cálculo já os gravou. A superfície junta os vencimentos vivos. Sem esses strikes, a malha fica de 80% a 120% do futuro. Gama é quantos pontos a delta anda se o papel anda 1%. Vega é o real por 1 ponto de vol, numa opção. Theta é o real por dia útil de quem está comprado. Vender inverte o sinal da vega e do theta.";
       const prazoSel = document.getElementById("prazo").value;
-      desenharCurvaDelta(last, curvas.find(c => c.du === prazoSel));
+      const curvaSel = curvas.find(c => c.du === prazoSel);
+      renderGregas(last, curvaSel);
+      desenharCurvaDelta(last, curvaSel);
       desenharSuperficie(vivas, chart);
+    }
+
+    function futuroDoAjuste(last, curva) {
+      const S = Number(last && last.underlying_price);
+      const T = Number(last && last.biz_days) / 252;
+      const fs = strikesDaCurva(curva).map(s => s.k / s.m).filter(f => f > 0).sort((a, b) => a - b);
+      if (!(S > 0) || !(T > 0) || !fs.length) return null;
+      const F = fs[Math.floor((fs.length - 1) / 2)];
+      const carry = Number(last.carry_aa);
+      const q = Number.isFinite(carry) && carry > -0.999 ? Math.log(1 + carry) : 0;
+      return { S, F, T, q, r: q + Math.log(F / S) / T };
+    }
+
+    function gregasOpcao(lado, S, K, T, r, q, sig) {
+      if (!(S > 0) || !(K > 0) || !(T > 0) || !(sig > 0)) return null;
+      const sqrtT = Math.sqrt(T);
+      const dfq = Math.exp(-q * T);
+      const dfr = Math.exp(-r * T);
+      const d1 = (Math.log(S / K) + (r - q + 0.5 * sig * sig) * T) / (sig * sqrtT);
+      const d2 = d1 - sig * sqrtT;
+      const nd1 = Math.exp(-0.5 * d1 * d1) / Math.sqrt(2 * Math.PI);
+      const call = lado !== "put";
+      const delta = call ? dfq * cdfNormal(d1) : dfq * (cdfNormal(d1) - 1);
+      const gamma = dfq * nd1 / (S * sig * sqrtT);
+      const decay = -S * dfq * nd1 * sig / (2 * sqrtT);
+      const thetaY = call
+        ? decay - r * K * dfr * cdfNormal(d2) + q * S * dfq * cdfNormal(d1)
+        : decay + r * K * dfr * cdfNormal(-d2) - q * S * dfq * cdfNormal(-d1);
+      return { delta, gamma1: gamma * S * 0.01, vega: S * dfq * nd1 * sqrtT * 0.01, theta: thetaY / 252 };
+    }
+
+    function renderGregas(last, curva) {
+      const wrap = document.getElementById("gregasWrap");
+      const body = document.querySelector("#tblGregas tbody");
+      if (!wrap || !body) return;
+      const base = futuroDoAjuste(last, curva);
+      const atm = Number(last && last.sigma_atm);
+      if (!base || !(atm > 0)) {
+        wrap.hidden = true;
+        body.innerHTML = "";
+        return;
+      }
+      const dfq = Math.exp(-base.q * base.T);
+      const achar = (alvoCall) => {
+        let sn = 0;
+        let achado = null;
+        for (let i = 0; i < 20; i++) {
+          const iv = ivPeloSn(atm, last.skew, last.smile, sn);
+          if (!(iv > 0)) return null;
+          const K = base.F * Math.exp(sn * atm * Math.sqrt(base.T));
+          const g = gregasOpcao("call", base.S, K, base.T, base.r, base.q, iv);
+          if (!g) return null;
+          achado = { sn, iv, K };
+          const err = g.delta - alvoCall;
+          if (Math.abs(err) < 0.0015) return achado;
+          const sn2 = sn + 0.02;
+          const iv2 = ivPeloSn(atm, last.skew, last.smile, sn2);
+          if (!(iv2 > 0)) return achado;
+          const K2 = base.F * Math.exp(sn2 * atm * Math.sqrt(base.T));
+          const g2 = gregasOpcao("call", base.S, K2, base.T, base.r, base.q, iv2);
+          const deriv = g2 && (g2.delta - g.delta) / 0.02;
+          if (!deriv) return achado;
+          sn -= err / deriv;
+          if (sn < -2.2 || sn > 2.2) return achado;
+        }
+        return achado;
+      };
+      const linhas = [
+        ["ATM", "call", { sn: 0 }],
+        ["Call 25Δ", "call", achar(0.25)],
+        ["Put 25Δ", "put", achar(1 - 0.25 / dfq)],
+        ["Call 10Δ", "call", achar(0.10)],
+        ["Put 10Δ", "put", achar(1 - 0.10 / dfq)]
+      ];
+      const fmtD = x => (x * 100).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      const fmtG = x => x.toLocaleString("pt-BR", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+      const fmtRs = x => x.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 3, maximumFractionDigits: 3 });
+      const rows = linhas.map(([nome, lado, alvo]) => {
+        if (!alvo) return "";
+        const iv = alvo.iv || ivPeloSn(atm, last.skew, last.smile, alvo.sn);
+        if (iv == null) return "";
+        const K = alvo.K || base.F * Math.exp(alvo.sn * atm * Math.sqrt(base.T));
+        const g = gregasOpcao(lado, base.S, K, base.T, base.r, base.q, iv);
+        if (!g) return "";
+        return `<tr><td>${nome}</td><td>${fmtD(g.delta)}</td><td>${fmtG(g.gamma1)}</td><td>${fmtRs(g.vega)}</td><td>${fmtRs(g.theta)}</td></tr>`;
+      }).join("");
+      if (!rows) {
+        wrap.hidden = true;
+        body.innerHTML = "";
+        return;
+      }
+      body.innerHTML = rows;
+      wrap.hidden = false;
     }
 
     function strikesDaCurva(curva) {
       const bruto = curva && curva.strikes;
       const lista = Array.isArray(bruto) ? bruto : (bruto && bruto.iv != null ? [bruto] : []);
       return lista.map(s => ({
+        k: Number(s.k),
         m: Number(s.m),
         iv: Number(s.iv),
         lado: s.lado === "put" ? "put" : "call"
@@ -867,19 +980,25 @@
       }];
       const strikes = strikesDaCurva(curva);
       ["call", "put"].forEach(lado => {
+        const baseG = futuroDoAjuste(last, curva);
         const pts = strikes.map(s => {
           const d = deltaCallDe(s.m, s.iv, du);
-          return d == null ? null : { d: Math.round(d * 1000) / 10, iv: Math.round(s.iv * 10000) / 100, m: s.m };
+          if (d == null) return null;
+          const g = baseG && s.k > 0 ? gregasOpcao(lado, baseG.S, s.k, baseG.T, baseG.r, baseG.q, s.iv) : null;
+          const extra = g
+            ? `\nΔ ${(g.delta * 100).toFixed(1)} · gama ${g.gamma1.toFixed(3)} · vega ${g.vega.toFixed(3)} · theta ${g.theta.toFixed(3)}`
+            : "";
+          return { d: Math.round(d * 1000) / 10, iv: Math.round(s.iv * 10000) / 100, m: s.m, extra };
         }).filter(Boolean);
         if (!pts.length) return;
         traces.push({
           x: pts.map(p => p.d),
           y: pts.map(p => p.iv),
-          text: pts.map(p => "K/F " + Math.round(p.m * 1000) / 10),
+          text: pts.map(p => "K/F " + Math.round(p.m * 1000) / 10 + p.extra),
           type: "scatter",
           mode: "markers",
           name: lado === "put" ? "Put" : "Call",
-          hovertemplate: "%{text}<br>delta %{x:.1f}<br>IV %{y:.2f}%<extra>" + (lado === "put" ? "Put" : "Call") + "</extra>",
+          hovertemplate: "%{text}<br>delta call %{x:.1f}<br>IV %{y:.2f}%<extra>" + (lado === "put" ? "Put" : "Call") + "</extra>",
           marker: { color: lado === "put" ? "#4ade80" : "#e5e7eb", size: 7, line: { color: "#0f1c2e", width: 0.5 } }
         });
       });
