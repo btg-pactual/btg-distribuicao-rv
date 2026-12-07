@@ -691,7 +691,17 @@
           line: { color: "#fbbf24" }
         });
       }
-      Plotly.newPlot("chartVol", volTraces, { ...plotLayout, title: "Vol ATM" }, { responsive: true });
+      if (series.some(r => r.vol_realizada_fwd != null)) {
+        volTraces.push({
+          x: dates, y: series.map(r => r.vol_realizada_fwd), name: "Forward", type: "scatter", mode: "lines",
+          line: { color: "#2dd4bf" }
+        });
+      }
+      Plotly.newPlot("chartVol", volTraces, {
+        ...plotLayout,
+        title: "Vol ATM",
+        yaxis: { ...plotLayout.yaxis, type: "linear" }
+      }, { responsive: true });
       Plotly.newPlot("chartSkew", [
         { x: dates, y: series.map(r => r.skew), name: "Skew", type: "scatter", mode: "lines", line: { color: "#a78bfa" } },
         { x: dates, y: series.map(r => r.smile), name: "Smile", type: "scatter", mode: "lines", yaxis: "y2", line: { color: "#f472b6" } }
