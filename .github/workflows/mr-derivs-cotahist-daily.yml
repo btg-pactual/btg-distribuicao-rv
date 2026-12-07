@@ -22,6 +22,15 @@ on:
         options:
           - "true"
           - "false"
+      carrego:
+        description: "Serie a publicar. No horario das 19h publica as duas."
+        required: false
+        default: "juros"
+        type: choice
+        options:
+          - "juros"
+          - "pcp"
+          - "ambos"
 
 permissions:
   contents: write
@@ -97,11 +106,33 @@ jobs:
           MR_DERIVS_WEB_DIAS: "365"
         run: |
           set -euo pipefail
-          Rscript mr-derivs/jobs/export_iv_web.R "${{ github.workspace }}/mr-derivs/.rb3_cache" 365
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            modo=ambos
+          else
+            modo="${{ github.event.inputs.carrego }}"
+            if [ -z "$modo" ]; then modo=juros; fi
+          fi
+          case "$modo" in
+            juros|pcp|ambos) ;;
+            *) modo=juros ;;
+          esac
+          publicar() {
+            echo "publica carrego $1"
+            MR_DERIVS_CARREGO="$1" Rscript mr-derivs/jobs/export_iv_web.R "${{ github.workspace }}/mr-derivs/.rb3_cache" 365
+          }
+          if [ "$modo" = "juros" ] || [ "$modo" = "ambos" ]; then
+            publicar juros
+          fi
+          if [ "$modo" = "pcp" ] || [ "$modo" = "ambos" ]; then
+            publicar pcp
+          fi
           if [ -f mr-derivs/jobs/export_quant_web.R ]; then
             Rscript mr-derivs/jobs/export_quant_web.R "${{ github.workspace }}/mr-derivs/.rb3_cache" 365
           else
             echo "export_quant_web.R ausente neste commit; publica so a serie de IV"
+          fi
+          if [ -f mr-derivs/jobs/export_opcoes_web.R ]; then
+            Rscript mr-derivs/jobs/export_opcoes_web.R "${{ github.workspace }}/mr-derivs/.rb3_cache" 365 || echo "busca de opcoes nao publicada"
           fi
 
       - name: Commit status JSON
@@ -109,7 +140,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add mr-derivs/data/cotahist_status.json mr-derivs/data/web/
+          git add mr-derivs/data/cotahist_status.json mr-derivs/data/web/ mr-derivs/data/web-pcp/ mr-derivs/data/web-opcoes/
           if git diff --staged --quiet; then
             echo "sem mudança em cotahist_status.json / data/web"
             exit 0

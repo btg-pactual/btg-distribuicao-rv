@@ -37,7 +37,11 @@ tickers <- if (nzchar(tickers_env)) {
   TICKERS_SEED_24M
 }
 
-out_dir <- file.path(job_root, "data", "web")
+carrego_modo <- Sys.getenv("MR_DERIVS_CARREGO", unset = "juros")
+if (!carrego_modo %in% c("juros", "pcp")) carrego_modo <- "juros"
+pasta_web <- if (identical(carrego_modo, "pcp")) "web-pcp" else "web"
+
+out_dir <- file.path(job_root, "data", pasta_web)
 if (!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 periodo_inicio <- Sys.Date() - dias
@@ -51,7 +55,7 @@ serialize_series <- function(fvol_ts) {
     c(
       "refdate", "underlying_price", "sigma_atm", "vol_mm", "skew", "smile", "vol_realizada",
       "vol_realizada_fwd", "premio_iv", "pct_vol", "pct_skew", "pct_smile",
-      "carry_aa", "biz_days", "maturity_date", "n_points", "r2"
+      "carry_aa", "biz_days", "maturity_date", "n_points", "r2", "erro_quad"
     ),
     names(fvol_ts)
   )
@@ -69,6 +73,26 @@ serialize_series <- function(fvol_ts) {
     return(lapply(seq_len(nrow(out)), function(i) as.list(out[i, , drop = FALSE])))
   }
   out
+}
+
+strikes_do_fit <- function(fvol) {
+  if (is.null(fvol) || !nrow(fvol) || !"fit_data" %in% names(fvol)) return(list())
+  fd <- fvol$fit_data[[nrow(fvol)]]
+  if (is.null(fd) || !is.data.frame(fd) || !nrow(fd)) return(list())
+  preciso <- c("strike_price", "impvol", "forward", "type")
+  if (!all(preciso %in% names(fd))) return(list())
+  ok <- is.finite(fd$strike_price) & is.finite(fd$impvol) & fd$impvol > 0 &
+    is.finite(fd$forward) & fd$forward > 0
+  fd <- fd[ok, , drop = FALSE]
+  if (!nrow(fd)) return(list())
+  lapply(seq_len(nrow(fd)), function(i) {
+    list(
+      k = round(as.numeric(fd$strike_price[i]), 4),
+      iv = round(as.numeric(fd$impvol[i]), 6),
+      m = round(as.numeric(fd$strike_price[i]) / as.numeric(fd$forward[i]), 4),
+      lado = if (identical(as.character(fd$type[i]), "put")) "put" else "call"
+    )
+  })
 }
 
 enrich_fvol_for_web <- function(fvol) {
@@ -91,6 +115,7 @@ sanitize_meta <- function(meta) {
 
 manifest <- list(
   atualizado_em = format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z", tz = "America/Sao_Paulo"),
+  carrego = carrego_modo,
   periodo_dias = dias,
   periodo_inicio = format(periodo_inicio, "%Y-%m-%d"),
   tickers = list(),
@@ -98,7 +123,7 @@ manifest <- list(
 )
 
 job_log("=== EXPORT IV WEB ===")
-job_log("Cache: ", cache_dir, " | dias UI: ", dias, " | tickers: ", length(tickers))
+job_log("Cache: ", cache_dir, " | dias UI: ", dias, " | carrego: ", carrego_modo, " | pasta: ", pasta_web, " | tickers: ", length(tickers))
 
 PRAZOS_DU <- c(`1` = 21L, `2` = 42L, `3` = 63L)
 
@@ -111,6 +136,7 @@ exportar_prazo <- function(tk, pref, du) {
     periodo_fim = Sys.Date(),
     data_inicio = data_inicio,
     du_alvo = du,
+    carrego = carrego_modo,
     atualizar_cache = FALSE,
     retorno_leve = TRUE,
     salvar_png = FALSE,
@@ -118,6 +144,7 @@ exportar_prazo <- function(tk, pref, du) {
     somente_dados = TRUE,
     out_dir = file.path(job_root, "outputs_iv")
   )
+  strikes <- strikes_do_fit(res$fvol)
   fvol <- enrich_fvol_for_web(res$fvol)
   ser <- serialize_series(fvol)
   bounds <- if (length(ser)) {
@@ -130,7 +157,8 @@ exportar_prazo <- function(tk, pref, du) {
     meses = as.integer(names(PRAZOS_DU)[match(du, PRAZOS_DU)]),
     bounds = bounds,
     meta_datas = sanitize_meta(res$meta_datas),
-    series = ser
+    series = ser,
+    strikes = strikes
   )
 }
 

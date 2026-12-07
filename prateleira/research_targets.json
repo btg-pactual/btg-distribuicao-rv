@@ -30,10 +30,12 @@
   "AXIA3": {
     "ticker": "AXIA3",
     "url": "https://content.btgpactual.com/research/ativo/AXIA3",
-    "price": 50.67,
+    "price": 50.97,
     "last_trade": "2026-11-27T22:27:53",
+    "rec_error": "HTTP Error 403: Forbidden",
+    "info_error": "HTTP Error 403: Forbidden",
     "sector": "Serviços Básicos",
-    "company": "Axia Energia",
+    "company": "AXIA3",
     "rec": "COMPRA",
     "rec_lbl": "Compra",
     "rec_cls": "buy",
@@ -45,7 +47,7 @@
       "Em 2028, ficou em 23–56%, com preço subindo para R$200–240/MWh, de R$190–230/MWh. Em transmissão, a troca de ativos com a Alupar levará a Axia a 100% da TNE, ativo com RAP de R$588 mi, em troca de 49% da STN, com RAP de R$170 mi, mais…"
     ],
     "summary_date": "2026-11-27 16:55:50.103179+00:00",
-    "upside": 63.8050128281034
+    "upside": 62.84088679615461
   },
   "WEGE3": {
     "ticker": "WEGE3",
@@ -161,7 +163,7 @@
     "price": 40.46,
     "last_trade": "2026-12-07T16:30:12",
     "sector": "Financeiro",
-    "company": "Itaú Unibanco",
+    "company": "ITUB4",
     "rec": "COMPRA",
     "rec_lbl": "Compra",
     "rec_cls": "buy",
@@ -181,7 +183,7 @@
     "price": 42.5,
     "last_trade": "2026-12-07T16:30:19",
     "sector": "Petróleo & Gás",
-    "company": "Petrobras",
+    "company": "PETR4",
     "rec": "COMPRA",
     "rec_lbl": "Compra",
     "rec_cls": "buy",
@@ -221,7 +223,7 @@
     "price": 108.75,
     "last_trade": "2026-12-07T16:30:06",
     "sector": "Aéreas",
-    "company": "Embraer",
+    "company": "EMBJ3",
     "rec": "COMPRA",
     "rec_lbl": "Compra",
     "rec_cls": "buy",
@@ -378,10 +380,12 @@
   "BOVA11": {
     "ticker": "BOVA11",
     "url": "https://content.btgpactual.com/research/ativo/BOVA11",
-    "price": 174.01,
+    "price": 175.97,
     "last_trade": "2026-11-27T22:38:37",
-    "sector": "Fundos de Índice",
-    "company": "Ishares Ibovespa Fundo de Índice"
+    "rec_error": "HTTP Error 403: Forbidden",
+    "info_error": "HTTP Error 403: Forbidden",
+    "sector": "Índice (ETF)",
+    "company": "iShares Ibovespa"
   },
   "BBDC4": {
     "ticker": "BBDC4",
@@ -409,7 +413,7 @@
     "price": 51.45,
     "last_trade": "2026-12-07T16:30:04",
     "sector": "Papel & Celulose",
-    "company": "SUZANO",
+    "company": "Suzano",
     "rec": "COMPRA",
     "rec_lbl": "Compra",
     "rec_cls": "buy",
@@ -442,8 +446,10 @@
   "EQTL3": {
     "ticker": "EQTL3",
     "url": "https://content.btgpactual.com/research/ativo/EQTL3",
-    "price": 38.46,
+    "price": 38.85,
     "last_trade": "2026-11-27T22:30:55",
+    "rec_error": "HTTP Error 403: Forbidden",
+    "info_error": "HTTP Error 403: Forbidden",
     "sector": "Serviços Básicos",
     "company": "Equatorial",
     "rec": "COMPRA",
@@ -457,7 +463,7 @@
       "No campo regulatório, a companhia segue exposta à revisão de perdas não técnicas e inadimplência: na proposta da ANEEL, a Equatorial PA aparece com R$639,657 mi em perdas não técnicas regulatórias e 31,88%, além de R$311,634 mi em…"
     ],
     "summary_date": "2026-11-27 18:01:23.461530+00:00",
-    "upside": 79.40717628705147
+    "upside": 77.60617760617761
   },
   "VBBR3": {
     "ticker": "VBBR3",
@@ -574,8 +580,10 @@
   "GGBR4": {
     "ticker": "GGBR4",
     "url": "https://content.btgpactual.com/research/ativo/GGBR4",
-    "price": 26.65,
+    "price": 26.29,
     "last_trade": "2026-11-30T18:29:23",
+    "rec_error": "HTTP Error 403: Forbidden",
+    "info_error": "HTTP Error 403: Forbidden",
     "sector": "Mineração & Siderurgia",
     "company": "Gerdau",
     "rec": "COMPRA",
@@ -589,7 +597,7 @@
       "10%–15% das vendas no país já estariam expostas a essa frente. No Brasil, o ambiente segue mais fraco, com pressão de importados e paridade negativa, parcialmente compensados por reestruturação industrial, minério de Miguel Burnier e…"
     ],
     "summary_date": "2026-11-18 11:03:35.272546+00:00",
-    "upside": 23.827392120075054
+    "upside": 25.52301255230125
   },
   "AMZO34": {
     "ticker": "AMZO34",
@@ -733,7 +741,7 @@
     "price": 72.7,
     "last_trade": "2026-12-07T16:30:20",
     "sector": "Consumo não Discricionário",
-    "company": "JBS",
+    "company": "JBSS32",
     "rec": "COMPRA",
     "rec_lbl": "Compra",
     "rec_cls": "buy",
@@ -750,18 +758,22 @@
   "IBOB11": {
     "ticker": "IBOB11",
     "url": "https://content.btgpactual.com/research/ativo/IBOB11",
-    "price": 146.85,
+    "price": 147.17,
     "last_trade": "2026-11-30T18:02:34",
+    "rec_error": "HTTP Error 403: Forbidden",
+    "info_error": "HTTP Error 403: Forbidden",
     "sector": "Fundos de Índice",
-    "company": "BTG PACTUAL B3 IBOVESPA FUNDO DE ÍNDICE"
+    "company": "IBOB11"
   },
   "SPXB11": {
     "ticker": "SPXB11",
     "url": "https://content.btgpactual.com/research/ativo/SPXB11",
-    "price": 18.07,
+    "price": 18.03,
     "last_trade": "2026-11-30T18:28:40",
+    "rec_error": "HTTP Error 403: Forbidden",
+    "info_error": "HTTP Error 403: Forbidden",
     "sector": "Fundos de Índice",
-    "company": "BTG PACTUAL S&P 500 FUNDO DE ÍNDICE"
+    "company": "SPXB11"
   },
   "GOLB11": {
     "ticker": "GOLB11",
@@ -769,7 +781,7 @@
     "price": 96.47,
     "last_trade": "2026-12-07T16:25:31",
     "sector": "Fundos de Índice",
-    "company": "BTG PACTUAL FUTURO DE OURO B3 FUNDO DE ÍNDICE"
+    "company": "GOLB11"
   },
   "MOTV3": {
     "ticker": "MOTV3",
@@ -794,10 +806,12 @@
   "RDOR3": {
     "ticker": "RDOR3",
     "url": "https://content.btgpactual.com/research/ativo/RDOR3",
-    "price": 39.53,
+    "price": 39.93,
     "last_trade": "2026-11-30T18:29:24",
+    "rec_error": "HTTP Error 403: Forbidden",
+    "info_error": "HTTP Error 403: Forbidden",
     "sector": "Saúde",
-    "company": "Rede D'or",
+    "company": "Rede D'Or",
     "rec": "COMPRA",
     "rec_lbl": "Compra",
     "rec_cls": "buy",
@@ -809,15 +823,17 @@
       "Na SulAmérica, a receita subiu 5% a/a, para R$8,85 bi, com 64 mil adições líquidas, base de 3,23 mi beneficiários, sinistralidade de 77,7%, melhora de 240 bps, e EBITDA ajustado de R$1,08 bi, +6% a/a, ainda 6% abaixo da projeção por…"
     ],
     "summary_date": "2026-11-23 11:36:29.871906+00:00",
-    "upside": 31.545661522893997
+    "upside": 30.227898822940148
   },
   "DOLB11": {
     "ticker": "DOLB11",
     "url": "https://content.btgpactual.com/research/ativo/DOLB11",
-    "price": 106.4,
+    "price": 106.26,
     "last_trade": "2026-11-30T18:22:56",
-    "sector": "Fundos de Índice",
-    "company": "BTG PACTUAL REFERENCE S&P/B3 CAMBIAL FUNDO DE ÍNDICE"
+    "rec_error": "HTTP Error 403: Forbidden",
+    "info_error": "HTTP Error 403: Forbidden",
+    "sector": "Câmbio / Dólar (ETF)",
+    "company": "Dólar"
   },
   "T1TW34": {
     "ticker": "T1TW34",
@@ -866,8 +882,10 @@
   "FLRY3": {
     "ticker": "FLRY3",
     "url": "https://content.btgpactual.com/research/ativo/FLRY3",
-    "price": 23.98,
+    "price": 24.08,
     "last_trade": "2026-11-30T18:29:22",
+    "rec_error": "HTTP Error 403: Forbidden",
+    "info_error": "HTTP Error 403: Forbidden",
     "sector": "Saúde",
     "company": "Fleury",
     "rec": "NEUTRO",
@@ -881,14 +899,16 @@
       "Na geração de caixa, o fluxo operacional atingiu R$799 mi, o capex caiu 18,4% a/a para R$102,8 mi, o caixa ficou em R$3,2 bi e a dívida líquida recuou para R$2,3 bi, com alavancagem confortável de 1,0x mesmo após R$289,1 mi em…"
     ],
     "summary_date": "2026-11-23 11:36:24.881335+00:00",
-    "upside": -24.93744787322769
+    "upside": -25.249169435215947
   },
   "ENEV3": {
     "ticker": "ENEV3",
     "url": "https://content.btgpactual.com/research/ativo/ENEV3",
-    "price": 29.84,
+    "price": 29.92,
     "last_trade": "2026-11-30T18:29:25",
-    "sector": "Serviços Básicos",
+    "rec_error": "HTTP Error 403: Forbidden",
+    "info_error": "HTTP Error 403: Forbidden",
+    "sector": "Energia",
     "company": "Eneva",
     "rec": "COMPRA",
     "rec_lbl": "Compra",
@@ -901,12 +921,12 @@
       "Os principais pontos fracos foram Jaguatirica, com EBITDA de R$44 mi por indisponibilidade ligada à manutenção, e Parnaíba, com R$273 mi, abaixo do esperado por margem fixa ligeiramente menor e margem variável negativa."
     ],
     "summary_date": "2026-11-26 10:57:35.998430+00:00",
-    "upside": 20.64343163538873
+    "upside": 20.320855614973254
   },
   "NASD11": {
     "ticker": "NASD11",
     "url": "https://content.btgpactual.com/research/ativo/NASD11",
-    "price": 21.09,
+    "price": 21.0,
     "last_trade": "2026-11-30T18:29:26",
     "sector": "Fundos de Índice",
     "company": "TREND ETF NASDAQ 100 FDO. INV. ÍNDICE. INV. EXT."
