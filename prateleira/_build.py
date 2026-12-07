@@ -72,22 +72,6 @@ def _cf_beacon() -> str:
 # href relativo à pasta prateleira (./ops/...).
 OVERVIEW_OPS: list[dict] = [
     {
-        "title": "Smart Up · DOLB11",
-        "blurb": (
-            "Piso de +10% na put de 110%. De 110% até 137%, a alta acima da put é dobrada (2×). "
-            "Ganho máximo de +63,98%. Se a barreira for atingida, volta ao piso."
-        ),
-        "href": "./ops/smart-up-dolb11-ki137-25meses/index.html",
-    },
-    {
-        "title": "Smart Hedge · ENEV3",
-        "blurb": (
-            "Smart Hedge sobre Eneva, 12 meses. Piso de 0% na put de 100%. "
-            "Até a barreira de 152,14%, acompanha o ativo. Se a barreira for atingida, o retorno fica em +10%."
-        ),
-        "href": "./ops/smart-hedge-enev3-put100-12meses/index.html",
-    },
-    {
         "title": "Smart Coupon · ANTH34",
         "blurb": (
             "ANTH34 é o BDR da Anthropic, a empresa do Claude, que estreou na Nasdaq em 19/11. "
@@ -434,6 +418,12 @@ SECTOR_FALLBACK = {
     "VBBR3": "Energia",
     "BBAS3": "Financeiro",
     "ABEV3": "Bebidas",
+    "C2RW34": "Tecnologia (BDR)",
+    "SMFT3": "Consumo",
+    "BBDC4": "Financeiro",
+    "CYRE3": "Construção",
+    "TOTS3": "Tecnologia",
+    "ITUB4": "Financeiro",
 }
 COMPANY_FALLBACK = {
     "SPCX34": "SPDR S&P 500",
@@ -482,6 +472,12 @@ COMPANY_FALLBACK = {
     "ANTH34": "Anthropic",
     "BBAS3": "Banco do Brasil",
     "ABEV3": "Ambev",
+    "C2RW34": "CoreWeave",
+    "SMFT3": "Smart Fit",
+    "BBDC4": "Bradesco",
+    "CYRE3": "Cyrela",
+    "TOTS3": "Totvs",
+    "ITUB4": "Itaú Unibanco",
 }
 
 
@@ -3806,6 +3802,20 @@ def patch_root_index():
     idx.write_text(text, encoding="utf-8")
 
 
+def _pull_anth_coupon(week) -> None:
+    """ANTH34 com put = call acima do par entra como Smart Coupon, mesmo se a aba disser Smart Hedge."""
+    kept = []
+    coupon = list(week.SMART_COUPON)
+    for row in week.SMART:
+        ticker, fixing, put, call, ki, _bid = row
+        if ticker == "ANTH34" and put == call and put > 100:
+            coupon.append((ticker, fixing, put, call, ki))
+        else:
+            kept.append(row)
+    week.SMART = kept
+    week.SMART_COUPON = coupon
+
+
 def main():
     global REF, WEEK_MOVES
     ROOT.mkdir(parents=True, exist_ok=True)
@@ -3841,17 +3851,9 @@ def main():
         if week:
             REF = week.ref
             soc_rows = week.SOC
-            smart_rows = []
-            smart_coupon_rows = list(week.SMART_COUPON)
-            # Na aba 30.11 as ANTH34 estão em Smart Hedge, mas put = call acima do par: é Smart Coupon.
-            for row in week.SMART:
-                ticker, fixing, put, call, ki, _bid = row
-                if ticker == "ANTH34" and put == call and put > 100:
-                    smart_coupon_rows.append((ticker, fixing, put, call, ki))
-                else:
-                    smart_rows.append(row)
-            week.SMART = smart_rows
-            week.SMART_COUPON = smart_coupon_rows
+            _pull_anth_coupon(week)
+            smart_rows = week.SMART
+            smart_coupon_rows = week.SMART_COUPON
             acel_rows = week.ACEL_KO
             acel_dyn_rows = week.ACEL_DYN
             triplo_rows = week.TRIPLO
@@ -3891,6 +3893,7 @@ def main():
             try:
                 prev = load_previous_week()
                 if prev:
+                    _pull_anth_coupon(prev)
                     WEEK_MOVES = week_moves(week, prev)
                     text += "\n" + moves_summary(WEEK_MOVES)
                     print(

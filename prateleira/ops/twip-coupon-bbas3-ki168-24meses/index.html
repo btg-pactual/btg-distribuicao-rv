@@ -137,7 +137,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-bottom:14px}
     <h2>Research BTG</h2>
     <a class="research-link" href="https://content.btgpactual.com/research/ativo/BBAS3" target="_blank" rel="noopener">Abrir BBAS3 no Research <span class="arrow" aria-hidden="true">→</span></a>
   </div>
-  <div class="research-grid"><div><div class="lbl">Preço atual</div><div class="val ">R$ 16,89</div></div><div><div class="lbl">Recomendação</div><div class="val hold">Neutro</div></div><div><div class="lbl">Preço-alvo</div><div class="val ">R$ 16,00</div></div><div><div class="lbl">Potencial</div><div class="val sell">-5,27%</div></div></div><p class="research-note">Spot do fechamento anterior (30/11/2026) · preço-alvo atualizado em 16/11/2026 · atualizado às 18h30 · fonte Research BTG.</p><div class="research-actions"><button type="button" class="research-btn" id="btnResearchTarget">Ver preço-alvo no gráfico</button></div>
+  <div class="research-grid"><div><div class="lbl">Preço atual</div><div class="val ">R$ 15,45</div></div><div><div class="lbl">Recomendação</div><div class="val hold">Neutro</div></div><div><div class="lbl">Preço-alvo</div><div class="val ">R$ 16,00</div></div><div><div class="lbl">Potencial</div><div class="val buy">+3,56%</div></div></div><p class="research-note">Spot do fechamento anterior (07/12/2026) · preço-alvo atualizado em 04/12/2026 · atualizado às 18h30 · fonte Research BTG.</p><div class="research-actions"><button type="button" class="research-btn" id="btnResearchTarget">Ver preço-alvo no gráfico</button></div>
 </section>
 
 
@@ -152,12 +152,12 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-bottom:14px}
           <table class="struct-table">
             <thead><tr><th></th><th>R$</th><th>vs spot</th></tr></thead>
             <tbody>
-              <tr><td>Máximo</td><td><strong>27,81</strong></td><td>+64,7%</td></tr>
-              <tr><td>Mínimo</td><td><strong>14,02</strong></td><td>-17,0%</td></tr>
+              <tr><td>Máximo</td><td><strong>27,81</strong></td><td>+80,0%</td></tr>
+              <tr><td>Mínimo</td><td><strong>14,02</strong></td><td>-9,3%</td></tr>
             </tbody>
           </table>
           <p class="legend-note">
-            Máx./mín. dos últimos ~12 meses (até a ref. 30/11/2026).
+            Máx./mín. dos últimos ~12 meses (até a ref. 07/12/2026).
             Fonte: Yahoo Finance BBAS3.SA.
           </p>
         </div>
@@ -217,8 +217,8 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-bottom:14px}
 
 <section class="speech-box insights-box">
   <h2>Insights Research BTG</h2>
-  <ul class="research-bullets"><li>O Banco do Brasil reportou 3T26 muito fraco, com lucro líquido ajustado de R$1,27 bi, ROE de 2,8% e LAIR negativo em R$1,0 bi, sustentado apenas por benefício fiscal de R$3,1 bi.</li><li>A receita ficou 7% abaixo do esperado e as provisões, 20% acima. A deterioração concentrou-se no agronegócio, com nova inadimplência de R$14,7 bi, NPL acima de 90 dias em 6,92% e pontualidade de pagamentos caindo de ~80% até agosto para…</li><li>O patrimônio tangível recuou para R$73,9 bi, só 40% do patrimônio líquido. A administração discute converter até ~R$14 bi em créditos presumidos, com potencial alívio de ~120 bps no capital em 2027, mas dependente de prejuízo fiscal e…</li></ul>
-  <p class="research-note">Insights BTG · 16/11/2026 · fonte Research BTG.</p>
+  <ul class="research-bullets"><li>O Banco do Brasil reportou 3T26 muito fraco, com lucro líquido ajustado de R$1,27 bi, ROE de 2,8% e LAIR negativo em R$1,0 bi, sustentado apenas por benefício fiscal de R$3,1 bi.</li><li>A receita ficou 7% abaixo do esperado e as provisões, 20% acima, refletindo forte deterioração da carteira agro. A prévia antes do resultado já apontava lucro perto de R$1,9 bi, ROE de ~4% e risco elevado de revisão do guidance, diante…</li><li>O custo do crédito gerencial atingiu R$21,2 bi no trimestre e o CET1 caiu para 10,8%. Após o print, o banco cortou o guidance de lucro ajustado para R$9–11 bi, cerca de ~38% abaixo do consenso no ponto médio, reduziu a projeção de…</li></ul>
+  <p class="research-note">Insights BTG · 04/12/2026 · fonte Research BTG.</p>
 </section>
 
 <p class="footer-alert">
@@ -231,7 +231,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-bottom:14px}
   var X_MIN=-40,X_MAX=83,Y_MIN=-5,Y_MAX=80;
   var PAD={l:48,t:24,r:48,b:24},VW=600,VH=400;
   var PLOT_W=VW-PAD.l-PAD.r,PLOT_H=VH-PAD.t-PAD.b;
-  var RESEARCH_X=-5.2694;
+  var RESEARCH_X=3.5599;
   var C=10.0, KC=0.0, CC=10.0, L=-30.0, H=67.78, PEAK_DN=39.99, PEAK_UP=67.77;
   function structureReturn(x){ if (x <= L) return C; if (x >= H) return CC; return x + Math.max(C - x, 0) + Math.max(KC - x, 0); }
   function regimeFor(x){ if (x <= L || x >= H) return 'Barreira: cupom de +'+C.toFixed(2).replace('.',',')+'%.'; if (x < KC) return 'Cupom mais a queda.'; if (x < C) return 'Cupom de +'+C.toFixed(2).replace('.',',')+'%.'; return 'Acompanha o ativo.'; }

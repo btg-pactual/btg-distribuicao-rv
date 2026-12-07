@@ -170,7 +170,7 @@ body{font-family:var(--font);color:var(--ink);background:var(--bg);min-height:10
     <div class="page-head">
       <div>
         <h1>Estruturas</h1>
-        <p class="sub">Selecione o produto para ver as operações · ref. 30/11/2026</p>
+        <p class="sub">Selecione o produto para ver as operações · ref. 07/12/2026</p>
       </div>
       
     </div>
@@ -179,7 +179,7 @@ body{font-family:var(--font);color:var(--ink);background:var(--bg);min-height:10
   <span class="cat-card-body">
     <span class="cat-card-top">
       <span class="cat-card-title">SOC</span>
-      <span class="cat-card-count">11 operações</span>
+      <span class="cat-card-count">16 operações</span>
     </span>
     <span class="cat-card-blurb">Stock or Coupon: recebe cupom se a barreira não for atingida; senão, entrega o ativo.</span>
   </span>
@@ -188,7 +188,7 @@ body{font-family:var(--font);color:var(--ink);background:var(--bg);min-height:10
   <span class="cat-card-body">
     <span class="cat-card-top">
       <span class="cat-card-title">Smart Hedge</span>
-      <span class="cat-card-count">8 operações</span>
+      <span class="cat-card-count">7 operações</span>
     </span>
     <span class="cat-card-blurb">Proteção com piso na queda e participação 1:1 até a barreira KI.</span>
   </span>
@@ -202,20 +202,11 @@ body{font-family:var(--font);color:var(--ink);background:var(--bg);min-height:10
     <span class="cat-card-blurb">Cupom na queda e também se a barreira for atingida. No meio, acompanha o ativo.</span>
   </span>
 </button>
-<button type="button" class="cat-card" data-target="smart-up" style="--cat:#0B6E4F">
-  <span class="cat-card-body">
-    <span class="cat-card-top">
-      <span class="cat-card-title">Smart Up</span>
-      <span class="cat-card-count">1 operação</span>
-    </span>
-    <span class="cat-card-blurb">Piso na put. Até a barreira a alta é acelerada. Na barreira, volta ao piso.</span>
-  </span>
-</button>
 <button type="button" class="cat-card" data-target="twip" style="--cat:#b8860b">
   <span class="cat-card-body">
     <span class="cat-card-top">
       <span class="cat-card-title">TWIP</span>
-      <span class="cat-card-count">4 operações</span>
+      <span class="cat-card-count">2 operações</span>
     </span>
     <span class="cat-card-blurb">Ganha na alta e na queda moderada. Fora das barreiras, o retorno é zero.</span>
   </span>
@@ -238,11 +229,20 @@ body{font-family:var(--font);color:var(--ink);background:var(--bg);min-height:10
     <span class="cat-card-blurb">2× na alta até a call vendida; se atingir o KO, a call vira pó. Proteção parcial.</span>
   </span>
 </button>
+<button type="button" class="cat-card" data-target="aceleradora-ko-ativo" style="--cat:#1a5f9e">
+  <span class="cat-card-body">
+    <span class="cat-card-top">
+      <span class="cat-card-title">Aceleradora KO com Ativo</span>
+      <span class="cat-card-count">1 operação</span>
+    </span>
+    <span class="cat-card-blurb">2× na alta até o KO; no KO o ganho fica no teto. Na queda, acompanha o ativo.</span>
+  </span>
+</button>
 <button type="button" class="cat-card" data-target="call-ko" style="--cat:#c0392b">
   <span class="cat-card-body">
     <span class="cat-card-top">
       <span class="cat-card-title">Call KO com Rebate</span>
-      <span class="cat-card-count">3 operações</span>
+      <span class="cat-card-count">1 operação</span>
     </span>
     <span class="cat-card-blurb">Call up-and-out: se bater a barreira, recebe rebate; senão, payoff de call.</span>
   </span>
@@ -251,7 +251,7 @@ body{font-family:var(--font);color:var(--ink);background:var(--bg);min-height:10
     
 <section class="cat-section" id="soc" hidden>
   <div class="cat-section-head">
-    <h2>SOC · 11 operações</h2>
+    <h2>SOC · 16 operações</h2>
     <button type="button" class="cat-back" data-back>← Voltar</button>
   </div>
   <ul class="ops">
@@ -262,147 +262,167 @@ body{font-family:var(--font);color:var(--ink);background:var(--bg);min-height:10
       <span class="op-ticker">WEGE3</span>
     </div>
     <p class="op-blurb">Stock or Coupon sobre WEGE3: cupom se a barreira de queda não for atingida; se KO, acompanha o ativo.</p>
-    <div class="op-meta"><span class="pill">Ativo: WEGE3</span> <span class="pill">Prazo: 46dc</span> <span class="pill">Vencimento: 15/01/2027</span> <span class="pill">Strike: 104.05%</span><span class="pill">Compra</span><span class="pill">PA R$ 65,00</span></div>
+    <div class="op-meta"><span class="pill">Ativo: WEGE3</span> <span class="pill">Prazo: 46dc</span> <span class="pill">Vencimento: 22/01/2027</span> <span class="pill">Strike: 104.00%</span><span class="pill">Compra</span><span class="pill">PA R$ 65,00</span></div>
   </a>
 </li>
 <li class="op-block">
-  <a class="op" href="./ops/soc-jbss32-30dc/index.html">
+  <a class="op" href="./ops/soc-jbss32-32dc/index.html">
     <div class="op-top">
       <span class="op-title">SOC JBSS32</span>
       <span class="op-ticker">JBSS32</span>
     </div>
     <p class="op-blurb">Stock or Coupon sobre JBSS32: cupom se a barreira de queda não for atingida; se KO, acompanha o ativo.</p>
-    <div class="op-meta"><span class="pill">Ativo: JBSS32</span> <span class="pill">Prazo: 30dc</span> <span class="pill">Vencimento: 30/12/2026</span> <span class="pill">Strike: 104.00%</span><span class="pill">Compra</span><span class="pill">PA R$ 100,00</span></div>
+    <div class="op-meta"><span class="pill">Ativo: JBSS32</span> <span class="pill">Prazo: 32dc</span> <span class="pill">Vencimento: 08/01/2027</span> <span class="pill">Strike: 104.00%</span><span class="pill">Compra</span><span class="pill">PA R$ 100,00</span></div>
   </a>
 </li>
 <li class="op-block">
-  <a class="op" href="./ops/soc-embj3-30dc/index.html">
-    <div class="op-top">
-      <span class="op-title">SOC EMBJ3</span>
-      <span class="op-ticker">EMBJ3</span>
-    </div>
-    <p class="op-blurb">Stock or Coupon sobre EMBJ3: cupom se a barreira de queda não for atingida; se KO, acompanha o ativo.</p>
-    <div class="op-meta"><span class="pill">Ativo: EMBJ3</span> <span class="pill">Prazo: 30dc</span> <span class="pill">Vencimento: 30/12/2026</span> <span class="pill">Strike: 104.64%</span><span class="pill">Compra</span><span class="pill">PA R$ 126,00</span></div>
-  </a>
-</li>
-<li class="op-block">
-  <a class="op" href="./ops/soc-rdor3-30dc/index.html">
-    <div class="op-top">
-      <span class="op-title">SOC RDOR3</span>
-      <span class="op-ticker">RDOR3</span>
-    </div>
-    <p class="op-blurb">Stock or Coupon sobre RDOR3: cupom se a barreira de queda não for atingida; se KO, acompanha o ativo.</p>
-    <div class="op-meta"><span class="pill">Ativo: RDOR3</span> <span class="pill">Prazo: 30dc</span> <span class="pill">Vencimento: 30/12/2026</span> <span class="pill">Strike: 104.15%</span><span class="pill">Compra</span><span class="pill">PA R$ 52,00</span></div>
-  </a>
-</li>
-<li class="op-block">
-  <a class="op" href="./ops/soc-sbsp3-30dc/index.html">
+  <a class="op" href="./ops/soc-sbsp3-32dc/index.html">
     <div class="op-top">
       <span class="op-title">SOC SBSP3</span>
       <span class="op-ticker">SBSP3</span>
     </div>
     <p class="op-blurb">Stock or Coupon sobre SBSP3: cupom se a barreira de queda não for atingida; se KO, acompanha o ativo.</p>
-    <div class="op-meta"><span class="pill">Ativo: SBSP3</span> <span class="pill">Prazo: 30dc</span> <span class="pill">Vencimento: 30/12/2026</span> <span class="pill">Strike: 104.20%</span><span class="pill">Compra</span><span class="pill">PA R$ 35,00</span></div>
+    <div class="op-meta"><span class="pill">Ativo: SBSP3</span> <span class="pill">Prazo: 32dc</span> <span class="pill">Vencimento: 08/01/2027</span> <span class="pill">Strike: 103.00%</span><span class="pill">Compra</span><span class="pill">PA R$ 35,00</span></div>
   </a>
 </li>
 <li class="op-block">
-  <a class="op" href="./ops/soc-vbbr3-30dc/index.html">
+  <a class="op" href="./ops/soc-vbbr3-32dc/index.html">
     <div class="op-top">
       <span class="op-title">SOC VBBR3</span>
       <span class="op-ticker">VBBR3</span>
     </div>
     <p class="op-blurb">Stock or Coupon sobre VBBR3: cupom se a barreira de queda não for atingida; se KO, acompanha o ativo.</p>
-    <div class="op-meta"><span class="pill">Ativo: VBBR3</span> <span class="pill">Prazo: 30dc</span> <span class="pill">Vencimento: 30/12/2026</span> <span class="pill">Strike: 104.36%</span><span class="pill">Compra</span><span class="pill">PA R$ 42,00</span></div>
+    <div class="op-meta"><span class="pill">Ativo: VBBR3</span> <span class="pill">Prazo: 32dc</span> <span class="pill">Vencimento: 08/01/2027</span> <span class="pill">Strike: 103.50%</span><span class="pill">Compra</span><span class="pill">PA R$ 42,00</span></div>
   </a>
 </li>
 <li class="op-block">
-  <a class="op" href="./ops/soc-ggbr4-30dc/index.html">
-    <div class="op-top">
-      <span class="op-title">SOC GGBR4</span>
-      <span class="op-ticker">GGBR4</span>
-    </div>
-    <p class="op-blurb">Stock or Coupon sobre GGBR4: cupom se a barreira de queda não for atingida; se KO, acompanha o ativo.</p>
-    <div class="op-meta"><span class="pill">Ativo: GGBR4</span> <span class="pill">Prazo: 30dc</span> <span class="pill">Vencimento: 30/12/2026</span> <span class="pill">Strike: 104.52%</span><span class="pill">Compra</span><span class="pill">PA R$ 33,00</span></div>
-  </a>
-</li>
-<li class="op-block">
-  <a class="op" href="./ops/soc-inbr34-17dc/index.html">
+  <a class="op" href="./ops/soc-inbr34-21dc/index.html">
     <div class="op-top">
       <span class="op-title">SOC INBR34</span>
       <span class="op-ticker">INBR34</span>
     </div>
     <p class="op-blurb">Stock or Coupon sobre INBR34: cupom se a barreira de queda não for atingida; se KO, acompanha o ativo.</p>
-    <div class="op-meta"><span class="pill">Ativo: INBR34</span> <span class="pill">Prazo: 17dc</span> <span class="pill">Vencimento: 17/12/2026</span> <span class="pill">Strike: 105.00%</span></div>
+    <div class="op-meta"><span class="pill">Ativo: INBR34</span> <span class="pill">Prazo: 21dc</span> <span class="pill">Vencimento: 28/12/2026</span> <span class="pill">Strike: 104.00%</span></div>
   </a>
 </li>
 <li class="op-block">
-  <a class="op" href="./ops/soc-flry3-28dc/index.html">
+  <a class="op" href="./ops/soc-nvdc34-32dc/index.html">
     <div class="op-top">
-      <span class="op-title">SOC FLRY3</span>
-      <span class="op-ticker">FLRY3</span>
+      <span class="op-title">SOC NVDC34</span>
+      <span class="op-ticker">NVDC34</span>
     </div>
-    <p class="op-blurb">Stock or Coupon sobre FLRY3: cupom se a barreira de queda não for atingida; se KO, acompanha o ativo.</p>
-    <div class="op-meta"><span class="pill">Ativo: FLRY3</span> <span class="pill">Prazo: 28dc</span> <span class="pill">Vencimento: 28/12/2026</span> <span class="pill">Strike: 103.90%</span><span class="pill">Neutro</span><span class="pill">PA R$ 18,00</span></div>
+    <p class="op-blurb">Stock or Coupon sobre NVDC34: cupom se a barreira de queda não for atingida; se KO, acompanha o ativo.</p>
+    <div class="op-meta"><span class="pill">Ativo: NVDC34</span> <span class="pill">Prazo: 32dc</span> <span class="pill">Vencimento: 08/01/2027</span> <span class="pill">Strike: 104.00%</span></div>
   </a>
 </li>
 <li class="op-block">
-  <a class="op" href="./ops/soc-mbrf3-28dc/index.html">
+  <a class="op" href="./ops/soc-tsmc34-44dc/index.html">
     <div class="op-top">
-      <span class="op-title">SOC MBRF3</span>
-      <span class="op-ticker">MBRF3</span>
+      <span class="op-title">SOC TSMC34</span>
+      <span class="op-ticker">TSMC34</span>
     </div>
-    <p class="op-blurb">Stock or Coupon sobre MBRF3: cupom se a barreira de queda não for atingida; se KO, acompanha o ativo.</p>
-    <div class="op-meta"><span class="pill">Ativo: MBRF3</span> <span class="pill">Prazo: 28dc</span> <span class="pill">Vencimento: 28/12/2026</span> <span class="pill">Strike: 106.76%</span><span class="pill">Neutro</span><span class="pill">PA R$ 26,00</span></div>
+    <p class="op-blurb">Stock or Coupon sobre TSMC34: cupom se a barreira de queda não for atingida; se KO, acompanha o ativo.</p>
+    <div class="op-meta"><span class="pill">Ativo: TSMC34</span> <span class="pill">Prazo: 44dc</span> <span class="pill">Vencimento: 20/01/2027</span> <span class="pill">Strike: 106.14%</span></div>
   </a>
 </li>
 <li class="op-block">
-  <a class="op" href="./ops/soc-lren3-28dc/index.html">
+  <a class="op" href="./ops/soc-embj3-29dc/index.html">
+    <div class="op-top">
+      <span class="op-title">SOC EMBJ3</span>
+      <span class="op-ticker">EMBJ3</span>
+    </div>
+    <p class="op-blurb">Stock or Coupon sobre EMBJ3: cupom se a barreira de queda não for atingida; se KO, acompanha o ativo.</p>
+    <div class="op-meta"><span class="pill">Ativo: EMBJ3</span> <span class="pill">Prazo: 29dc</span> <span class="pill">Vencimento: 05/01/2027</span> <span class="pill">Strike: 103.00%</span><span class="pill">Compra</span><span class="pill">PA R$ 126,00</span></div>
+  </a>
+</li>
+<li class="op-block">
+  <a class="op" href="./ops/soc-lren3-29dc/index.html">
     <div class="op-top">
       <span class="op-title">SOC LREN3</span>
       <span class="op-ticker">LREN3</span>
     </div>
     <p class="op-blurb">Stock or Coupon sobre LREN3: cupom se a barreira de queda não for atingida; se KO, acompanha o ativo.</p>
-    <div class="op-meta"><span class="pill">Ativo: LREN3</span> <span class="pill">Prazo: 28dc</span> <span class="pill">Vencimento: 28/12/2026</span> <span class="pill">Strike: 106.95%</span><span class="pill">Compra</span><span class="pill">PA R$ 16,00</span></div>
+    <div class="op-meta"><span class="pill">Ativo: LREN3</span> <span class="pill">Prazo: 29dc</span> <span class="pill">Vencimento: 05/01/2027</span> <span class="pill">Strike: 105.90%</span><span class="pill">Neutro</span><span class="pill">PA R$ 16,00</span></div>
+  </a>
+</li>
+<li class="op-block">
+  <a class="op" href="./ops/soc-amzo34-43dc/index.html">
+    <div class="op-top">
+      <span class="op-title">SOC AMZO34</span>
+      <span class="op-ticker">AMZO34</span>
+    </div>
+    <p class="op-blurb">Stock or Coupon sobre AMZO34: cupom se a barreira de queda não for atingida; se KO, acompanha o ativo.</p>
+    <div class="op-meta"><span class="pill">Ativo: AMZO34</span> <span class="pill">Prazo: 43dc</span> <span class="pill">Vencimento: 19/01/2027</span> <span class="pill">Strike: 104.00%</span></div>
+  </a>
+</li>
+<li class="op-block">
+  <a class="op" href="./ops/soc-bbdc4-43dc/index.html">
+    <div class="op-top">
+      <span class="op-title">SOC BBDC4</span>
+      <span class="op-ticker">BBDC4</span>
+    </div>
+    <p class="op-blurb">Stock or Coupon sobre BBDC4: cupom se a barreira de queda não for atingida; se KO, acompanha o ativo.</p>
+    <div class="op-meta"><span class="pill">Ativo: BBDC4</span> <span class="pill">Prazo: 43dc</span> <span class="pill">Vencimento: 19/01/2027</span> <span class="pill">Strike: 104.71%</span><span class="pill">Neutro</span><span class="pill">PA R$ 18,00</span></div>
+  </a>
+</li>
+<li class="op-block">
+  <a class="op" href="./ops/soc-tots3-43dc/index.html">
+    <div class="op-top">
+      <span class="op-title">SOC TOTS3</span>
+      <span class="op-ticker">TOTS3</span>
+    </div>
+    <p class="op-blurb">Stock or Coupon sobre TOTS3: cupom se a barreira de queda não for atingida; se KO, acompanha o ativo.</p>
+    <div class="op-meta"><span class="pill">Ativo: TOTS3</span> <span class="pill">Prazo: 43dc</span> <span class="pill">Vencimento: 19/01/2027</span> <span class="pill">Strike: 104.84%</span><span class="pill">Compra</span><span class="pill">PA R$ 55,00</span></div>
+  </a>
+</li>
+<li class="op-block">
+  <a class="op" href="./ops/soc-prio3-43dc/index.html">
+    <div class="op-top">
+      <span class="op-title">SOC PRIO3</span>
+      <span class="op-ticker">PRIO3</span>
+    </div>
+    <p class="op-blurb">Stock or Coupon sobre PRIO3: cupom se a barreira de queda não for atingida; se KO, acompanha o ativo.</p>
+    <div class="op-meta"><span class="pill">Ativo: PRIO3</span> <span class="pill">Prazo: 43dc</span> <span class="pill">Vencimento: 19/01/2027</span> <span class="pill">Strike: 103.59%</span><span class="pill">Compra</span><span class="pill">PA R$ 73,00</span></div>
+  </a>
+</li>
+<li class="op-block">
+  <a class="op" href="./ops/soc-cyre3-43dc/index.html">
+    <div class="op-top">
+      <span class="op-title">SOC CYRE3</span>
+      <span class="op-ticker">CYRE3</span>
+    </div>
+    <p class="op-blurb">Stock or Coupon sobre CYRE3: cupom se a barreira de queda não for atingida; se KO, acompanha o ativo.</p>
+    <div class="op-meta"><span class="pill">Ativo: CYRE3</span> <span class="pill">Prazo: 43dc</span> <span class="pill">Vencimento: 19/01/2027</span> <span class="pill">Strike: 105.42%</span><span class="pill">Compra</span><span class="pill">PA R$ 40,00</span></div>
+  </a>
+</li>
+<li class="op-block">
+  <a class="op" href="./ops/soc-mbrf3-43dc/index.html">
+    <div class="op-top">
+      <span class="op-title">SOC MBRF3</span>
+      <span class="op-ticker">MBRF3</span>
+    </div>
+    <p class="op-blurb">Stock or Coupon sobre MBRF3: cupom se a barreira de queda não for atingida; se KO, acompanha o ativo.</p>
+    <div class="op-meta"><span class="pill">Ativo: MBRF3</span> <span class="pill">Prazo: 43dc</span> <span class="pill">Vencimento: 19/01/2027</span> <span class="pill">Strike: 105.63%</span><span class="pill">Neutro</span><span class="pill">PA R$ 26,00</span></div>
+  </a>
+</li>
+<li class="op-block">
+  <a class="op" href="./ops/soc-itub4-42dc/index.html">
+    <div class="op-top">
+      <span class="op-title">SOC ITUB4</span>
+      <span class="op-ticker">ITUB4</span>
+    </div>
+    <p class="op-blurb">Stock or Coupon sobre ITUB4: cupom se a barreira de queda não for atingida; se KO, acompanha o ativo.</p>
+    <div class="op-meta"><span class="pill">Ativo: ITUB4</span> <span class="pill">Prazo: 42dc</span> <span class="pill">Vencimento: 18/01/2027</span> <span class="pill">Strike: 103.44%</span><span class="pill">Compra</span><span class="pill">PA R$ 53,00</span></div>
   </a>
 </li></ul>
 </section>
 
 <section class="cat-section" id="smart-hedge" hidden>
   <div class="cat-section-head">
-    <h2>Smart Hedge · 8 operações</h2>
+    <h2>Smart Hedge · 7 operações</h2>
     <button type="button" class="cat-back" data-back>← Voltar</button>
   </div>
   <ul class="ops">
-<li class="op-block">
-  <a class="op" href="./ops/smart-hedge-ibob11-put100-24meses/index.html">
-    <div class="op-top">
-      <span class="op-title">Smart Hedge IBOB11</span>
-      <span class="op-ticker">IBOB11</span>
-    </div>
-    <p class="op-blurb">Smart Hedge sobre IBOB11: piso na queda, participação 1:1 até a barreira KI; se KI, retorno limitado ao strike da call.</p>
-    <div class="op-meta"><span class="pill">Ativo: IBOB11</span> <span class="pill">Prazo: 24 meses</span> <span class="pill">Put: 100%</span> <span class="pill">Call: 115%</span></div>
-  </a>
-</li>
-<li class="op-block">
-  <a class="op" href="./ops/smart-hedge-spxb11-put100-24meses/index.html">
-    <div class="op-top">
-      <span class="op-title">Smart Hedge SPXB11</span>
-      <span class="op-ticker">SPXB11</span>
-    </div>
-    <p class="op-blurb">Smart Hedge sobre SPXB11: piso na queda, participação 1:1 até a barreira KI; se KI, retorno limitado ao strike da call.</p>
-    <div class="op-meta"><span class="pill">Ativo: SPXB11</span> <span class="pill">Prazo: 24 meses</span> <span class="pill">Put: 100%</span> <span class="pill">Call: 115%</span></div>
-  </a>
-</li>
-<li class="op-block">
-  <a class="op" href="./ops/smart-hedge-golb11-put100-24meses/index.html">
-    <div class="op-top">
-      <span class="op-title">Smart Hedge GOLB11</span>
-      <span class="op-ticker">GOLB11</span>
-    </div>
-    <p class="op-blurb">Smart Hedge sobre GOLB11: piso na queda, participação 1:1 até a barreira KI; se KI, retorno limitado ao strike da call.</p>
-    <div class="op-meta"><span class="pill">Ativo: GOLB11</span> <span class="pill">Prazo: 24 meses</span> <span class="pill">Put: 100%</span> <span class="pill">Call: 115%</span></div>
-  </a>
-</li>
 <li class="op-block">
   <a class="op" href="./ops/smart-hedge-petr4-put100-12meses/index.html">
     <div class="op-top">
@@ -444,13 +464,33 @@ body{font-family:var(--font);color:var(--ink);background:var(--bg);min-height:10
   </a>
 </li>
 <li class="op-block">
-  <a class="op" href="./ops/smart-hedge-enev3-put100-12meses/index.html">
+  <a class="op" href="./ops/smart-hedge-bbas3-put105-12meses/index.html">
     <div class="op-top">
-      <span class="op-title">Smart Hedge ENEV3</span>
-      <span class="op-ticker">ENEV3</span>
+      <span class="op-title">Smart Hedge BBAS3</span>
+      <span class="op-ticker">BBAS3</span>
     </div>
-    <p class="op-blurb">Smart Hedge sobre ENEV3: piso na queda, participação 1:1 até a barreira KI; se KI, retorno limitado ao strike da call.</p>
-    <div class="op-meta"><span class="pill">Ativo: ENEV3</span> <span class="pill">Prazo: 12 meses</span> <span class="pill">Put: 100%</span> <span class="pill">Call: 110%</span><span class="pill">Compra</span><span class="pill">PA R$ 36,00</span></div>
+    <p class="op-blurb">Smart Hedge sobre BBAS3: piso na queda, participação 1:1 até a barreira KI; se KI, retorno limitado ao strike da call.</p>
+    <div class="op-meta"><span class="pill">Ativo: BBAS3</span> <span class="pill">Prazo: 12 meses</span> <span class="pill">Put: 105%</span> <span class="pill">Call: 105%</span><span class="pill">Neutro</span><span class="pill">PA R$ 16,00</span></div>
+  </a>
+</li>
+<li class="op-block">
+  <a class="op" href="./ops/smart-hedge-roxo34-put100-6meses/index.html">
+    <div class="op-top">
+      <span class="op-title">Smart Hedge ROXO34</span>
+      <span class="op-ticker">ROXO34</span>
+    </div>
+    <p class="op-blurb">Smart Hedge sobre ROXO34: piso na queda, participação 1:1 até a barreira KI; se KI, retorno limitado ao strike da call.</p>
+    <div class="op-meta"><span class="pill">Ativo: ROXO34</span> <span class="pill">Prazo: 6 meses</span> <span class="pill">Put: 100%</span> <span class="pill">Call: 104%</span><span class="pill">Compra</span><span class="pill">PA R$ 21,00</span></div>
+  </a>
+</li>
+<li class="op-block">
+  <a class="op" href="./ops/smart-hedge-embj3-put105-12meses/index.html">
+    <div class="op-top">
+      <span class="op-title">Smart Hedge EMBJ3</span>
+      <span class="op-ticker">EMBJ3</span>
+    </div>
+    <p class="op-blurb">Smart Hedge sobre EMBJ3: piso na queda, participação 1:1 até a barreira KI; se KI, retorno limitado ao strike da call.</p>
+    <div class="op-meta"><span class="pill">Ativo: EMBJ3</span> <span class="pill">Prazo: 12 meses</span> <span class="pill">Put: 105%</span> <span class="pill">Call: 105%</span><span class="pill">Compra</span><span class="pill">PA R$ 126,00</span></div>
   </a>
 </li></ul>
 </section>
@@ -483,27 +523,9 @@ body{font-family:var(--font);color:var(--ink);background:var(--bg);min-height:10
 </li></ul>
 </section>
 
-<section class="cat-section" id="smart-up" hidden>
-  <div class="cat-section-head">
-    <h2>Smart Up · 1 operação</h2>
-    <button type="button" class="cat-back" data-back>← Voltar</button>
-  </div>
-  <ul class="ops">
-<li class="op-block">
-  <a class="op" href="./ops/smart-up-dolb11-ki137-25meses/index.html">
-    <div class="op-top">
-      <span class="op-title">Smart Up DOLB11</span>
-      <span class="op-ticker">DOLB11</span>
-    </div>
-    <p class="op-blurb">Smart Up sobre DOLB11: piso de +10,00%, na put 110%. De 110% até 137%, a alta acima da put é dobrada (2×). Ganho máximo de +63,98%. Se a barreira for atingida, volta ao piso.</p>
-    <div class="op-meta"><span class="pill">Ativo: DOLB11</span> <span class="pill">Prazo: 25 meses</span> <span class="pill">Piso: 110%</span> <span class="pill">Barreira: 137%</span></div>
-  </a>
-</li></ul>
-</section>
-
 <section class="cat-section" id="twip" hidden>
   <div class="cat-section-head">
-    <h2>TWIP · 4 operações</h2>
+    <h2>TWIP · 2 operações</h2>
     <button type="button" class="cat-back" data-back>← Voltar</button>
   </div>
   <ul class="ops">
@@ -526,26 +548,6 @@ body{font-family:var(--font);color:var(--ink);background:var(--bg);min-height:10
     <p class="op-blurb">Twin Win Protected: ganha na alta e na queda moderada; fora das barreiras retorno 0% (capital protegido).</p>
     <div class="op-meta"><span class="pill">Ativo: GOLB11</span> <span class="pill">Prazo: 24 meses</span> <span class="pill">Put: 100%</span> <span class="pill">KI: 151%</span></div>
   </a>
-</li>
-<li class="op-block">
-  <a class="op" href="./ops/twip-nvdc34-ki140-12meses/index.html">
-    <div class="op-top">
-      <span class="op-title">TWIP NVDC34</span>
-      <span class="op-ticker">NVDC34</span>
-    </div>
-    <p class="op-blurb">Twin Win Protected: ganha na alta e na queda moderada; fora das barreiras retorno 0% (capital protegido).</p>
-    <div class="op-meta"><span class="pill">Ativo: NVDC34</span> <span class="pill">Prazo: 12 meses</span> <span class="pill">Put: 100%</span> <span class="pill">KI: 140,50%</span></div>
-  </a>
-</li>
-<li class="op-block">
-  <a class="op" href="./ops/twip-nasd11-ki141-12meses/index.html">
-    <div class="op-top">
-      <span class="op-title">TWIP NASD11</span>
-      <span class="op-ticker">NASD11</span>
-    </div>
-    <p class="op-blurb">Twin Win Protected: ganha na alta e na queda moderada; fora das barreiras retorno 0% (capital protegido).</p>
-    <div class="op-meta"><span class="pill">Ativo: NASD11</span> <span class="pill">Prazo: 12 meses</span> <span class="pill">Put: 100%</span> <span class="pill">KI: 141,01%</span></div>
-  </a>
 </li></ul>
 </section>
 
@@ -566,13 +568,13 @@ body{font-family:var(--font);color:var(--ink);background:var(--bg);min-height:10
   </a>
 </li>
 <li class="op-block">
-  <a class="op" href="./ops/twip-coupon-dolb11-ki146-24meses/index.html">
+  <a class="op" href="./ops/twip-coupon-vale3-ki144-24meses/index.html">
     <div class="op-top">
-      <span class="op-title">TWIP Coupon DOLB11</span>
-      <span class="op-ticker">DOLB11</span>
+      <span class="op-title">TWIP Coupon VALE3</span>
+      <span class="op-ticker">VALE3</span>
     </div>
-    <p class="op-blurb">TWIP Coupon sobre DOLB11: cupom de +10%. Entre 80% e 100%, a queda soma nesse cupom. Até a barreira de 146%, acompanha o ativo. Nas barreiras, volta ao cupom.</p>
-    <div class="op-meta"><span class="pill">Ativo: DOLB11</span> <span class="pill">Prazo: 24 meses</span> <span class="pill">Cupom: +10%</span> <span class="pill">Put KO: 80%</span></div>
+    <p class="op-blurb">TWIP Coupon sobre VALE3: cupom de +10%. Entre 70% e 100%, a queda soma nesse cupom. Até a barreira de 143,63%, acompanha o ativo. Nas barreiras, volta ao cupom.</p>
+    <div class="op-meta"><span class="pill">Ativo: VALE3</span> <span class="pill">Prazo: 24 meses</span> <span class="pill">Cupom: +10%</span> <span class="pill">Put KO: 70%</span><span class="pill">Compra</span><span class="pill">PA R$ 75,00</span></div>
   </a>
 </li></ul>
 </section>
@@ -604,51 +606,49 @@ body{font-family:var(--font);color:var(--ink);background:var(--bg);min-height:10
   </a>
 </li>
 <li class="op-block">
-  <a class="op" href="./ops/aceleradora-t1tw34-12meses/index.html">
+  <a class="op" href="./ops/aceleradora-smft3-6meses/index.html">
     <div class="op-top">
-      <span class="op-title">Aceleradora Dinâmica T1TW34</span>
-      <span class="op-ticker">T1TW34</span>
+      <span class="op-title">Aceleradora Dinâmica SMFT3</span>
+      <span class="op-ticker">SMFT3</span>
     </div>
-    <p class="op-blurb">Ganho dobrado (2×) na alta até atingir o teto +55% (em +27,5% de alta). Na call vanilla / KO 155%, o ganho fica limitado ao KO — teto +55% (não dobra de novo). Proteção parcial na queda até a barreira 75%.</p>
-    <div class="op-meta"><span class="pill">Ativo: T1TW34</span> <span class="pill">Prazo: 12 meses</span> <span class="pill">Alta: 2×</span> <span class="pill">Call vendida: 155% vanilla</span></div>
+    <p class="op-blurb">Ganho dobrado (2×) na alta até atingir o teto +21,6% (em +10,8% de alta). Na call vanilla / KO 121,60%, o ganho fica limitado ao KO — teto +21,6% (não dobra de novo). Proteção parcial na queda até a barreira 85%.</p>
+    <div class="op-meta"><span class="pill">Ativo: SMFT3</span> <span class="pill">Prazo: 6 meses</span> <span class="pill">Alta: 2×</span> <span class="pill">Call vendida: 121,60% vanilla</span><span class="pill">Compra</span><span class="pill">PA R$ 30,00</span></div>
+  </a>
+</li></ul>
+</section>
+
+<section class="cat-section" id="aceleradora-ko-ativo" hidden>
+  <div class="cat-section-head">
+    <h2>Aceleradora KO com Ativo · 1 operação</h2>
+    <button type="button" class="cat-back" data-back>← Voltar</button>
+  </div>
+  <ul class="ops">
+<li class="op-block">
+  <a class="op" href="./ops/aceleradora-ko-ativo-c2rw34-6meses/index.html">
+    <div class="op-top">
+      <span class="op-title">Aceleradora KO com Ativo C2RW34</span>
+      <span class="op-ticker">C2RW34</span>
+    </div>
+    <p class="op-blurb">Alavanca a alta de C2RW34 até o KO 137,17%: ganho máximo +74,34% se a barreira não for atingida. Caso a alta ultrapasse 137,17%, o ganho fica limitado a +37,17%. Na queda, acompanha o ativo.</p>
+    <div class="op-meta"><span class="pill">Ativo: C2RW34</span> <span class="pill">Prazo: 6 meses</span> <span class="pill">Alta: 2×</span> <span class="pill">Call KO: 100%</span></div>
   </a>
 </li></ul>
 </section>
 
 <section class="cat-section" id="call-ko" hidden>
   <div class="cat-section-head">
-    <h2>Call KO com Rebate · 3 operações</h2>
+    <h2>Call KO com Rebate · 1 operação</h2>
     <button type="button" class="cat-back" data-back>← Voltar</button>
   </div>
   <ul class="ops">
-<li class="op-block">
-  <a class="op" href="./ops/call-ko-rebate-wege3-2meses/index.html">
-    <div class="op-top">
-      <span class="op-title">Call KO com Rebate WEGE3</span>
-      <span class="op-ticker">WEGE3</span>
-    </div>
-    <p class="op-blurb">Call up-and-out WEGE3 strike 100%: participa da alta até a barreira; no KO recebe rebate. Prêmio 4,40% → no KO o rebate vale +14% sobre o prêmio.</p>
-    <div class="op-meta"><span class="pill">Ativo: WEGE3</span> <span class="pill">Prazo: 2 meses</span> <span class="pill">Strike: 100%</span> <span class="pill">KO: 117,68%</span><span class="pill">Compra</span><span class="pill">PA R$ 65,00</span></div>
-  </a>
-</li>
-<li class="op-block">
-  <a class="op" href="./ops/call-ko-rebate-nvdc34-1mes/index.html">
-    <div class="op-top">
-      <span class="op-title">Call KO com Rebate NVDC34</span>
-      <span class="op-ticker">NVDC34</span>
-    </div>
-    <p class="op-blurb">Call up-and-out NVDC34 strike 100%: participa da alta até a barreira; no KO recebe rebate. Prêmio 5,00% → no KO o rebate vale +0% sobre o prêmio.</p>
-    <div class="op-meta"><span class="pill">Ativo: NVDC34</span> <span class="pill">Prazo: 1 mês</span> <span class="pill">Strike: 100%</span> <span class="pill">KO: 122%</span></div>
-  </a>
-</li>
 <li class="op-block">
   <a class="op" href="./ops/call-ko-rebate-t1tw34-1mes/index.html">
     <div class="op-top">
       <span class="op-title">Call KO com Rebate T1TW34</span>
       <span class="op-ticker">T1TW34</span>
     </div>
-    <p class="op-blurb">Call up-and-out T1TW34 strike 100%: participa da alta até a barreira; no KO recebe rebate. Prêmio 4,90% → no KO o rebate vale +2% sobre o prêmio.</p>
-    <div class="op-meta"><span class="pill">Ativo: T1TW34</span> <span class="pill">Prazo: 1 mês</span> <span class="pill">Strike: 100%</span> <span class="pill">KO: 123%</span></div>
+    <p class="op-blurb">Call up-and-out T1TW34 strike 100%: participa da alta até a barreira; no KO recebe rebate. Prêmio 3,50% → no KO o rebate vale +43% sobre o prêmio.</p>
+    <div class="op-meta"><span class="pill">Ativo: T1TW34</span> <span class="pill">Prazo: 1 mês</span> <span class="pill">Strike: 100%</span> <span class="pill">KO: 118,75%</span></div>
   </a>
 </li></ul>
 </section>
