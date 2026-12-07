@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mr. Derivs · painel</title>
+  <style>
+    :root {
+      --bg: #0a1628; --panel: #122238; --line: #2a3f5f;
+      --text: #e8eef5; --muted: #8fa3bc; --accent: #00c37a; --link: #6eb5ff; --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Segoe UI, system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    header {
+      padding: 22px 24px 18px; border-bottom: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+    .brand h1 { font-size: 36px; font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
+    .brand h1 span { color: var(--accent); }
+    .chopp { width: 46px; height: 58px; flex: none; display: block; }
+    .metodos { display: flex; gap: 18px; flex-wrap: wrap; }
+    .metodos a { color: var(--muted); font-size: 13px; text-decoration: none; border-bottom: 2px solid transparent; padding-bottom: 2px; }
+    .metodos a.on { color: var(--text); border-bottom-color: var(--accent); }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+    label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; display: block; margin-bottom: 4px; }
+    select {
+      background: var(--panel); color: var(--text); border: 1px solid var(--line);
+      border-radius: 4px; padding: 8px 10px; font-size: 14px; min-width: 160px;
+    }
+    main { padding: 18px 24px 40px; }
+    .nota { color: var(--muted); font-size: 13px; line-height: 1.45; max-width: 820px; margin-bottom: 14px; }
+    .meta { color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+    .alert { background: #3d2a12; border: 1px solid #b45309; color: #fde68a; padding: 14px 16px; border-radius: 6px; margin-bottom: 16px; }
+    .tbl-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px 16px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
+    th.on { color: var(--text); }
+    td a { color: var(--link); text-decoration: none; }
+    td.atrasado { color: var(--warn); }
+    td.vazio { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-row">
+        <svg class="chopp" viewBox="0 0 80 96" role="img" aria-label="Copo de chopp">
+          <defs>
+            <linearGradient id="choppBeer" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffe07a"/><stop offset="42%" stop-color="#f0a31c"/><stop offset="100%" stop-color="#c56a12"/>
+            </linearGradient>
+            <linearGradient id="choppGlass" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#f7fbfe"/><stop offset="50%" stop-color="#eef4fa"/><stop offset="100%" stop-color="#f7fbfe"/>
+            </linearGradient>
+            <clipPath id="choppIn"><path d="M20 30 H60 C59 46 55 60 51.2 70 H28.8 C25 60 21 46 20 30 Z"/></clipPath>
+          </defs>
+          <path d="M17 29 C17 44 23 60 27 71 L24 74 L24 82 Q24 88 30 88 L50 88 Q56 88 56 82 L56 74 L53 71 C57 60 63 44 63 29 Q63 22 40 22 Q17 22 17 29 Z" fill="url(#choppGlass)" stroke="#eef4fa" stroke-width="1.35"/>
+          <g clip-path="url(#choppIn)">
+            <rect x="16" y="44" width="48" height="32" fill="url(#choppBeer)"/>
+            <path d="M18 34 H62 V46 H18 Z" fill="#f4eee4"/>
+            <ellipse cx="40" cy="34" rx="20" ry="6.2" fill="#f7f2ea"/>
+          </g>
+          <path d="M25 36 C24 48 26 60 29 68" stroke="#ffffff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>
+        <h1>Mr<span>.</span> Derivs</h1>
+      </div>
+      <nav class="metodos" aria-label="Metodologia">
+        <a id="linkJuros" href="viz.html?modelo=juros">q = 0</a>
+        <a id="linkPcp" href="viz.html?modelo=pcp">paridade call/put</a>
+        <a id="linkOpcoes" href="opcoes.html">opções</a>
+        <a id="linkPainel" class="on" href="painel.html">painel</a>
+      </nav>
+    </div>
+    <div class="controls">
+      <div>
+        <label for="modelo">Metodologia</label>
+        <select id="modelo">
+          <option value="juros">q = 0</option>
+          <option value="pcp">paridade call/put</option>
+        </select>
+      </div>
+      <div>
+        <label for="prazo">Prazo da curva</label>
+        <select id="prazo">
+          <option value="21">1 mês</option>
+          <option value="42">2 meses</option>
+          <option value="63">3 meses</option>
+        </select>
+      </div>
+      <div>
+        <label for="corte">Recorte</label>
+        <select id="corte">
+          <option value="todos">todos</option>
+          <option value="vol80">vol no percentil 80 ou mais</option>
+          <option value="skew80">skew no percentil 80 ou mais</option>
+          <option value="skew20">skew no percentil 20 ou menos</option>
+          <option value="smile80">smile no percentil 80 ou mais</option>
+          <option value="algum80">algum dos três no extremo</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main>
+    <p class="nota">Último pregão de cada ativo, no prazo escolhido. O percentil é o lugar desse número no histórico de um ano do próprio papel. Vol, skew e smile altos no percentil estão caros contra o que esse papel costuma mostrar. Skew no percentil baixo é a put mais cara do que o usual.</p>
+    <p class="meta" id="meta">Carregando…</p>
+    <div class="alert" id="banner" hidden></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-key="ticker">Ativo</th>
+            <th data-key="refdate">Pregão</th>
+            <th data-key="du">DU</th>
+            <th data-key="atm">Vol ATM</th>
+            <th data-key="pctVol">No histórico</th>
+            <th data-key="skew">Skew</th>
+            <th data-key="pctSkew">No histórico</th>
+            <th data-key="smile">Smile</th>
+            <th data-key="pctSmile">No histórico</th>
+          </tr>
+        </thead>
+        <tbody id="corpo"></tbody>
+      </table>
+    </div>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const modeloEl = document.getElementById("modelo");
+    const prazoEl = document.getElementById("prazo");
+    const corteEl = document.getElementById("corte");
+    if (params.get("modelo") === "pcp") modeloEl.value = "pcp";
+    if (["21", "42", "63"].includes(params.get("prazo"))) prazoEl.value = params.get("prazo");
+
+    const cache = {};
+    let sortKey = "pctVol";
+    let sortDir = -1;
+
+    function pctNivel(x) {
+      return Number.isFinite(x) ? (x * 100).toFixed(2) + "%" : "n/d";
+    }
+    function grau(x) {
+      return Number.isFinite(x) ? Math.round(x) + "º" : "n/d";
+    }
+    function dataBr(iso) {
+      if (!iso || iso.length < 10) return "n/d";
+      return iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4);
+    }
+    function num(v) {
+      const n = Number(v);
+      return Number.isFinite(n) ? n : null;
+    }
+    function ultimo(series) {
+      if (!Array.isArray(series) || !series.length) return null;
+      const r = series[series.length - 1];
+      return {
+        refdate: r.refdate || "",
+        du: num(r.biz_days),
+        atm: num(r.sigma_atm),
+        skew: num(r.skew),
+        smile: num(r.smile),
+        pctVol: num(r.pct_vol),
+        pctSkew: num(r.pct_skew),
+        pctSmile: num(r.pct_smile)
+      };
+    }
+
+    async function carregar(modelo) {
+      if (cache[modelo]) return cache[modelo];
+      const dir = modelo === "pcp" ? "data/web-pcp" : "data/web";
+      const manRes = await fetch(dir + "/manifest.json", { cache: "no-store" });
+      if (!manRes.ok) throw new Error("Sem manifest em " + dir);
+      const man = await manRes.json();
+      const tickers = (man.tickers || []).map(t => t.ticker).filter(Boolean);
+      const rows = [];
+      let feitos = 0;
+      const fila = tickers.slice();
+      async function worker() {
+        while (fila.length) {
+          const tk = fila.shift();
+          let porPrazo = {};
+          try {
+            const r = await fetch(dir + "/" + tk + ".json", { cache: "no-store" });
+            if (r.ok) {
+              const j = await r.json();
+              const prazos = j.prazos || {};
+              porPrazo = {
+                "21": ultimo(prazos["21"] && prazos["21"].series),
+                "42": ultimo(prazos["42"] && prazos["42"].series),
+                "63": ultimo(prazos["63"] && prazos["63"].series)
+              };
+            }
+          } catch (e) { /* um ativo falho não derruba a tabela */ }
+          rows.push({ ticker: tk, porPrazo });
+          feitos += 1;
+          document.getElementById("meta").textContent = "Lendo " + feitos + " de " + tickers.length;
+        }
+      }
+      await Promise.all(Array.from({ length: 6 }, worker));
+      rows.sort((a, b) => a.ticker < b.ticker ? -1 : 1);
+      cache[modelo] = { man, rows };
+      return cache[modelo];
+    }
+
+    function passaCorte(row, corte) {
+      if (!row || corte === "todos") return true;
+      const v = row.pctVol, s = row.pctSkew, m = row.pctSmile;
+      if (corte === "vol80") return v != null && v >= 80;
+      if (corte === "skew80") return s != null && s >= 80;
+      if (corte === "skew20") return s != null && s <= 20;
+      if (corte === "smile80") return m != null && m >= 80;
+      if (corte === "algum80") {
+        return (v != null && v >= 80) || (s != null && (s >= 80 || s <= 20)) || (m != null && m >= 80);
+      }
+      return true;
+    }
+
+    function desenhar() {
+      const modelo = modeloEl.value;
+      const prazo = prazoEl.value;
+      const pack = cache[modelo];
+      if (!pack) return;
+      const q = new URLSearchParams();
+      q.set("modelo", modelo);
+      q.set("prazo", prazo);
+      history.replaceState(null, "", "painel.html?" + q.toString());
+      document.getElementById("linkJuros").href = "viz.html?modelo=juros";
+      document.getElementById("linkPcp").href = "viz.html?modelo=pcp";
+      document.getElementById("linkPainel").href = "painel.html?" + q.toString();
+
+      const linhas = pack.rows.map(r => ({ ticker: r.ticker, ...(r.porPrazo[prazo] || {}) }));
+      const datas = linhas.map(r => r.refdate).filter(Boolean).sort();
+      const ultima = datas.length ? datas[datas.length - 1] : "";
+      const visiveis = linhas.filter(r => passaCorte(r, corteEl.value));
+      visiveis.sort((a, b) => {
+        const va = a[sortKey];
+        const vb = b[sortKey];
+        if (sortKey === "ticker" || sortKey === "refdate") {
+          const sa = va || "";
+          const sb = vb || "";
+          if (sa === sb) return a.ticker < b.ticker ? -1 : 1;
+          return sa < sb ? -sortDir : sortDir;
+        }
+        if (va == null && vb == null) return a.ticker < b.ticker ? -1 : 1;
+        if (va == null) return 1;
+        if (vb == null) return -1;
+        if (va === vb) return a.ticker < b.ticker ? -1 : 1;
+        return va < vb ? -sortDir : sortDir;
+      });
+
+      document.querySelectorAll("th").forEach(th => {
+        const on = th.dataset.key === sortKey;
+        th.classList.toggle("on", on);
+        const base = th.dataset.label || th.textContent.replace(/ [▲▼]$/, "");
+        th.dataset.label = base;
+        th.textContent = base + (on ? (sortDir < 0 ? " ▼" : " ▲") : "");
+      });
+
+      const atrasados = linhas.filter(r => r.refdate && ultima && r.refdate < ultima).length;
+      const sem = linhas.filter(r => !r.refdate).length;
+      const quando = pack.man && pack.man.atualizado_em ? pack.man.atualizado_em.replace("T", " ").slice(0, 16) : "";
+      document.getElementById("meta").textContent =
+        visiveis.length + " de " + linhas.length + " ativos"
+        + (ultima ? " · pregão mais recente " + dataBr(ultima) : "")
+        + (atrasados ? " · " + atrasados + " com pregão anterior" : "")
+        + (sem ? " · " + sem + " sem curva nesse prazo" : "")
+        + (quando ? " · publicado " + quando : "");
+
+      const corpo = document.getElementById("corpo");
+      corpo.innerHTML = visiveis.map(r => {
+        const href = "viz.html?modelo=" + modelo + "&ticker=" + encodeURIComponent(r.ticker) + "&prazo=" + prazo;
+        const atraso = r.refdate && ultima && r.refdate < ultima;
+        const cel = (texto, extra) => `<td class="${extra || ""}">${texto}</td>`;
+        if (!r.refdate) {
+          return `<tr><td><a href="${href}">${r.ticker}</a></td><td class="vazio" colspan="8">sem curva neste prazo</td></tr>`;
+        }
+        return `<tr>
+          <td><a href="${href}">${r.ticker}</a></td>
+          ${cel(dataBr(r.refdate), atraso ? "atrasado" : "")}
+          ${cel(r.du != null ? r.du : "n/d")}
+          ${cel(pctNivel(r.atm))}
+          ${cel(grau(r.pctVol))}
+          ${cel(pctNivel(r.skew))}
+          ${cel(grau(r.pctSkew))}
+          ${cel(pctNivel(r.smile))}
+          ${cel(grau(r.pctSmile))}
+        </tr>`;
+      }).join("");
+    }
+
+    async function mostrar() {
+      document.getElementById("banner").hidden = true;
+      try {
+        await carregar(modeloEl.value);
+        desenhar();
+      } catch (e) {
+        document.getElementById("banner").hidden = false;
+        document.getElementById("banner").textContent = "Não foi possível ler o livro. " + (e && e.message ? e.message : "");
+        document.getElementById("meta").textContent = "";
+      }
+    }
+
+    document.querySelectorAll("th").forEach(th => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.key;
+        if (sortKey === key) sortDir = -sortDir;
+        else {
+          sortKey = key;
+          sortDir = key === "ticker" || key === "refdate" ? 1 : -1;
+        }
+        desenhar();
+      });
+    });
+    modeloEl.addEventListener("change", mostrar);
+    prazoEl.addEventListener("change", desenhar);
+    corteEl.addEventListener("change", desenhar);
+    mostrar();
+  </script>
+</body>
+</html>
