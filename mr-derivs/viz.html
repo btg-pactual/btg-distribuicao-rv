@@ -7,13 +7,13 @@
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
   <style>
     :root {
-      --bg: #0a1628;
-      --panel: #122238;
-      --line: #2a3f5f;
-      --text: #e8eef5;
-      --muted: #8fa3bc;
+      --bg: #000000;
+      --panel: #141414;
+      --line: #2a2a2a;
+      --text: #e8e8e8;
+      --muted: #9a9a9a;
       --accent: #00c37a;
-      --link: #6eb5ff;
+      --link: #c4c4c4;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -194,7 +194,7 @@
     }
     button.go {
       background: var(--accent);
-      color: #0a1628;
+      color: #000000;
       border: none;
       border-radius: 4px;
       padding: 9px 14px;
@@ -241,7 +241,7 @@
       margin-top: 10px;
     }
     .ex-vols div {
-      background: #0a1628;
+      background: #000000;
       border-radius: 4px;
       padding: 8px 6px;
       text-align: center;
@@ -294,6 +294,7 @@
         <a id="linkPcp" href="viz.html?modelo=pcp">paridade call/put</a>
         <a id="linkOpcoes" href="opcoes.html">opções</a>
         <a id="linkPainel" href="painel.html">painel</a>
+        <a href="vol-dia.html">vol do dia</a>
       </nav>
     </div>
     <div class="controls">
@@ -477,12 +478,12 @@
       "UGPA3", "VBBR3", "ASAI3", "BEEF3", "MRVE3", "CYRE3", "COGN3", "SMFT3", "BRAV3", "MOVI3"
     ];
     const plotLayout = {
-      paper_bgcolor: "#122238",
-      plot_bgcolor: "#122238",
-      font: { color: "#e8eef5", size: 11 },
+      paper_bgcolor: "#141414",
+      plot_bgcolor: "#141414",
+      font: { color: "#e8e8e8", size: 11 },
       margin: { l: 48, r: 24, t: 36, b: 40 },
-      xaxis: { gridcolor: "#2a3f5f", zerolinecolor: "#2a3f5f" },
-      yaxis: { gridcolor: "#2a3f5f", zerolinecolor: "#2a3f5f" },
+      xaxis: { gridcolor: "#2a2a2a", zerolinecolor: "#2a2a2a" },
+      yaxis: { gridcolor: "#2a2a2a", zerolinecolor: "#2a2a2a" },
       legend: { orientation: "h", y: 1.12 }
     };
 
@@ -683,7 +684,7 @@
       if (series.some(r => r.vol_mm != null)) {
         volTraces.push({
           x: dates, y: series.map(r => r.vol_mm), name: "MM 21d", type: "scatter", mode: "lines",
-          line: { color: "#6eb5ff", dash: "dot" }
+          line: { color: "#c4c4c4", dash: "dot" }
         });
       }
       if (series.some(r => r.vol_realizada != null)) {
@@ -709,7 +710,7 @@
       ], {
         ...plotLayout,
         title: "Skew & smile (FVOL)",
-        yaxis: { title: "Skew", gridcolor: "#2a3f5f" },
+        yaxis: { title: "Skew", gridcolor: "#2a2a2a" },
         yaxis2: { title: "Smile", overlaying: "y", side: "right", gridcolor: "transparent" }
       }, { responsive: true });
       renderPosicao(series);
@@ -1011,7 +1012,7 @@
           mode: "markers",
           name: lado === "put" ? "Put" : "Call",
           hovertemplate: "%{text}<br>delta call %{x:.1f}<br>IV %{y:.2f}%<extra>" + (lado === "put" ? "Put" : "Call") + "</extra>",
-          marker: { color: lado === "put" ? "#4ade80" : "#e5e7eb", size: 7, line: { color: "#0f1c2e", width: 0.5 } }
+          marker: { color: lado === "put" ? "#4ade80" : "#e5e7eb", size: 7, line: { color: "#000000", width: 0.5 } }
         });
       });
       const nome = (curva && curva.nome) || PRAZO_LABEL[document.getElementById("prazo").value] || "";
@@ -1021,11 +1022,11 @@
         ...plotLayout,
         title: `Curva em delta · ${nome}${venc ? " · venc. " + venc : ""} · ${Math.round(du)} DU`,
         margin: { l: 52, r: 18, t: 42, b: 48 },
-        xaxis: { title: "Delta (%)", type: "linear", range: [97, 3], dtick: 10, gridcolor: "#2a3f5f" },
-        yaxis: { title: "IV (%)", type: "linear", gridcolor: "#2a3f5f" },
+        xaxis: { title: "Delta (%)", type: "linear", range: [97, 3], dtick: 10, gridcolor: "#2a2a2a" },
+        yaxis: { title: "IV (%)", type: "linear", gridcolor: "#2a2a2a" },
         shapes: [25, 50, 75].map(x => ({
           type: "line", x0: x, x1: x, y0: 0, y1: 1, yref: "paper",
-          line: { color: "#2a3f5f", width: 1, dash: "dot" }
+          line: { color: "#2a2a2a", width: 1, dash: "dot" }
         }))
       }, { responsive: true });
     }
@@ -1041,10 +1042,10 @@
       const moneys = faixaMoneyness(vivas);
       const temStrike = vivas.some(c => strikesDaCurva(c).length);
       const cena = {
-        bgcolor: "#122238",
-        xaxis: { title: "K/F", type: "linear", gridcolor: "#2a3f5f", color: "#e8eef5" },
-        yaxis: { title: "Prazo (DU)", type: "linear", gridcolor: "#2a3f5f", color: "#e8eef5" },
-        zaxis: { title: "IV (%)", type: "linear", gridcolor: "#2a3f5f", color: "#e8eef5" },
+        bgcolor: "#141414",
+        xaxis: { title: "K/F", type: "linear", gridcolor: "#2a2a2a", color: "#e8e8e8" },
+        yaxis: { title: "Prazo (DU)", type: "linear", gridcolor: "#2a2a2a", color: "#e8e8e8" },
+        zaxis: { title: "IV (%)", type: "linear", gridcolor: "#2a2a2a", color: "#e8e8e8" },
         camera: { eye: { x: 1.6, y: -1.5, z: 0.9 } }
       };
       const marca = (lado, cor) => {
@@ -1073,7 +1074,7 @@
           type: "scatter",
           mode: "lines",
           name: "Curva",
-          line: { color: "#6eb5ff", width: 2 }
+          line: { color: "#c4c4c4", width: 2 }
         }];
         ["call", "put"].forEach(lado => {
           const pts = strikesDaCurva(vivas[0]).filter(s => s.lado === lado);
@@ -1092,8 +1093,8 @@
           title: temStrike
             ? `Strikes do vencimento vivo (${Math.round(du)} DU) e a curva ajustada.`
             : `Smile do vencimento vivo (${Math.round(du)} DU). Falta um segundo prazo no mesmo pregão para a superfície.`,
-          xaxis: { title: "K/F (%)", type: "linear", gridcolor: "#2a3f5f" },
-          yaxis: { title: "IV (%)", type: "linear", gridcolor: "#2a3f5f" }
+          xaxis: { title: "K/F (%)", type: "linear", gridcolor: "#2a2a2a" },
+          yaxis: { title: "IV (%)", type: "linear", gridcolor: "#2a2a2a" }
         }, { responsive: true });
         return;
       }
@@ -1159,8 +1160,8 @@
         ...plotLayout,
         barmode: "overlay",
         title: "Skew e smile na janela",
-        xaxis: { title: "Coeficiente × 100", type: "linear", gridcolor: "#2a3f5f" },
-        yaxis: { title: "Pregões", type: "linear", gridcolor: "#2a3f5f" },
+        xaxis: { title: "Coeficiente × 100", type: "linear", gridcolor: "#2a2a2a" },
+        yaxis: { title: "Pregões", type: "linear", gridcolor: "#2a2a2a" },
         shapes
       }, { responsive: true });
     }
@@ -1307,7 +1308,7 @@
         hovertemplate: "%{y:.1f}% dos pregões<br>retorno %{x:.2f}%<extra></extra>"
       };
       Plotly.newPlot("chartRet", [
-        { ...barra, y: emPct(comum), name: "Miolo", marker: { color: "#6eb5ff" } },
+        { ...barra, y: emPct(comum), name: "Miolo", marker: { color: "#c4c4c4" } },
         { ...barra, y: emPct(cauda), name: "Além de 2,5 desvios robustos", marker: { color: "#fbbf24" } }
       ], {
         ...plotLayout,
@@ -1322,12 +1323,12 @@
           type: "linear",
           range: [lo, hi],
           title: { text: "Retorno no dia (%)" },
-          gridcolor: "#2a3f5f",
-          zerolinecolor: "#e8eef5"
+          gridcolor: "#2a2a2a",
+          zerolinecolor: "#e8e8e8"
         },
         yaxis: {
           title: { text: "% dos pregões" },
-          gridcolor: "#2a3f5f",
+          gridcolor: "#2a2a2a",
           zeroline: false,
           rangemode: "tozero"
         }
@@ -1857,7 +1858,7 @@
         hovertemplate: "%{y:.1f}% dos caminhos<br>em %{x:.2f}<extra></extra>"
       };
       Plotly.newPlot("chartBarreira", [
-        { ...barraBase, y: emPct(ficou), name: "Não tocou", marker: { color: "#6eb5ff" } },
+        { ...barraBase, y: emPct(ficou), name: "Não tocou", marker: { color: "#c4c4c4" } },
         { ...barraBase, y: emPct(passou), name: "Tocou a barreira", marker: { color: "#fbbf24" } }
       ], {
         ...plotLayout,
@@ -1875,19 +1876,19 @@
           tickvals,
           ticktext,
           title: { text: cima ? "Máximo no horizonte" : "Mínimo no horizonte" },
-          gridcolor: "#2a3f5f",
+          gridcolor: "#2a2a2a",
           zeroline: false
         },
         yaxis: {
           title: { text: "% dos caminhos" },
-          gridcolor: "#2a3f5f",
+          gridcolor: "#2a2a2a",
           zeroline: false,
           rangemode: "tozero"
         },
         shapes: [
           {
             type: "line", x0: s0, x1: s0, y0: 0, y1: 1, yref: "paper",
-            line: { color: "#e8eef5", width: 1.5 }
+            line: { color: "#e8e8e8", width: 1.5 }
           },
           {
             type: "line", x0: barreira, x1: barreira, y0: 0, y1: 1, yref: "paper",
@@ -1897,7 +1898,7 @@
         annotations: [
           {
             x: s0, y: 1, yref: "paper", text: "último preço", showarrow: false,
-            font: { color: "#e8eef5", size: 11 }, yanchor: "bottom",
+            font: { color: "#e8e8e8", size: 11 }, yanchor: "bottom",
             xanchor: cima ? "right" : "left"
           },
           {

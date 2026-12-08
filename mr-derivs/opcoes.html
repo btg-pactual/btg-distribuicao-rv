@@ -7,8 +7,8 @@
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
   <style>
     :root {
-      --bg: #0a1628; --panel: #122238; --line: #2a3f5f;
-      --text: #e8eef5; --muted: #8fa3bc; --accent: #00c37a; --link: #6eb5ff;
+      --bg: #000000; --panel: #141414; --line: #2a2a2a;
+      --text: #e8e8e8; --muted: #9a9a9a; --accent: #00c37a; --link: #d4d4d4;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: Segoe UI, system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
@@ -79,6 +79,7 @@
         <a id="linkPcp" href="viz.html?modelo=pcp">paridade call/put</a>
         <a id="linkOpcoes" class="on" href="opcoes.html">opções</a>
         <a id="linkPainel" href="painel.html">painel</a>
+        <a href="vol-dia.html">vol do dia</a>
       </nav>
     </div>
     <div class="controls">
@@ -224,18 +225,18 @@
         spotY.push(p);
       });
       const layout = {
-        paper_bgcolor: "#122238", plot_bgcolor: "#122238",
-        font: { color: "#e8eef5", size: 12 },
+        paper_bgcolor: "#141414", plot_bgcolor: "#141414",
+        font: { color: "#e8e8e8", size: 12 },
         margin: { l: 56, r: 56, t: 42, b: 40 },
         legend: { orientation: "h", y: 1.12 },
         title: `${serie.s} · ${serie.t} · strike ${dinheiro(serie.k)}${serie.venc ? " · venc. " + fmtData(serie.venc) : ""}`,
-        xaxis: { type: "date", gridcolor: "#2a3f5f" },
-        yaxis: { title: "Prêmio", type: "linear", gridcolor: "#2a3f5f", tickformat: ".2f" },
+        xaxis: { type: "date", gridcolor: "#2a2a2a" },
+        yaxis: { title: "Prêmio", type: "linear", gridcolor: "#2a2a2a", tickformat: ".2f" },
         yaxis2: { title: "Spot", type: "linear", overlaying: "y", side: "right", showgrid: false, tickformat: ".2f" }
       };
       Plotly.newPlot("chartPreco", [
         { x: serie.d, y: serie.p, name: "Prêmio", type: "scatter", mode: "lines", line: { color: "#f87171", width: 2 } },
-        { x: spotX, y: spotY, name: pacote.ticker, type: "scatter", mode: "lines", yaxis: "y2", line: { color: "#6eb5ff", width: 1.6 } }
+        { x: spotX, y: spotY, name: pacote.ticker, type: "scatter", mode: "lines", yaxis: "y2", line: { color: "#c4c4c4", width: 1.6 } }
       ], layout, { responsive: true });
     }
     function render() {
