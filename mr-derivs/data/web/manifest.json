@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-08T04:29:53-0300",
+  "atualizado_em": "2026-12-08T10:52:28-0300",
   "carrego": "juros",
   "periodo_dias": 365,
   "periodo_inicio": "2025-12-08",
@@ -125,7 +125,7 @@
     },
     {
       "ticker": "MGLU3",
-      "n_pontos": 234,
+      "n_pontos": 238,
       "ultima": "2026-12-07",
       "inicio": "2025-12-08",
       "fim": "2026-12-07"
@@ -202,7 +202,7 @@
     },
     {
       "ticker": "AXIA3",
-      "n_pontos": 236,
+      "n_pontos": 237,
       "ultima": "2026-12-07",
       "inicio": "2025-12-08",
       "fim": "2026-12-07"
@@ -244,7 +244,7 @@
     },
     {
       "ticker": "MRVE3",
-      "n_pontos": 233,
+      "n_pontos": 237,
       "ultima": "2026-12-07",
       "inicio": "2025-12-08",
       "fim": "2026-12-07"
@@ -279,7 +279,7 @@
     },
     {
       "ticker": "MOVI3",
-      "n_pontos": 231,
+      "n_pontos": 236,
       "ultima": "2026-12-07",
       "inicio": "2025-12-08",
       "fim": "2026-12-07"

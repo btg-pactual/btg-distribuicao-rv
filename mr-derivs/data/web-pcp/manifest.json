@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-08T05:16:52-0300",
+  "atualizado_em": "2026-12-08T11:40:55-0300",
   "carrego": "pcp",
   "periodo_dias": 365,
   "periodo_inicio": "2025-12-08",
@@ -125,7 +125,7 @@
     },
     {
       "ticker": "MGLU3",
-      "n_pontos": 227,
+      "n_pontos": 233,
       "ultima": "2026-12-07",
       "inicio": "2025-12-08",
       "fim": "2026-12-07"
@@ -244,7 +244,7 @@
     },
     {
       "ticker": "MRVE3",
-      "n_pontos": 232,
+      "n_pontos": 235,
       "ultima": "2026-12-07",
       "inicio": "2025-12-08",
       "fim": "2026-12-07"
@@ -279,7 +279,7 @@
     },
     {
       "ticker": "MOVI3",
-      "n_pontos": 175,
+      "n_pontos": 177,
       "ultima": "2026-12-07",
       "inicio": "2025-12-08",
       "fim": "2026-12-07"
