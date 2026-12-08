@@ -17,9 +17,8 @@
     }
     .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
     .brand-row { display: flex; align-items: center; gap: 12px; }
-    .brand h1 { font-size: 36px; font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
-    .brand h1 span { color: var(--accent); }
-    .chopp { width: 46px; height: 58px; flex: none; display: block; }
+    .brand h1 { font-size: 36px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: #fff; }
+    .chopp { width: 52px; height: 52px; flex: none; display: block; }
     .metodos { display: flex; gap: 18px; flex-wrap: wrap; }
     .metodos a { color: var(--muted); font-size: 13px; text-decoration: none; border-bottom: 2px solid transparent; padding-bottom: 2px; }
     .metodos a.on { color: var(--text); border-bottom-color: var(--accent); }
@@ -48,25 +47,24 @@
   <header>
     <div class="brand">
       <div class="brand-row">
-        <svg class="chopp" viewBox="0 0 80 96" role="img" aria-label="Copo de chopp">
+        <svg class="chopp" viewBox="0 0 68 68" role="img" aria-label="Copo de chopp">
           <defs>
-            <linearGradient id="choppBeer" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ffe07a"/><stop offset="42%" stop-color="#f0a31c"/><stop offset="100%" stop-color="#c56a12"/>
-            </linearGradient>
-            <linearGradient id="choppGlass" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#f7fbfe"/><stop offset="50%" stop-color="#eef4fa"/><stop offset="100%" stop-color="#f7fbfe"/>
-            </linearGradient>
-            <clipPath id="choppIn"><path d="M20 30 H60 C59 46 55 60 51.2 70 H28.8 C25 60 21 46 20 30 Z"/></clipPath>
+            <marker id="choppSeta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M1 1.6 L8.4 5 L1 8.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <clipPath id="choppMiolo"><rect x="13" y="25" width="30" height="30" rx="4"/></clipPath>
           </defs>
-          <path d="M17 29 C17 44 23 60 27 71 L24 74 L24 82 Q24 88 30 88 L50 88 Q56 88 56 82 L56 74 L53 71 C57 60 63 44 63 29 Q63 22 40 22 Q17 22 17 29 Z" fill="url(#choppGlass)" stroke="#eef4fa" stroke-width="1.35"/>
-          <g clip-path="url(#choppIn)">
-            <rect x="16" y="44" width="48" height="32" fill="url(#choppBeer)"/>
-            <path d="M18 34 H62 V46 H18 Z" fill="#f4eee4"/>
-            <ellipse cx="40" cy="34" rx="20" ry="6.2" fill="#f7f2ea"/>
+          <rect x="11" y="22" width="34" height="36" rx="8" fill="#e39a10"/>
+          <rect x="11" y="22" width="34" height="36" rx="8" fill="none" stroke="#fff" stroke-width="2.6"/>
+          <path d="M45 29c8.5 0 11 4.5 11 9.5S53.5 48 45 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+          <ellipse cx="20" cy="20" rx="10" ry="8" fill="#fff"/>
+          <ellipse cx="32" cy="17" rx="11" ry="9" fill="#fff"/>
+          <ellipse cx="43" cy="21" rx="9" ry="7" fill="#fff"/>
+          <g clip-path="url(#choppMiolo)">
+            <path d="M16 48 L24 41 L29 44 L39 32" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#choppSeta)"/>
           </g>
-          <path d="M25 36 C24 48 26 60 29 68" stroke="#ffffff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round" fill="none"/>
         </svg>
-        <h1>Mr<span>.</span> Derivs</h1>
+        <h1>Mr Derivs</h1>
       </div>
       <nav class="metodos" aria-label="Metodologia">
         <a id="linkJuros" href="viz.html?modelo=juros">q = 0</a>
