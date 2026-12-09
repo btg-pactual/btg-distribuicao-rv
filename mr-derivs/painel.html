@@ -71,8 +71,13 @@
         <a id="linkPcp" href="viz.html?modelo=pcp">paridade call/put</a>
         <a id="linkOpcoes" href="opcoes.html">opções</a>
         <a id="linkPainel" class="on" href="painel.html">painel</a>
-        <a href="vol-dia.html">vol do dia</a>
+        <a href="vol-dia.html" data-local hidden>vol do dia</a>
       </nav>
+      <script>
+        if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+          document.querySelectorAll("[data-local]").forEach(function (el) { el.hidden = false; });
+        }
+      </script>
     </div>
     <div class="controls">
       <div>
