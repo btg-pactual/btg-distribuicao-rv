@@ -6,16 +6,16 @@
   <title>Mr Derivs — IV &amp; Opções B3</title>
   <style>
     :root {
-      --btg: #0b1f3a;
-      --btg-mid: #163a5f;
-      --link: #1a66b3;
-      --muted: #5c6b7a;
-      --line: #d0d8e2;
-      --bg: #eef2f6;
-      --card: #ffffff;
+      --btg: #e8e8e8;
+      --btg-mid: #141414;
+      --link: #d4d4d4;
+      --muted: #9a9a9a;
+      --line: #2a2a2a;
+      --bg: #000000;
+      --card: #141414;
       --accent: #00c37a;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    a { color: var(--link); }
     body {
       font-family: Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
       color: var(--btg);
@@ -23,12 +23,14 @@
       line-height: 1.5;
     }
     .hero {
-      background: linear-gradient(135deg, #0a1628 0%, var(--btg-mid) 60%, #1e4d7b 100%);
+      background: #000000;
+      border-bottom: 1px solid #2a2a2a;
       color: #fff;
       padding: 32px 24px 36px;
     }
     .hero-inner { max-width: 920px; margin: 0 auto; }
-    h1 { font-size: clamp(26px, 4vw, 36px); margin-top: 8px; }
+    h1 { font-size: clamp(26px, 4vw, 36px); margin-top: 8px; display: flex; align-items: center; gap: 12px; color: #fff; }
+    .chopp { width: 52px; height: 52px; flex: none; }
     .lede { margin-top: 10px; color: rgba(255,255,255,.85); max-width: 40em; font-size: 15px; }
     .back { color: rgba(255,255,255,.9); font-size: 13px; text-decoration: none; font-weight: 600; }
     .back:hover { text-decoration: underline; }
@@ -44,7 +46,7 @@
     .status { font-family: ui-monospace, Consolas, monospace; font-size: 13px; white-space: pre-wrap; }
     .ok { color: #0a7a4b; font-weight: 700; }
     .warn { color: #b45309; font-weight: 700; }
-    code { background: #eef2f6; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
+    code { background: #000000; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
     ul { margin: 10px 0 0 18px; font-size: 14px; color: var(--muted); }
     .footer { margin-top: 24px; font-size: 11px; color: var(--muted); text-align: center; }
   </style>
@@ -53,13 +55,13 @@
   <header class="hero">
     <div class="hero-inner">
       <a class="back" href="../index.html">← Distribuição RV</a>
-      <h1>Mr Derivs</h1>
+      <h1><svg class="chopp" viewBox="0 0 68 68" role="img" aria-label="Copo de chopp"><defs><marker id="choppSeta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1.6 L8.4 5 L1 8.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><clipPath id="choppMiolo"><rect x="13" y="25" width="30" height="30" rx="4"/></clipPath></defs><rect x="11" y="22" width="34" height="36" rx="8" fill="#e39a10"/><rect x="11" y="22" width="34" height="36" rx="8" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M45 29c8.5 0 11 4.5 11 9.5S53.5 48 45 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="20" cy="20" rx="10" ry="8" fill="#fff"/><ellipse cx="32" cy="17" rx="11" ry="9" fill="#fff"/><ellipse cx="43" cy="21" rx="9" ry="7" fill="#fff"/><g clip-path="url(#choppMiolo)"><path d="M16 48 L24 41 L29 44 L39 32" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#choppSeta)"/></g></svg>Mr Derivs</h1>
       <p class="lede">
         Vol implícita, skew/smile FVOL e IV vs realizada — consulta pelo navegador (GitHub Pages)
         ou app Shiny completo no R local.
       </p>
       <p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;">
-        <a href="viz.html" style="display:inline-block;background:#00c37a;color:#0a1628;font-weight:700;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:14px;">
+        <a href="viz.html" style="display:inline-block;background:#00c37a;color:#000000;font-weight:700;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:14px;">
           Skew &amp; Smile →
         </a>
         <a href="quant.html" style="display:inline-block;background:rgba(255,255,255,.12);color:#fff;font-weight:700;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,.35);">

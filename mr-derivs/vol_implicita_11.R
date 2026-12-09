@@ -209,7 +209,7 @@ rodar_vol_implicita <- function(
   usar_apenas_vencimento_mensal = TRUE,
   atm_band = 0.03,
   iv_atm_min = 0.05,
-  iv_atm_max = 1.00,
+  iv_atm_max = 3,
   carrego = c("juros", "pcp", "btc", "hibrido"),
   max_fw_rel_pcp = 0.15,
   cache_dir = DEFAULT_RB3_CACHE,
@@ -800,8 +800,10 @@ calibrar_fvol_dia <- function(df) {
 
   if (nrow(df_front) < 3) return(NULL)
 
-  # ATM de mercado robusto: mediana das IVs proximas do forward.
-  # Evita que um unico negocio ruim perto do forward contamine a serie inteira.
+  # ATM de mercado: mediana das IVs a ate 3% do forward.
+  # Um negocio isolado nao define o dia. O teto e 300%, o mesmo da curva.
+  # 100% descartava a vol ATM quando ela era de fato maior e a mediana
+  # caia em strikes longe do forward.
   df_front <- df_front |>
     dplyr::mutate(
       forward_tmp = underlying_price * exp((rate - yield) * time_to_maturity),
@@ -1758,7 +1760,7 @@ MIN_PONTOS_FVOL_RODAR <- 5
 USAR_APENAS_VENCIMENTO_MENSAL_RODAR <- TRUE
 ATM_BAND_RODAR       <- 0.03
 IV_ATM_MIN_RODAR     <- 0.05
-IV_ATM_MAX_RODAR     <- 1.00
+IV_ATM_MAX_RODAR     <- 3
 CARGEO_RODAR         <- "pcp"
 OUT_DIR_RODAR        <- DEFAULT_OUT_GRAPHICS
 if (!dir.exists(OUT_DIR_RODAR)) dir.create(OUT_DIR_RODAR, recursive = TRUE, showWarnings = FALSE)

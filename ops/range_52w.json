@@ -26,11 +26,11 @@
       "ticker": "AXIA3",
       "source": "Yahoo Finance AXIA3.SA",
       "high": 67.84,
-      "low": 45.22,
-      "last": 49.0,
+      "low": 0.0,
+      "last": 47.88,
       "n_days": 247,
-      "as_of": "2026-12-05",
-      "as_of_br": "05/12/2026"
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "ROXO34": {
       "ticker": "ROXO34",
@@ -76,11 +76,11 @@
       "ticker": "PACB11",
       "source": "Yahoo Finance PACB11.SA",
       "high": 12.72,
-      "low": 10.24,
-      "last": 11.57,
+      "low": 0.0,
+      "last": 11.48,
       "n_days": 246,
-      "as_of": "2026-12-05",
-      "as_of_br": "05/12/2026"
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "PTAX": {
       "ticker": "PTAX",
