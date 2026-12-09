@@ -655,7 +655,7 @@ interpretar_curva <- function(df) {
     )
   } else if (pct_vol <= 30) {
     sprintf(
-      "Vol ATM no percentil %s: barata contra o periodo. Comprar volatilidade combina melhor (straddle ou strangle comprado, ou call/put no vies), porque o premio de hoje esta abaixo da maior parte da amostra.",
+      "Vol ATM no percentil %s: barata contra o periodo. Comprar volatilidade combina melhor (straddle ou strangle comprado, ou só a call, ou só a put), porque o premio de hoje esta abaixo da maior parte da amostra.",
       grau(pct_vol)
     )
   } else {

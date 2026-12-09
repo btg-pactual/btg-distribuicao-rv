@@ -1459,7 +1459,7 @@
         porque = `A vol de ${prazo} está barata (${grau(pv)}) e a put barateou contra o período (skew no ${grau(psk)}). O hedge de baixa sai mais barato que o usual.`;
         cuidado = "Put vendida cobra pouco pela asa de baixa.";
       } else if (volBarata) {
-        estrutura = "Straddle comprado ou call/put no viés";
+        estrutura = "Straddle comprado, ou só a call, ou só a put";
         porque = `A vol ATM de ${prazo} está no percentil ${grau(pv)}, abaixo da maior parte da amostra. Comprar o prêmio combina melhor com este nível.`;
         cuidado = "Venda seca de vol neste percentil fica curta de prêmio.";
       } else if (putCara) {
@@ -1475,12 +1475,12 @@
         porque = `O nível da vol de ${prazo} está no miolo (${grau(pv)}), mas as asas estão caras (${grau(psm)}). Vender as pontas coleta o smile sem apostar num extremo de vol.`;
         cuidado = "Straddle vendido aposta no nível, que não está caro.";
       } else if (smileBarato) {
-        estrutura = "Compra de OTM no viés";
-        porque = `O nível da vol de ${prazo} está no miolo (${grau(pv)}) e as asas estão baratas (${grau(psm)}). Comprar a ponta do viés sai barata se a tese for de cauda.`;
+        estrutura = "Compra da call ou da put fora do dinheiro";
+        porque = `O nível da vol de ${prazo} está no miolo (${grau(pv)}) e as asas estão baratas (${grau(psm)}). Comprar a call ou a put fora do dinheiro sai barata se a tese for de cauda.`;
         cuidado = "Venda de smile recebe pouco neste percentil.";
       } else {
         estrutura = "Trava: call spread ou put spread";
-        porque = `Vol (${grau(pv)}), skew (${grau(psk)}) e smile (${grau(psm)}) da curva de ${prazo} estão no miolo da amostra. A trava expressa o viés sem comprar nem vender vol em extremo.`;
+        porque = `Vol (${grau(pv)}), skew (${grau(psk)}) e smile (${grau(psm)}) da curva de ${prazo} estão no miolo da amostra. A trava expressa a alta ou a baixa sem comprar nem vender vol em extremo.`;
         cuidado = "Straddle comprado ou vendido só pelo nível parte de um prêmio comum.";
       }
 
