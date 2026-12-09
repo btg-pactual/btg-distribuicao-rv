@@ -94,7 +94,6 @@
       padding: 8px 4px 4px;
       min-height: 320px;
     }
-    #chartSuperficie { min-height: 480px; height: 480px; }
     #chartDelta { min-height: 420px; height: 420px; }
     #chartDistSkew { min-height: 280px; height: 280px; }
     .alert {
@@ -389,7 +388,6 @@
       <p class="nums" id="posicaoTermo"></p>
       <p class="nums" id="posicaoNota"></p>
       <div id="chartDelta" class="chart" hidden></div>
-      <div id="chartSuperficie" class="chart" hidden></div>
     </section>
     <section class="sugestao" id="caudas" hidden>
       <h2>Retornos do papel</h2>
@@ -745,7 +743,6 @@
       const kpi = document.getElementById("posicaoKpi");
       const termo = document.getElementById("posicaoTermo");
       const nota = document.getElementById("posicaoNota");
-      const chart = document.getElementById("chartSuperficie");
       if (!box) return;
         if (!series.length) {
         box.hidden = true;
@@ -753,7 +750,6 @@
         if (gregas) gregas.hidden = true;
         if (window.Plotly) {
           Plotly.purge("chartDelta");
-          Plotly.purge("chartSuperficie");
         }
         return;
       }
@@ -793,14 +789,11 @@
         return `${c.nome} ${pctVol(ult.sigma_atm)} · ${grau} (${du})${carry}`;
       }).join(" · ");
 
-      const vivas = curvas.filter(c => c.viva && Number(c.last.sigma_atm) > 0 && Number(c.last.biz_days) > 0)
-        .sort((a, b) => Number(a.last.biz_days) - Number(b.last.biz_days));
-      nota.textContent = "O número verde é o percentil da leitura dentro da janela do gráfico. Erro quadrático é o desvio típico da curva contra os strikes, em pontos de vol, com mais peso no strike que negociou mais. " + (MODELO === "pcp" ? "O futuro da vol sai da paridade call/put: carrego positivo deixa o futuro abaixo do spot crescido na Selic." : "O futuro da vol é o spot crescido na taxa de juros, com carrego q igual a zero.") + " Risk reversal é a vol da call de 25 delta menos a vol da put de 25 delta. Negativo quer dizer put mais cara. Butterfly é a média das duas asas menos a ATM. A curva em delta é o prazo selecionado: à esquerda a asa da put, à direita a da call, e a linha é a parábola. Os pontos são os strikes que entraram no ajuste do último pregão, quando o cálculo já os gravou. A superfície junta os vencimentos vivos. Sem esses strikes, a malha fica de 80% a 120% do futuro. Gama é quantos pontos a delta anda se o papel anda 1%. Vega é o real por 1 ponto de vol, numa opção. Theta é o real por dia útil de quem está comprado. Vender inverte o sinal da vega e do theta.";
+      nota.textContent = "O número verde é o percentil da leitura dentro da janela do gráfico. Erro quadrático é o desvio típico da curva contra os strikes, em pontos de vol, com mais peso no strike que negociou mais. " + (MODELO === "pcp" ? "O futuro da vol sai da paridade call/put: carrego positivo deixa o futuro abaixo do spot crescido na Selic." : "O futuro da vol é o spot crescido na taxa de juros, com carrego q igual a zero.") + " Risk reversal é a vol da call de 25 delta menos a vol da put de 25 delta. Negativo quer dizer put mais cara. Butterfly é a média das duas asas menos a ATM. A curva em delta é o prazo selecionado: à esquerda a asa da put, à direita a da call, e a linha é a parábola. Os pontos são os strikes que entraram no ajuste do último pregão, quando o cálculo já os gravou. Gama é quantos pontos a delta anda se o papel anda 1%. Vega é o real por 1 ponto de vol, numa opção. Theta é o real por dia útil de quem está comprado. Vender inverte o sinal da vega e do theta.";
       const prazoSel = document.getElementById("prazo").value;
       const curvaSel = curvas.find(c => c.du === prazoSel);
       renderGregas(last, curvaSel);
       desenharCurvaDelta(last, curvaSel);
-      desenharSuperficie(vivas, chart);
     }
 
     function futuroDoAjuste(last, curva) {
@@ -907,34 +900,6 @@
       })).filter(s => s.m > 0 && s.iv > 0 && s.m >= 0.5 && s.m <= 1.8);
     }
 
-    function faixaMoneyness(vivas) {
-      const ms = [];
-      vivas.forEach(c => strikesDaCurva(c).forEach(s => ms.push(s.m)));
-      if (!ms.length) {
-        const out = [];
-        for (let m = 0.8; m <= 1.2001; m += 0.02) out.push(Math.round(m * 1000) / 1000);
-        return out;
-      }
-      let lo = Math.max(0.5, Math.min(...ms) - 0.02);
-      let hi = Math.min(1.8, Math.max(...ms) + 0.02);
-      const out = [];
-      for (let m = lo; m <= hi + 1e-9; m += 0.02) out.push(Math.round(m * 1000) / 1000);
-      return out.length ? out : [0.8, 1, 1.2];
-    }
-
-    function pontosLado(vivas, lado) {
-      const x = [], y = [], z = [];
-      vivas.forEach(c => {
-        const du = Math.round(Number(c.last.biz_days));
-        strikesDaCurva(c).filter(s => s.lado === lado).forEach(s => {
-          x.push(Math.round(s.m * 1000) / 10);
-          y.push(du);
-          z.push(Math.round(s.iv * 10000) / 100);
-        });
-      });
-      return { x, y, z };
-    }
-
     function cdfNormal(x) {
       const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741;
       const a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
@@ -1018,107 +983,6 @@
           type: "line", x0: x, x1: x, y0: 0, y1: 1, yref: "paper",
           line: { color: "#2a2a2a", width: 1, dash: "dot" }
         }))
-      }, { responsive: true });
-    }
-
-    function desenharSuperficie(vivas, chart) {
-      if (!window.Plotly) return;
-      if (!vivas.length) {
-        chart.hidden = true;
-        Plotly.purge("chartSuperficie");
-        return;
-      }
-      chart.hidden = false;
-      const moneys = faixaMoneyness(vivas);
-      const temStrike = vivas.some(c => strikesDaCurva(c).length);
-      const cena = {
-        bgcolor: "#141414",
-        xaxis: { title: "K/F", type: "linear", gridcolor: "#2a2a2a", color: "#e8e8e8" },
-        yaxis: { title: "Prazo (DU)", type: "linear", gridcolor: "#2a2a2a", color: "#e8e8e8" },
-        zaxis: { title: "IV (%)", type: "linear", gridcolor: "#2a2a2a", color: "#e8e8e8" },
-        camera: { eye: { x: 1.6, y: -1.5, z: 0.9 } }
-      };
-      const marca = (lado, cor) => {
-        const p = pontosLado(vivas, lado);
-        if (!p.x.length) return null;
-        return {
-          type: "scatter3d",
-          mode: "markers",
-          name: lado === "put" ? "Put" : "Call",
-          x: p.x, y: p.y, z: p.z,
-          marker: { color: cor, size: 3 }
-        };
-      };
-      if (vivas.length === 1) {
-        const row = vivas[0].last;
-        const atm = Number(row.sigma_atm);
-        const du = Number(row.biz_days);
-        const ys = moneys.map(m => {
-          const sn = Math.log(m) / (atm * Math.sqrt(du / 252));
-          const iv = ivPeloSn(atm, row.skew, row.smile, sn);
-          return iv == null ? null : iv * 100;
-        });
-        const traces = [{
-          x: moneys.map(m => Math.round(m * 1000) / 10),
-          y: ys,
-          type: "scatter",
-          mode: "lines",
-          name: "Curva",
-          line: { color: "#c4c4c4", width: 2 }
-        }];
-        ["call", "put"].forEach(lado => {
-          const pts = strikesDaCurva(vivas[0]).filter(s => s.lado === lado);
-          if (!pts.length) return;
-          traces.push({
-            x: pts.map(s => Math.round(s.m * 1000) / 10),
-            y: pts.map(s => Math.round(s.iv * 10000) / 100),
-            type: "scatter",
-            mode: "markers",
-            name: lado === "put" ? "Put" : "Call",
-            marker: { color: lado === "put" ? "#fbbf24" : "#34d399", size: 7 }
-          });
-        });
-        Plotly.newPlot("chartSuperficie", traces, {
-          ...plotLayout,
-          title: temStrike
-            ? `Strikes do vencimento vivo (${Math.round(du)} DU) e a curva ajustada.`
-            : `Smile do vencimento vivo (${Math.round(du)} DU). Falta um segundo prazo no mesmo pregão para a superfície.`,
-          xaxis: { title: "K/F (%)", type: "linear", gridcolor: "#2a2a2a" },
-          yaxis: { title: "IV (%)", type: "linear", gridcolor: "#2a2a2a" }
-        }, { responsive: true });
-        return;
-      }
-      const y = vivas.map(c => Math.round(Number(c.last.biz_days)));
-      const z = vivas.map(c => {
-        const atm = Number(c.last.sigma_atm);
-        const du = Number(c.last.biz_days);
-        return moneys.map(m => {
-          const sn = Math.log(m) / (atm * Math.sqrt(du / 252));
-          const iv = ivPeloSn(atm, c.last.skew, c.last.smile, sn);
-          return iv == null ? null : Math.round(iv * 10000) / 100;
-        });
-      });
-      const traces = [{
-        type: "surface",
-        name: "Curva",
-        x: moneys.map(m => Math.round(m * 1000) / 10),
-        y,
-        z,
-        colorscale: "Blues",
-        showscale: false,
-        contours: { z: { show: true, usecolormap: true, project: { z: true } } }
-      }];
-      const call = marca("call", "#34d399");
-      const put = marca("put", "#fbbf24");
-      if (call) traces.push(call);
-      if (put) traces.push(put);
-      Plotly.newPlot("chartSuperficie", traces, {
-        ...plotLayout,
-        title: temStrike
-          ? "Superfície dos vencimentos vivos, com os strikes do último pregão"
-          : "Superfície dos vencimentos vivos",
-        margin: { l: 0, r: 0, t: 40, b: 0 },
-        scene: cena
       }, { responsive: true });
     }
 
