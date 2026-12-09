@@ -1932,8 +1932,8 @@
       const notaModo = document.getElementById("notaModo");
       if (notaModo) {
         notaModo.textContent = MODELO === "pcp"
-          ? "O futuro da vol sai da call menos a put, no mesmo strike. Carrego positivo deixa esse futuro abaixo do spot crescido na Selic."
-          : "O futuro da vol é o spot crescido na Selic até o vencimento. O dividendo q entra como zero, então nada é tirado desse futuro.";
+          ? "O strike é normalizado pelo futuro, ln(K/F) dividido pela vol ATM e pela raiz do prazo. Na paridade, esse F sai da call menos a put no mesmo strike."
+          : "O strike é normalizado pelo futuro, ln(K/F) dividido pela vol ATM e pela raiz do prazo. Com q = 0, esse F é o spot crescido na Selic.";
       }
       const op = document.getElementById("linkOpcoes");
       if (op) {
