@@ -55,7 +55,6 @@
       color: #fff;
     }
     .chopp { width: 52px; height: 52px; flex: none; display: block; }
-    .modo-nota { color: var(--muted); font-size: 13px; line-height: 1.45; max-width: 36em; margin: 0; }
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -287,7 +286,6 @@
           document.querySelectorAll("[data-local]").forEach(function (el) { el.hidden = false; });
         }
       </script>
-      <p class="modo-nota" id="notaModo"></p>
     </div>
     <div class="controls">
       <div>
@@ -1929,12 +1927,6 @@
       };
       aplicar("linkJuros", "juros");
       aplicar("linkPcp", "pcp");
-      const notaModo = document.getElementById("notaModo");
-      if (notaModo) {
-        notaModo.textContent = MODELO === "pcp"
-          ? "O strike é normalizado pelo futuro, ln(K/F) dividido pela vol ATM e pela raiz do prazo. Na paridade, esse F sai da call menos a put no mesmo strike."
-          : "O strike é normalizado pelo futuro, ln(K/F) dividido pela vol ATM e pela raiz do prazo. q = 0 zera o dividendo nesse futuro.";
-      }
       const op = document.getElementById("linkOpcoes");
       if (op) {
         const q = new URLSearchParams();

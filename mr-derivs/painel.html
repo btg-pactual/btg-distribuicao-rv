@@ -19,7 +19,6 @@
     .brand-row { display: flex; align-items: center; gap: 12px; }
     .brand h1 { font-size: 36px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: #fff; }
     .chopp { width: 52px; height: 52px; flex: none; display: block; }
-    .modo-nota { color: var(--muted); font-size: 13px; line-height: 1.45; max-width: 36em; margin: 0; }
     .metodos { display: flex; gap: 18px; flex-wrap: wrap; }
     .metodos a { color: var(--muted); font-size: 13px; text-decoration: none; border-bottom: 2px solid transparent; padding-bottom: 2px; }
     .metodos a.on { color: var(--text); border-bottom-color: var(--accent); }
@@ -79,7 +78,6 @@
           document.querySelectorAll("[data-local]").forEach(function (el) { el.hidden = false; });
         }
       </script>
-      <p class="modo-nota" id="notaModo"></p>
     </div>
     <div class="controls">
       <div>
@@ -227,12 +225,6 @@
     function desenhar() {
       const modelo = modeloEl.value;
       const prazo = prazoEl.value;
-      const notaModo = document.getElementById("notaModo");
-      if (notaModo) {
-        notaModo.textContent = modelo === "pcp"
-          ? "O strike é normalizado pelo futuro, ln(K/F) dividido pela vol ATM e pela raiz do prazo. Na paridade, esse F sai da call menos a put no mesmo strike."
-          : "O strike é normalizado pelo futuro, ln(K/F) dividido pela vol ATM e pela raiz do prazo. q = 0 zera o dividendo nesse futuro.";
-      }
       const pack = cache[modelo];
       if (!pack) return;
       const q = new URLSearchParams();
@@ -329,7 +321,6 @@
     modeloEl.addEventListener("change", mostrar);
     prazoEl.addEventListener("change", desenhar);
     corteEl.addEventListener("change", desenhar);
-    desenhar();
     mostrar();
   </script>
 </body>
