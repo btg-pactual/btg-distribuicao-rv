@@ -231,7 +231,7 @@
       if (notaModo) {
         notaModo.textContent = modelo === "pcp"
           ? "O strike é normalizado pelo futuro, ln(K/F) dividido pela vol ATM e pela raiz do prazo. Na paridade, esse F sai da call menos a put no mesmo strike."
-          : "O strike é normalizado pelo futuro, ln(K/F) dividido pela vol ATM e pela raiz do prazo. Com q = 0, esse F é o spot crescido na Selic.";
+          : "O strike é normalizado pelo futuro, ln(K/F) dividido pela vol ATM e pela raiz do prazo. q = 0 zera o dividendo nesse futuro.";
       }
       const pack = cache[modelo];
       if (!pack) return;
