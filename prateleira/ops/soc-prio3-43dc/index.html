@@ -137,7 +137,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-bottom:14px}
     <h2>Research BTG</h2>
     <a class="research-link" href="https://content.btgpactual.com/research/ativo/PRIO3" target="_blank" rel="noopener">Abrir PRIO3 no Research <span class="arrow" aria-hidden="true">→</span></a>
   </div>
-  <div class="research-grid"><div><div class="lbl">Preço atual</div><div class="val ">R$ 59,30</div></div><div><div class="lbl">Recomendação</div><div class="val buy">Compra</div></div><div><div class="lbl">Preço-alvo</div><div class="val ">R$ 73,00</div></div><div><div class="lbl">Potencial</div><div class="val buy">+23,10%</div></div></div><p class="research-note">Spot do fechamento anterior (07/12/2026) · preço-alvo atualizado em 23/11/2026 · atualizado às 18h30 · fonte Research BTG.</p><div class="research-actions"><button type="button" class="research-btn" id="btnResearchTarget">Ver preço-alvo no gráfico</button></div>
+  <div class="research-grid"><div><div class="lbl">Preço atual</div><div class="val ">R$ 59,55</div></div><div><div class="lbl">Recomendação</div><div class="val buy">Compra</div></div><div><div class="lbl">Preço-alvo</div><div class="val ">R$ 73,00</div></div><div><div class="lbl">Potencial</div><div class="val buy">+22,59%</div></div></div><p class="research-note">Spot do fechamento anterior (09/12/2026) · preço-alvo atualizado em 08/12/2026 · atualizado às 18h30 · fonte Research BTG.</p><div class="research-actions"><button type="button" class="research-btn" id="btnResearchTarget">Ver preço-alvo no gráfico</button></div>
 </section>
 
 
@@ -152,8 +152,8 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-bottom:14px}
           <table class="struct-table">
             <thead><tr><th></th><th>R$</th><th>vs spot</th></tr></thead>
             <tbody>
-              <tr><td>Máximo</td><td><strong>74,60</strong></td><td>+25,8%</td></tr>
-              <tr><td>Mínimo</td><td><strong>38,10</strong></td><td>-35,8%</td></tr>
+              <tr><td>Máximo</td><td><strong>74,60</strong></td><td>+25,3%</td></tr>
+              <tr><td>Mínimo</td><td><strong>38,10</strong></td><td>-36,0%</td></tr>
             </tbody>
           </table>
           <p class="legend-note">
@@ -217,8 +217,8 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-bottom:14px}
 
 <section class="speech-box insights-box">
   <h2>Insights Research BTG</h2>
-  <ul class="research-bullets"><li>A PRIO reportou 3T26 acima do esperado, com EBITDA ajustado ex-IFRS 16 de US$1,071 bi, alta de 22% t/t e 11% acima das estimativas, apoiado por produção recorde de 191,6 mil bpd, vendas de 17,2 mi de barris e custo de extração de…</li><li>O lucro líquido ex-IFRS 16 somou US$521 mi e o fluxo de caixa ao acionista atingiu ~US$657 mi, apesar de capex de US$247 mi e pressão de capital de giro.</li><li>Na prévia do trimestre, a expectativa era de EBITDA de ~US$968 mi, com volumes escoados de 17,2 mi de barris, custo de ~US$8/bbl e FCFE de US$587 mi, o que reforça a surpresa positiva do print.</li></ul>
-  <p class="research-note">Insights BTG · 23/11/2026 · fonte Research BTG.</p>
+  <ul class="research-bullets"><li>A PRIO entregou 3T26 acima do esperado, com EBITDA ajustado ex-IFRS 16 de US$1,07 bi, alta de 22% t/t e 11% acima das estimativas, apoiado por produção recorde de 191,6 kbpd, vendas de 17,2 mi bbl, melhor realização de preços e custo de…</li><li>O lucro líquido ex-IFRS 16 somou US$521 mi e o FCFE ficou em ~US$657 mi no trimestre. Na prévia, o BTG projetava EBITDA de ~US$968 mi, FCFE de US$587 mi, volumes escoados de 17,2 mi bbl e lifting cost de ~US$8/bbl, já indicando o melhor…</li><li>Em Peregrino, cinco poços devem sustentar ~100 kbpd, Wahoo produz ~40 kboed nos quatro poços iniciais e Frade/Arapuçá ampliam o inventário para 2028–2029. A administração indicou dívida líquida de ~US$3 bi ao fim de 2027, equivalente a…</li></ul>
+  <p class="research-note">Insights BTG · 08/12/2026 · fonte Research BTG.</p>
 </section>
 
 <p class="footer-alert">
@@ -231,7 +231,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-bottom:14px}
   var X_MIN=-30,X_MAX=40,Y_MIN=-30,Y_MAX=10;
   var PAD={l:48,t:24,r:48,b:24},VW=600,VH=400;
   var PLOT_W=VW-PAD.l-PAD.r,PLOT_H=VH-PAD.t-PAD.b;
-  var RESEARCH_X=23.1029;
+  var RESEARCH_X=22.5861;
   var KO_VAR=-12.0, CUPON=3.59;
   function structureReturn(x){ if (x <= KO_VAR) return x; return CUPON; }
   function regimeFor(x){ if (x <= KO_VAR) return 'KO: acompanha o ativo.'; return 'Cupom SOC +3.59%.'; }

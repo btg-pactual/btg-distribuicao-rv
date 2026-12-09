@@ -137,7 +137,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-bottom:14px}
     <h2>Research BTG</h2>
     <a class="research-link" href="https://content.btgpactual.com/research/ativo/SMFT3" target="_blank" rel="noopener">Abrir SMFT3 no Research <span class="arrow" aria-hidden="true">→</span></a>
   </div>
-  <div class="research-grid"><div><div class="lbl">Preço atual</div><div class="val ">R$ 20,18</div></div><div><div class="lbl">Recomendação</div><div class="val buy">Compra</div></div><div><div class="lbl">Preço-alvo</div><div class="val ">R$ 30,00</div></div><div><div class="lbl">Potencial</div><div class="val buy">+48,66%</div></div></div><p class="research-note">Spot do fechamento anterior (07/12/2026) · preço-alvo atualizado em 04/12/2026 · atualizado às 18h30 · fonte Research BTG.</p><div class="research-actions"><button type="button" class="research-btn" id="btnResearchTarget">Ver preço-alvo no gráfico</button></div>
+  <div class="research-grid"><div><div class="lbl">Preço atual</div><div class="val ">R$ 19,48</div></div><div><div class="lbl">Recomendação</div><div class="val buy">Compra</div></div><div><div class="lbl">Preço-alvo</div><div class="val ">R$ 30,00</div></div><div><div class="lbl">Potencial</div><div class="val buy">+54,00%</div></div></div><p class="research-note">Spot do fechamento anterior (09/12/2026) · preço-alvo atualizado em 08/12/2026 · atualizado às 18h30 · fonte Research BTG.</p><div class="research-actions"><button type="button" class="research-btn" id="btnResearchTarget">Ver preço-alvo no gráfico</button></div>
 </section>
 
 
@@ -152,8 +152,8 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-bottom:14px}
           <table class="struct-table">
             <thead><tr><th></th><th>R$</th><th>vs spot</th></tr></thead>
             <tbody>
-              <tr><td>Máximo</td><td><strong>26,10</strong></td><td>+29,3%</td></tr>
-              <tr><td>Mínimo</td><td><strong>14,00</strong></td><td>-30,6%</td></tr>
+              <tr><td>Máximo</td><td><strong>26,10</strong></td><td>+34,0%</td></tr>
+              <tr><td>Mínimo</td><td><strong>14,00</strong></td><td>-28,1%</td></tr>
             </tbody>
           </table>
           <p class="legend-note">
@@ -217,8 +217,8 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-bottom:14px}
 
 <section class="speech-box insights-box">
   <h2>Insights Research BTG</h2>
-  <ul class="research-bullets"><li>A Smart Fit reportou 3T26 forte, com receita líquida de R$ 2,35 bi (+29% a/a), EBITDA ajustado recorde de R$ 763 mi (+30%) e margem de 32,5%, além de lucro líquido recorrente de R$ 248 mi (+40%). A base direta chegou a 5,7 mi de alunos…</li><li>A receita da operação “Outros”, que inclui o TotalPass, avançou 50%, para R$ 226 mi, e sua participação no lucro bruto caixa consolidado passou de 10% para 17% em 12 meses. O lucro bruto caixa atingiu R$ 1,21 bi, com margem de 51,3%, e…</li><li>México e demais países da América Latina já representam 64% da receita das academias próprias. No TotalPass, a rede parceira alcançou ~50 mil academias no Brasil e México, com participação de mercado de 37% no Brasil e 78% no México…</li></ul>
-  <p class="research-note">Insights BTG · 04/12/2026 · fonte Research BTG.</p>
+  <ul class="research-bullets"><li>A Smart Fit reportou 3T26 forte, com receita líquida de R$ 2,35 bi (+29% a/a), EBITDA ajustado recorde de R$ 763 mi (+30%) e margem de 32,5%, além de lucro líquido recorrente de R$ 248 mi (+40%).</li><li>O lucro bruto caixa somou R$ 1,21 bi, com margem de 51,3%, e o negócio de academias seguiu apoiado por expansão de rede, reajustes de preço e maior contribuição de mercados fora do Brasil. Na prévia do trimestre, o BTG já indicava alta…</li><li>Brasil, México e demais países da América Latina cresceram 20%, 24% e 34%, respectivamente, com ticket médio em alta de 18%, 10% e 15%. O segmento Outros, que inclui o TotalPass, avançou 50% a/a para R$ 226 mi e elevou sua participação…</li></ul>
+  <p class="research-note">Insights BTG · 08/12/2026 · fonte Research BTG.</p>
 </section>
 
 <p class="footer-alert">
@@ -231,7 +231,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-bottom:14px}
   var X_MIN=-50,X_MAX=80,Y_MIN=-50,Y_MAX=40;
   var PAD={l:48,t:24,r:48,b:24},VW=600,VH=400;
   var PLOT_W=VW-PAD.l-PAD.r,PLOT_H=VH-PAD.t-PAD.b;
-  var RESEARCH_X=48.6620;
+  var RESEARCH_X=54.0041;
   var L=-15.0, H=21.6, CAP=21.6;
   function structureReturn(x){ if (x <= L) return x; if (x < 0) return 0; if (x < H) return Math.min(2*x, CAP); return CAP; }
   function regimeFor(x){ if (x <= L) return 'Put KO atingida: perde a proteção e acompanha o ativo.'; if (x < 0) return 'Put KO viva: proteção até a barreira — piso 0%.'; if (2*x < CAP) return 'Alta acelerada: 2× (ainda abaixo do teto).'; if (x < H) return 'Teto do KO atingido — ganho limitado a '+CAP.toFixed(1).replace('.',',')+'%.'; return 'Call vanilla / KO: teto '+CAP.toFixed(1).replace('.',',')+'% (limitado ao KO).'; }

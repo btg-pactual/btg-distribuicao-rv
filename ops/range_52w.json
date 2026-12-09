@@ -1,26 +1,26 @@
 {
-  "updated_at": "2026-12-07T16:45:57Z",
-  "as_of_br": "07/12/2026",
+  "updated_at": "2026-12-09T18:41:51Z",
+  "as_of_br": "09/12/2026",
   "tickers": {
     "VALE3": {
       "ticker": "VALE3",
       "source": "Yahoo Finance VALE3.SA",
       "high": 91.62,
       "low": 54.61,
-      "last": 57.59,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 58.13,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "PETR4": {
       "ticker": "PETR4",
       "source": "Yahoo Finance PETR4.SA",
       "high": 59.79,
       "low": 29.53,
-      "last": 42.45,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 41.33,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "AXIA3": {
       "ticker": "AXIA3",
@@ -37,40 +37,40 @@
       "source": "Yahoo Finance ROXO34.SA",
       "high": 16.57,
       "low": 9.47,
-      "last": 11.51,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 12.38,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "ITUB4": {
       "ticker": "ITUB4",
       "source": "Yahoo Finance ITUB4.SA",
       "high": 50.85,
       "low": 37.35,
-      "last": 40.47,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 39.16,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "EMBJ3": {
       "ticker": "EMBJ3",
       "source": "Yahoo Finance EMBJ3.SA",
       "high": 116.78,
       "low": 68.08,
-      "last": 108.77,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 114.27,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "EQTL3": {
       "ticker": "EQTL3",
       "source": "Yahoo Finance EQTL3.SA",
       "high": 51.26,
       "low": 31.36,
-      "last": 37.12,
-      "n_days": 247,
-      "as_of": "2026-12-05",
-      "as_of_br": "05/12/2026"
+      "last": 35.68,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "PACB11": {
       "ticker": "PACB11",
@@ -87,30 +87,30 @@
       "source": "BCB Olinda PTAX",
       "high": 5.9708,
       "low": 4.8973,
-      "last": 5.6706,
+      "last": 5.6853,
       "n_days": 253,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "WEGE3": {
       "ticker": "WEGE3",
       "source": "Yahoo Finance WEGE3.SA",
       "high": 54.53,
       "low": 41.15,
-      "last": 49.07,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 48.85,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "JBSS32": {
       "ticker": "JBSS32",
       "source": "Yahoo Finance JBSS32.SA",
       "high": 93.74,
       "low": 55.44,
-      "last": 72.72,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 73.6,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "MOTV3": {
       "ticker": "MOTV3",
@@ -137,20 +137,20 @@
       "source": "Yahoo Finance SBSP3.SA",
       "high": 35.318,
       "low": 23.17,
-      "last": 28.9,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 28.24,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "VBBR3": {
       "ticker": "VBBR3",
       "source": "Yahoo Finance VBBR3.SA",
       "high": 41.22,
       "low": 24.15,
-      "last": 32.16,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 33.24,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "GGBR4": {
       "ticker": "GGBR4",
@@ -187,50 +187,50 @@
       "source": "Yahoo Finance GOLB11.SA",
       "high": 120.0,
       "low": 87.8,
-      "last": 96.47,
-      "n_days": 117,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 96.94,
+      "n_days": 119,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "SUZB3": {
       "ticker": "SUZB3",
       "source": "Yahoo Finance SUZB3.SA",
       "high": 59.65,
       "low": 39.17,
-      "last": 51.46,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 50.8,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "T1TW34": {
       "ticker": "T1TW34",
       "source": "Yahoo Finance T1TW34.SA",
       "high": 357.7,
       "low": 244.64,
-      "last": 327.03,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 340.5,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "SPCX34": {
       "ticker": "SPCX34",
       "source": "Yahoo Finance SPCX34.SA",
       "high": 75.51,
       "low": 35.49,
-      "last": 48.95,
-      "n_days": 123,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 52.25,
+      "n_days": 125,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "BBAS3": {
       "ticker": "BBAS3",
       "source": "Yahoo Finance BBAS3.SA",
       "high": 27.81,
       "low": 14.02,
-      "last": 15.47,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 15.68,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "ABEV3": {
       "ticker": "ABEV3",
@@ -247,10 +247,10 @@
       "source": "Yahoo Finance ANTH34.SA",
       "high": 88.5,
       "low": 54.63,
-      "last": 82.95,
-      "n_days": 11,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 84.6,
+      "n_days": 13,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "DOLB11": {
       "ticker": "DOLB11",
@@ -267,30 +267,30 @@
       "source": "Yahoo Finance NVDC34.SA",
       "high": 25.88,
       "low": 14.88,
-      "last": 15.39,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 15.7,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "AURA33": {
       "ticker": "AURA33",
       "source": "Yahoo Finance AURA33.SA",
       "high": 182.9,
-      "low": 73.0,
-      "last": 132.75,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "low": 73.5,
+      "last": 133.92,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "INBR34": {
       "ticker": "INBR34",
       "source": "Yahoo Finance INBR34.SA",
       "high": 53.5,
       "low": 20.62,
-      "last": 23.58,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 23.47,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "FLRY3": {
       "ticker": "FLRY3",
@@ -307,30 +307,30 @@
       "source": "Yahoo Finance MBRF3.SA",
       "high": 22.81,
       "low": 14.49,
-      "last": 17.25,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 17.52,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "LREN3": {
       "ticker": "LREN3",
       "source": "Yahoo Finance LREN3.SA",
       "high": 16.25,
-      "low": 8.68,
-      "last": 9.07,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "low": 8.65,
+      "last": 9.11,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "ENEV3": {
       "ticker": "ENEV3",
       "source": "Yahoo Finance ENEV3.SA",
       "high": 32.4,
       "low": 17.7,
-      "last": 29.84,
-      "n_days": 247,
-      "as_of": "2026-11-30",
-      "as_of_br": "30/11/2026"
+      "last": 27.66,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "NASD11": {
       "ticker": "NASD11",
@@ -347,80 +347,80 @@
       "source": "Yahoo Finance TSMC34.SA",
       "high": 309.32,
       "low": 189.86,
-      "last": 242.05,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 240.51,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "AMZO34": {
       "ticker": "AMZO34",
       "source": "Yahoo Finance AMZO34.SA",
       "high": 80.97,
       "low": 51.1,
-      "last": 72.16,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 73.51,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "BBDC4": {
       "ticker": "BBDC4",
       "source": "Yahoo Finance BBDC4.SA",
       "high": 23.0,
       "low": 13.44,
-      "last": 14.29,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 14.05,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "TOTS3": {
       "ticker": "TOTS3",
       "source": "Yahoo Finance TOTS3.SA",
       "high": 48.0,
       "low": 26.5,
-      "last": 33.93,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 32.0,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "PRIO3": {
       "ticker": "PRIO3",
       "source": "Yahoo Finance PRIO3.SA",
       "high": 74.6,
       "low": 38.1,
-      "last": 59.26,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 59.54,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "CYRE3": {
       "ticker": "CYRE3",
       "source": "Yahoo Finance CYRE3.SA",
-      "high": 36.13,
+      "high": 35.91,
       "low": 16.26,
-      "last": 20.61,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 20.16,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "SMFT3": {
       "ticker": "SMFT3",
       "source": "Yahoo Finance SMFT3.SA",
       "high": 26.1,
       "low": 14.0,
-      "last": 20.18,
-      "n_days": 247,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 19.49,
+      "n_days": 248,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     },
     "C2RW34": {
       "ticker": "C2RW34",
       "source": "Yahoo Finance C2RW34.SA",
       "high": 71.45,
       "low": 36.4925,
-      "last": 63.11,
-      "n_days": 132,
-      "as_of": "2026-12-07",
-      "as_of_br": "07/12/2026"
+      "last": 64.35,
+      "n_days": 134,
+      "as_of": "2026-12-09",
+      "as_of_br": "09/12/2026"
     }
   }
 }

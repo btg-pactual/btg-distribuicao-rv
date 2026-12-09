@@ -137,7 +137,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-bottom:14px}
     <h2>Research BTG</h2>
     <a class="research-link" href="https://content.btgpactual.com/research/ativo/VALE3" target="_blank" rel="noopener">Abrir VALE3 no Research <span class="arrow" aria-hidden="true">→</span></a>
   </div>
-  <div class="research-grid"><div><div class="lbl">Preço atual</div><div class="val ">R$ 57,57</div></div><div><div class="lbl">Recomendação</div><div class="val buy">Compra</div></div><div><div class="lbl">Preço-alvo</div><div class="val ">R$ 75,00</div></div><div><div class="lbl">Potencial</div><div class="val buy">+30,28%</div></div></div><p class="research-note">Spot do fechamento anterior (07/12/2026) · preço-alvo atualizado em 01/12/2026 · atualizado às 18h30 · fonte Research BTG.</p><div class="research-actions"><button type="button" class="research-btn" id="btnResearchTarget">Ver preço-alvo no gráfico</button></div>
+  <div class="research-grid"><div><div class="lbl">Preço atual</div><div class="val ">R$ 58,13</div></div><div><div class="lbl">Recomendação</div><div class="val buy">Compra</div></div><div><div class="lbl">Preço-alvo</div><div class="val ">R$ 75,00</div></div><div><div class="lbl">Potencial</div><div class="val buy">+29,02%</div></div></div><p class="research-note">Spot do fechamento anterior (09/12/2026) · preço-alvo atualizado em 08/12/2026 · atualizado às 18h30 · fonte Research BTG.</p><div class="research-actions"><button type="button" class="research-btn" id="btnResearchTarget">Ver preço-alvo no gráfico</button></div>
 </section>
 
 
@@ -152,8 +152,8 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-bottom:14px}
           <table class="struct-table">
             <thead><tr><th></th><th>R$</th><th>vs spot</th></tr></thead>
             <tbody>
-              <tr><td>Máximo</td><td><strong>91,62</strong></td><td>+59,1%</td></tr>
-              <tr><td>Mínimo</td><td><strong>54,61</strong></td><td>-5,1%</td></tr>
+              <tr><td>Máximo</td><td><strong>91,62</strong></td><td>+57,6%</td></tr>
+              <tr><td>Mínimo</td><td><strong>54,61</strong></td><td>-6,1%</td></tr>
             </tbody>
           </table>
           <p class="legend-note">
@@ -217,8 +217,8 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-bottom:14px}
 
 <section class="speech-box insights-box">
   <h2>Insights Research BTG</h2>
-  <ul class="research-bullets"><li>A Vale reportou no 3T26 EBITDA de US$3,5 bi, queda de 14% t/t e 20% a/a, 2% abaixo da estimativa, pressionado por minério de ferro realizado de US$85,1/t, volumes mais fracos em Carajás e recuo de 27% a/a em Serra Norte; o fluxo de…</li><li>Para 2027, o guidance indica produção de minério de ferro de 325–340 Mt e pelotas de 32–36 Mt, com cobre em 385–405 kt, C1 de US$22–23,5/t, custo total de US$58–64/t, ganhos de eficiência de US$1 bi no Vale Pulse e capex de US$5,3–5,7…</li><li>A leitura consolidada é de disciplina de capital e foco maior em rentabilidade do que em volume, em um mercado ainda pressionado por minério perto de US$89–90/t, frete Brasil-China entre ~US$32/t e US$42/t e avanço mais rápido de Simandou.</li></ul>
-  <p class="research-note">Insights BTG · 01/12/2026 · fonte Research BTG.</p>
+  <ul class="research-bullets"><li>No 3T26, a Vale reportou EBITDA de US$3,5 bi, queda de 14% t/t e 20% a/a, 2% abaixo da estimativa, pressionado por preços realizados mais fracos no minério de ferro, a US$85,1/t, e por problemas operacionais em Carajás.</li><li>Em Ferrosos, o EBITDA foi de US$2,6 bi, enquanto Metais Básicos ajudou a compensar com US$1,1 bi e alta de 61% a/a. Na prévia e nas leituras para o curto prazo, o tom seguiu cauteloso: a companhia indicou produção de minério no piso do…</li><li>O programa Vale Pulse deve gerar US$1 bi em eficiência em 2027. Em cobre, a meta segue em 450–500 kt até 2030 e 700 kt até 2035, reforçando a diversificação, embora o minério de ferro ainda dite lucros e desempenho da ação. No…</li></ul>
+  <p class="research-note">Insights BTG · 08/12/2026 · fonte Research BTG.</p>
 </section>
 
 <p class="footer-alert">
@@ -231,7 +231,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-bottom:14px}
   var X_MIN=-40,X_MAX=59,Y_MIN=-5,Y_MAX=55;
   var PAD={l:48,t:24,r:48,b:24},VW=600,VH=400;
   var PLOT_W=VW-PAD.l-PAD.r,PLOT_H=VH-PAD.t-PAD.b;
-  var RESEARCH_X=30.2762;
+  var RESEARCH_X=29.0212;
   var C=10.0, KC=0.0, CC=10.0, L=-30.0, H=43.63, PEAK_DN=39.99, PEAK_UP=43.62;
   function structureReturn(x){ if (x <= L) return C; if (x >= H) return CC; return x + Math.max(C - x, 0) + Math.max(KC - x, 0); }
   function regimeFor(x){ if (x <= L || x >= H) return 'Barreira: cupom de +'+C.toFixed(2).replace('.',',')+'%.'; if (x < KC) return 'Cupom mais a queda.'; if (x < C) return 'Cupom de +'+C.toFixed(2).replace('.',',')+'%.'; return 'Acompanha o ativo.'; }
