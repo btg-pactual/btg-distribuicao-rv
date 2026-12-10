@@ -137,7 +137,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-bottom:14px}
     <h2>Research BTG</h2>
     <a class="research-link" href="https://content.btgpactual.com/research/ativo/ITUB4" target="_blank" rel="noopener">Abrir ITUB4 no Research <span class="arrow" aria-hidden="true">→</span></a>
   </div>
-  <div class="research-grid"><div><div class="lbl">Preço atual</div><div class="val ">R$ 40,46</div></div><div><div class="lbl">Recomendação</div><div class="val buy">Compra</div></div><div><div class="lbl">Preço-alvo</div><div class="val ">R$ 53,00</div></div><div><div class="lbl">Potencial</div><div class="val buy">+30,99%</div></div></div><p class="research-note">Spot do fechamento anterior (07/12/2026) · preço-alvo atualizado em 04/12/2026 · atualizado às 18h30 · fonte Research BTG.</p><div class="research-actions"><button type="button" class="research-btn" id="btnResearchTarget">Ver preço-alvo no gráfico</button></div>
+  <div class="research-grid"><div><div class="lbl">Preço atual</div><div class="val ">R$ 39,12</div></div><div><div class="lbl">Recomendação</div><div class="val buy">Compra</div></div><div><div class="lbl">Preço-alvo</div><div class="val ">R$ 53,00</div></div><div><div class="lbl">Potencial</div><div class="val buy">+35,48%</div></div></div><p class="research-note">Spot do fechamento anterior (09/12/2026) · preço-alvo atualizado em 08/12/2026 · atualizado às 18h30 · fonte Research BTG.</p><div class="research-actions"><button type="button" class="research-btn" id="btnResearchTarget">Ver preço-alvo no gráfico</button></div>
 </section>
 
 
@@ -152,12 +152,12 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-bottom:14px}
           <table class="struct-table">
             <thead><tr><th></th><th>R$</th><th>vs spot</th></tr></thead>
             <tbody>
-              <tr><td>Máximo</td><td><strong>50,85</strong></td><td>+25,7%</td></tr>
-              <tr><td>Mínimo</td><td><strong>0,00</strong></td><td>-100,0%</td></tr>
+              <tr><td>Máximo</td><td><strong>50,85</strong></td><td>+30,0%</td></tr>
+              <tr><td>Mínimo</td><td><strong>37,35</strong></td><td>-4,5%</td></tr>
             </tbody>
           </table>
           <p class="legend-note">
-            Máx./mín. dos últimos ~12 meses (até o Dia D (09/12/2026)).
+            Máx./mín. dos últimos ~12 meses (até o Dia D (10/12/2026)).
             Fonte: Yahoo Finance ITUB4.SA.
           </p>
         </div>
@@ -228,8 +228,8 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-bottom:14px}
 
 <section class="speech-box insights-box">
   <h2>Insights Research BTG</h2>
-  <ul class="research-bullets"><li>O Itaú reportou no 3T26 lucro líquido ajustado de R$12,6 bi, alta de 2% t/t e 6% a/a, com ROE de 23,6%, em linha com o mercado, sustentado por balanço robusto e expansão da carteira.</li><li>O crédito cresceu 2% t/t e 10% a/a, a margem financeira total somou R$34,6 bi, alta de 3% t/t e 8% a/a, com margem com clientes de R$33,2 bi e mercado de R$1,3 bi, enquanto serviços seguiram mais fracos, em R$11,0 bi, e despesas não…</li><li>Na qualidade de ativos, a inadimplência de 15–90 dias caiu para 1,7% e a acima de 90 dias subiu para 2,0%, com custo de crédito líquido de R$9,2 bi; o CET1 avançou 40 bps, para 12,7%, com LCR de 206% e NSFR de 124%.</li></ul>
-  <p class="research-note">Insights BTG · 04/12/2026 · fonte Research BTG.</p>
+  <ul class="research-bullets"><li>O Itaú reportou no 3T26 lucro líquido ajustado de R$12,6 bi, alta de 2% t/t e 6% a/a, com ROE de 23,6%, resultado em linha com o mercado e levemente abaixo do BTG.</li><li>A margem financeira total somou R$34,6 bi, alta de 3% t/t e 8% a/a, apoiada por margem com mercado de R$1,3 bi, enquanto a carteira de crédito avançou 2% t/t e 10% a/a, com tração em PMEs, pessoas físicas e grandes empresas. Nos KPIs, a…</li><li>O CET1 subiu para 12,7%, com LCR de 206% e NSFR de 124%, reforçando a leitura de balanço sólido. No capital, a proposta de elevar a CSLL dos bancos de 20% para 25% implicaria, em sensibilidade baseada no 3T26, redução de ~4% no lucro do…</li></ul>
+  <p class="research-note">Insights BTG · 08/12/2026 · fonte Research BTG.</p>
 </section>
 
 <p class="footer-alert">
@@ -242,7 +242,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-bottom:14px}
   var X_MIN=-50,X_MAX=50,Y_MIN=-50,Y_MAX=50;
   var PAD={l:48,t:24,r:48,b:24},VW=600,VH=400;
   var PLOT_W=VW-PAD.l-PAD.r,PLOT_H=VH-PAD.t-PAD.b;
-  var RESEARCH_X=30.9936;
+  var RESEARCH_X=35.4806;
   var PUT=90.0, CALL=112.0, CDI_PERIOD=5.139860;
   function structureReturn(x){ var st=100+x; return st+Math.max(PUT-st,0)-Math.max(st-CALL,0)-100; }
   function regimeFor(x){ if (x <= PUT-100) return 'Piso da put.'; if (x >= CALL-100) return 'Teto da call.'; return 'Participa 1:1.'; }
