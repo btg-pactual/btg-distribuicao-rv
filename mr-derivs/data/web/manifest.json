@@ -5,6 +5,90 @@
   "periodo_inicio": "2025-12-12",
   "tickers": [
     {
+      "ticker": "BOVA11",
+      "n_pontos": 247,
+      "ultima": "2026-12-10",
+      "inicio": "2025-12-11",
+      "fim": "2026-12-10"
+    },
+    {
+      "ticker": "IBOV11",
+      "n_pontos": 210,
+      "ultima": "2026-12-10",
+      "inicio": "2025-12-12",
+      "fim": "2026-12-10"
+    },
+    {
+      "ticker": "SMAL11",
+      "n_pontos": 241,
+      "ultima": "2026-12-10",
+      "inicio": "2025-12-11",
+      "fim": "2026-12-10"
+    },
+    {
+      "ticker": "PETR4",
+      "n_pontos": 244,
+      "ultima": "2026-12-10",
+      "inicio": "2025-12-11",
+      "fim": "2026-12-10"
+    },
+    {
+      "ticker": "VALE3",
+      "n_pontos": 243,
+      "ultima": "2026-12-10",
+      "inicio": "2025-12-11",
+      "fim": "2026-12-10"
+    },
+    {
+      "ticker": "ITUB4",
+      "n_pontos": 246,
+      "ultima": "2026-12-10",
+      "inicio": "2025-12-11",
+      "fim": "2026-12-10"
+    },
+    {
+      "ticker": "BBDC4",
+      "n_pontos": 244,
+      "ultima": "2026-12-10",
+      "inicio": "2025-12-11",
+      "fim": "2026-12-10"
+    },
+    {
+      "ticker": "BBAS3",
+      "n_pontos": 245,
+      "ultima": "2026-12-10",
+      "inicio": "2025-12-11",
+      "fim": "2026-12-10"
+    },
+    {
+      "ticker": "BPAC11",
+      "n_pontos": 240,
+      "ultima": "2026-12-10",
+      "inicio": "2025-12-11",
+      "fim": "2026-12-10"
+    },
+    {
+      "ticker": "BBSE3",
+      "n_pontos": 241,
+      "ultima": "2026-12-10",
+      "inicio": "2025-12-11",
+      "fim": "2026-12-10"
+    },
+    {
+      "ticker": "ITSA4",
+      "n_pontos": 241,
+      "ultima": "2026-12-10",
+      "inicio": "2025-12-11",
+      "fim": "2026-12-10"
+    },
+    {
+      "ticker": "ABEV3",
+      "n_pontos": 240,
+      "ultima": "2026-12-10",
+      "inicio": "2025-12-11",
+      "fim": "2026-12-10"
+    },
+    {
       "ticker": "WEGE3",
       "n_pontos": 235,
       "ultima": "2026-12-11",

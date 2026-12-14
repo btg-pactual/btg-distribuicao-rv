@@ -162,6 +162,30 @@ exportar_prazo <- function(tk, pref, du) {
   )
 }
 
+serie_ja_publicada <- function(tk) {
+  out_file <- file.path(out_dir, paste0(tk, ".json"))
+  if (!file.exists(out_file)) return(NULL)
+  antigo <- tryCatch(
+    jsonlite::fromJSON(out_file, simplifyVector = FALSE),
+    error = function(e) NULL
+  )
+  ser <- antigo$series
+  if (is.null(antigo) || is.null(ser) || !length(ser)) return(NULL)
+  n_pts <- length(ser)
+  ult <- ser[[n_pts]]$refdate
+  ini <- antigo$bounds$inicio
+  fim <- antigo$bounds$fim
+  if (is.null(ini) || !nzchar(ini)) ini <- ser[[1]]$refdate
+  if (is.null(fim) || !nzchar(fim)) fim <- ult
+  list(
+    ticker = tk,
+    n_pontos = n_pts,
+    ultima = ult,
+    inicio = ini,
+    fim = fim
+  )
+}
+
 for (tk in tickers) {
   tk <- toupper(trimws(tk))
   if (!nzchar(tk)) next
@@ -189,13 +213,24 @@ for (tk in tickers) {
   }
   if (!length(prazos)) {
     # No topo do script, $<<- procura o objeto no ambiente pai e nao acha.
-    manifest$erros <- c(
-      manifest$erros,
-      list(list(ticker = tk, mensagem = paste(vapply(erros_prazo, function(e) {
-        paste0(e$du, " DU: ", e$mensagem)
-      }, character(1)), collapse = " | ")))
-    )
-    job_log("  sem curva para ", tk, "; segue o proximo ativo")
+    msg <- paste(vapply(erros_prazo, function(e) {
+      paste0(e$du, " DU: ", e$mensagem)
+    }, character(1)), collapse = " | ")
+    anterior <- serie_ja_publicada(tk)
+    if (!is.null(anterior)) {
+      manifest$tickers[[length(manifest$tickers) + 1L]] <- anterior
+      manifest$erros <- c(
+        manifest$erros,
+        list(list(ticker = tk, mensagem = paste0("manteve serie anterior | ", msg)))
+      )
+      job_log("  falhou, mantem ", tk, " no painel ate ", anterior$ultima)
+    } else {
+      manifest$erros <- c(
+        manifest$erros,
+        list(list(ticker = tk, mensagem = msg))
+      )
+      job_log("  sem curva para ", tk, "; segue o proximo ativo")
+    }
     next
   }
   base <- if (!is.null(prazos[["21"]])) prazos[["21"]] else prazos[[1]]
