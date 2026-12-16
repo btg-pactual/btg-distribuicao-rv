@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mr. Derivs · carteira</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+  <style>
+    :root {
+      --bg: #000000; --panel: #141414; --line: #2a2a2a;
+      --text: #e8e8e8; --muted: #9a9a9a; --accent: #00c37a; --link: #d4d4d4; --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Segoe UI, system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    header {
+      padding: 22px 24px 18px; border-bottom: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+    .brand h1 { font-size: 36px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: #fff; }
+    .chopp { width: 52px; height: 52px; flex: none; display: block; }
+    .metodos { display: flex; gap: 18px; flex-wrap: wrap; }
+    .metodos a { color: var(--muted); font-size: 13px; text-decoration: none; border-bottom: 2px solid transparent; padding-bottom: 2px; }
+    .metodos a.on { color: var(--text); border-bottom-color: var(--accent); }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+    label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; display: block; margin-bottom: 4px; }
+    select, input[type="number"] {
+      background: var(--panel); color: var(--text); border: 1px solid var(--line);
+      border-radius: 4px; padding: 8px 10px; font-size: 14px;
+    }
+    select { min-width: 140px; }
+    input[type="number"] { width: 88px; }
+    button {
+      background: var(--accent); color: #000; border: 0; border-radius: 4px;
+      padding: 8px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    button.ghost { background: transparent; color: var(--link); border: 1px solid var(--line); font-weight: 600; }
+    button.linkish { background: none; color: var(--muted); border: 0; padding: 8px 0; font-weight: 600; }
+    main { padding: 18px 24px 40px; }
+    .nota { color: var(--muted); font-size: 13px; line-height: 1.45; max-width: 860px; margin-bottom: 14px; }
+    .meta { color: var(--muted); font-size: 12px; margin: 12px 0; }
+    .alert { background: #3d2a12; border: 1px solid #b45309; color: #fde68a; padding: 14px 16px; border-radius: 6px; margin-bottom: 16px; }
+    .editor, .tbl-wrap, .kpi {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px 16px;
+    }
+    .editor { margin-bottom: 14px; }
+    .acoes { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+    .kpi { display: flex; flex-wrap: wrap; gap: 18px 28px; margin-bottom: 14px; }
+    .kpi div { min-width: 120px; }
+    .kpi span { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+    .kpi strong { font-size: 20px; font-weight: 700; }
+    #chart { min-height: 420px; height: 420px; }
+    .lado-short { color: var(--warn); }
+    .lado-long { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-row">
+        <svg class="chopp" viewBox="0 0 68 68" role="img" aria-label="Copo de chopp">
+          <defs>
+            <marker id="choppSeta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M1 1.6 L8.4 5 L1 8.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <clipPath id="choppMiolo"><rect x="13" y="25" width="30" height="30" rx="4"/></clipPath>
+          </defs>
+          <rect x="11" y="22" width="34" height="36" rx="8" fill="#e39a10"/>
+          <rect x="11" y="22" width="34" height="36" rx="8" fill="none" stroke="#fff" stroke-width="2.6"/>
+          <path d="M45 29c8.5 0 11 4.5 11 9.5S53.5 48 45 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+          <ellipse cx="20" cy="20" rx="10" ry="8" fill="#fff"/>
+          <ellipse cx="32" cy="17" rx="11" ry="9" fill="#fff"/>
+          <ellipse cx="43" cy="21" rx="9" ry="7" fill="#fff"/>
+          <g clip-path="url(#choppMiolo)">
+            <path d="M16 48 L24 41 L29 44 L39 32" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#choppSeta)"/>
+          </g>
+        </svg>
+        <h1>Mr Derivs</h1>
+      </div>
+      <nav class="metodos" aria-label="Metodologia">
+        <a href="viz.html?modelo=juros">q = 0</a>
+        <a href="viz.html?modelo=pcp">paridade call/put</a>
+        <a href="opcoes.html">opções</a>
+        <a href="painel.html">painel</a>
+        <a class="on" href="carteira.html">carteira</a>
+        <a href="vol-dia.html" data-local hidden>vol do dia</a>
+      </nav>
+      <script>
+        if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+          document.querySelectorAll("[data-local]").forEach(function (el) { el.hidden = false; });
+        }
+      </script>
+    </div>
+    <div class="controls">
+      <div>
+        <label for="janela">Janela</label>
+        <select id="janela">
+          <option value="21">1 mês (21 pregões)</option>
+          <option value="63" selected>3 meses (63 pregões)</option>
+          <option value="126">6 meses (126 pregões)</option>
+          <option value="0">amostra inteira</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main>
+    <p class="nota">Backtest da carteira no preço de fechamento de cada papel. Long ganha a alta e short ganha a queda. O peso é a fatia do valor bruto: três pernas com peso 1 entram com um terço cada. Sem aluguel e sem custo. A curva começa em 100 no primeiro pregão em que todas as pernas têm preço.</p>
+    <div class="alert" id="banner" hidden></div>
+    <section class="editor">
+      <table>
+        <thead>
+          <tr>
+            <th>Ativo</th>
+            <th>Lado</th>
+            <th>Peso</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="pernas"></tbody>
+      </table>
+      <div class="acoes">
+        <button type="button" id="adicionar">Adicionar</button>
+        <button type="button" class="ghost" id="igual">Peso igual</button>
+      </div>
+    </section>
+    <div class="kpi" id="kpi" hidden></div>
+    <p class="meta" id="meta"></p>
+    <div id="chart"></div>
+    <div class="tbl-wrap" id="resultado" hidden></div>
+  </main>
+  <script>
+    const CORES = ["#fbbf24", "#60a5fa", "#f472b6", "#a78bfa", "#fb7185", "#2dd4bf", "#e8e8e8", "#86efac"];
+    const plotLayout = {
+      paper_bgcolor: "#141414",
+      plot_bgcolor: "#141414",
+      font: { color: "#e8e8e8", size: 11 },
+      margin: { l: 52, r: 24, t: 36, b: 40 },
+      legend: { orientation: "h", y: 1.14 },
+      hovermode: "x unified",
+      xaxis: { type: "date", gridcolor: "#2a2a2a", zerolinecolor: "#2a2a2a" },
+      yaxis: { title: "Índice", type: "linear", gridcolor: "#2a2a2a", zerolinecolor: "#2a2a2a" }
+    };
+
+    let livro = [];
+    let pernas = [];
+    const cachePreco = new Map();
+    let pedido = 0;
+
+    function padrao() {
+      return [
+        { ticker: "PETR4", lado: "long", peso: 1 },
+        { ticker: "VALE3", lado: "long", peso: 1 },
+        { ticker: "BOVA11", lado: "short", peso: 1 }
+      ];
+    }
+
+    function mostrarErro(msg) {
+      const el = document.getElementById("banner");
+      if (!msg) { el.hidden = true; el.textContent = ""; return; }
+      el.hidden = false;
+      el.textContent = msg;
+    }
+
+    function fmtData(iso) {
+      const p = String(iso || "").split("-");
+      if (p.length !== 3) return iso || "";
+      return p[2] + "/" + p[1] + "/" + p[0];
+    }
+
+    function fmtPct(x) {
+      if (!Number.isFinite(x)) return "n/d";
+      const sinal = x > 0 ? "+" : "";
+      return sinal + (x * 100).toFixed(2) + "%";
+    }
+
+    function lerUrl() {
+      const q = new URLSearchParams(location.search);
+      const bruto = q.get("legs");
+      if (!bruto) return null;
+      const out = [];
+      bruto.split(",").forEach(function (parte) {
+        const ped = parte.split(":");
+        if (ped.length < 3) return;
+        const lado = ped[1] === "S" || ped[1] === "short" ? "short" : "long";
+        const peso = Number(ped[2]);
+        if (!ped[0] || !(peso > 0)) return;
+        out.push({ ticker: ped[0].toUpperCase(), lado: lado, peso: peso });
+      });
+      const janela = q.get("janela");
+      if (janela != null && document.getElementById("janela").querySelector('option[value="' + janela + '"]')) {
+        document.getElementById("janela").value = janela;
+      }
+      return out.length ? out : null;
+    }
+
+    function lerSalvo() {
+      try {
+        const raw = localStorage.getItem("mrderivs.carteira");
+        if (!raw) return null;
+        const j = JSON.parse(raw);
+        if (!Array.isArray(j) || !j.length) return null;
+        return j.map(function (p) {
+          return {
+            ticker: String(p.ticker || "").toUpperCase(),
+            lado: p.lado === "short" ? "short" : "long",
+            peso: Number(p.peso) > 0 ? Number(p.peso) : 1
+          };
+        }).filter(function (p) { return p.ticker; });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function gravar() {
+      const q = new URLSearchParams();
+      q.set("legs", pernas.map(function (p) {
+        return p.ticker + ":" + (p.lado === "short" ? "S" : "L") + ":" + p.peso;
+      }).join(","));
+      q.set("janela", document.getElementById("janela").value);
+      history.replaceState(null, "", "carteira.html?" + q.toString());
+      try { localStorage.setItem("mrderivs.carteira", JSON.stringify(pernas)); } catch (e) {}
+    }
+
+    function opcoesTicker(atual) {
+      const nomes = livro.slice();
+      if (atual && nomes.indexOf(atual) < 0) nomes.unshift(atual);
+      return nomes.map(function (tk) {
+        return '<option value="' + tk + '"' + (tk === atual ? " selected" : "") + ">" + tk + "</option>";
+      }).join("");
+    }
+
+    function desenharPernas() {
+      const body = document.getElementById("pernas");
+      body.innerHTML = pernas.map(function (p, i) {
+        return '<tr data-i="' + i + '">' +
+          '<td><select data-campo="ticker" aria-label="Ativo">' + opcoesTicker(p.ticker) + "</select></td>" +
+          '<td><select data-campo="lado" aria-label="Lado">' +
+            '<option value="long"' + (p.lado === "long" ? " selected" : "") + ">long</option>" +
+            '<option value="short"' + (p.lado === "short" ? " selected" : "") + ">short</option>" +
+          "</select></td>" +
+          '<td><input data-campo="peso" type="number" min="0.01" step="0.1" value="' + p.peso + '" aria-label="Peso" /></td>' +
+          '<td><button type="button" class="linkish" data-campo="tirar">tirar</button></td>' +
+          "</tr>";
+      }).join("");
+    }
+
+    function lerTabela() {
+      const linhas = document.querySelectorAll("#pernas tr");
+      const out = [];
+      linhas.forEach(function (tr) {
+        const ticker = tr.querySelector('[data-campo="ticker"]').value;
+        const lado = tr.querySelector('[data-campo="lado"]').value === "short" ? "short" : "long";
+        const peso = Number(tr.querySelector('[data-campo="peso"]').value);
+        if (!ticker || !(peso > 0)) return;
+        out.push({ ticker: ticker, lado: lado, peso: peso });
+      });
+      return out;
+    }
+
+    async function precosDe(ticker) {
+      if (cachePreco.has(ticker)) return cachePreco.get(ticker);
+      const r = await fetch("data/web/" + ticker + ".json", { cache: "no-store" });
+      if (!r.ok) throw new Error("Sem série de " + ticker);
+      const j = await r.json();
+      const mapa = new Map();
+      (j.series || []).forEach(function (row) {
+        const px = Number(row.underlying_price);
+        if (row.refdate && px > 0) mapa.set(row.refdate, px);
+      });
+      const serie = Array.from(mapa.entries()).sort(function (a, b) { return a[0] < b[0] ? -1 : 1; });
+      cachePreco.set(ticker, serie);
+      return serie;
+    }
+
+    function desvio(xs) {
+      if (xs.length < 2) return null;
+      const m = xs.reduce(function (a, b) { return a + b; }, 0) / xs.length;
+      const v = xs.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / (xs.length - 1);
+      return Math.sqrt(v);
+    }
+
+    function quedaMaxima(indice) {
+      let pico = indice[0];
+      let dd = 0;
+      indice.forEach(function (v) {
+        if (v > pico) pico = v;
+        const q = v / pico - 1;
+        if (q < dd) dd = q;
+      });
+      return dd;
+    }
+
+    async function calcular() {
+      const id = ++pedido;
+      pernas = lerTabela();
+      gravar();
+      if (pernas.length < 1) {
+        mostrarErro("Inclua ao menos um ativo.");
+        document.getElementById("kpi").hidden = true;
+        document.getElementById("resultado").hidden = true;
+        document.getElementById("meta").textContent = "";
+        if (window.Plotly) Plotly.purge("chart");
+        return;
+      }
+      const vistos = {};
+      for (let i = 0; i < pernas.length; i++) {
+        if (vistos[pernas[i].ticker]) {
+          mostrarErro(pernas[i].ticker + " está duas vezes. Deixe um lado só.");
+          return;
+        }
+        vistos[pernas[i].ticker] = true;
+      }
+      mostrarErro("");
+      document.getElementById("meta").textContent = "Lendo preços…";
+      let series;
+      try {
+        series = await Promise.all(pernas.map(function (p) { return precosDe(p.ticker); }));
+      } catch (e) {
+        if (id !== pedido) return;
+        mostrarErro(e.message || "Falha ao ler a série.");
+        return;
+      }
+      if (id !== pedido) return;
+
+      const mapas = series.map(function (serie) { return new Map(serie); });
+      let datas = series[0].map(function (par) { return par[0]; });
+      for (let i = 1; i < mapas.length; i++) {
+        const tem = mapas[i];
+        datas = datas.filter(function (d) { return tem.has(d); });
+      }
+      const nJanela = Number(document.getElementById("janela").value);
+      if (nJanela > 0 && datas.length > nJanela + 1) datas = datas.slice(datas.length - (nJanela + 1));
+      if (datas.length < 2) {
+        mostrarErro("Pregões em comum insuficientes para essa carteira.");
+        document.getElementById("kpi").hidden = true;
+        document.getElementById("resultado").hidden = true;
+        if (window.Plotly) Plotly.purge("chart");
+        document.getElementById("meta").textContent = "";
+        return;
+      }
+
+      const bruto = pernas.reduce(function (a, p) { return a + p.peso; }, 0);
+      const rets = [];
+      const indice = [100];
+      const porPerna = pernas.map(function () { return [100]; });
+      for (let t = 1; t < datas.length; t++) {
+        let rCarteira = 0;
+        for (let i = 0; i < pernas.length; i++) {
+          const p0 = mapas[i].get(datas[t - 1]);
+          const p1 = mapas[i].get(datas[t]);
+          const r = p1 / p0 - 1;
+          const sinal = pernas[i].lado === "short" ? -1 : 1;
+          const fatia = pernas[i].peso / bruto;
+          rCarteira += sinal * fatia * r;
+          porPerna[i].push(porPerna[i][porPerna[i].length - 1] * (1 + sinal * r));
+        }
+        rets.push(rCarteira);
+        indice.push(indice[indice.length - 1] * (1 + rCarteira));
+      }
+
+      const total = indice[indice.length - 1] / 100 - 1;
+      const n = rets.length;
+      const vol = desvio(rets);
+      const aa = n > 1 ? Math.pow(1 + total, 252 / n) - 1 : null;
+      const volAa = vol != null ? vol * Math.sqrt(252) : null;
+      const dd = quedaMaxima(indice);
+
+      document.getElementById("kpi").hidden = false;
+      document.getElementById("kpi").innerHTML =
+        "<div><span>Resultado</span><strong>" + fmtPct(total) + "</strong></div>" +
+        "<div><span>Resultado a.a.</span><strong>" + fmtPct(aa) + "</strong></div>" +
+        "<div><span>Vol a.a.</span><strong>" + fmtPct(volAa) + "</strong></div>" +
+        "<div><span>Queda máxima</span><strong>" + fmtPct(dd) + "</strong></div>" +
+        "<div><span>Pregões</span><strong>" + n + "</strong></div>";
+
+      document.getElementById("meta").textContent =
+        fmtData(datas[0]) + " a " + fmtData(datas[datas.length - 1]) +
+        " · " + n + " pregões em comum · índice 100 no início · sem aluguel e sem custo";
+
+      const traces = [{
+        x: datas, y: indice, name: "Carteira", type: "scatter", mode: "lines",
+        line: { color: "#00c37a", width: 2.4 }
+      }];
+      pernas.forEach(function (p, i) {
+        traces.push({
+          x: datas,
+          y: porPerna[i],
+          name: p.ticker + " " + p.lado,
+          type: "scatter",
+          mode: "lines",
+          line: { color: CORES[i % CORES.length], width: 1.2 }
+        });
+      });
+      Plotly.newPlot("chart", traces, {
+        ...plotLayout,
+        title: "Carteira",
+        yaxis: { ...plotLayout.yaxis, type: "linear" },
+        shapes: [{
+          type: "line", xref: "paper", x0: 0, x1: 1, y0: 100, y1: 100,
+          line: { color: "#3a3a3a", width: 1, dash: "dot" }
+        }]
+      }, { responsive: true, displayModeBar: false });
+
+      const linhas = pernas.map(function (p, i) {
+        const p0 = mapas[i].get(datas[0]);
+        const p1 = mapas[i].get(datas[datas.length - 1]);
+        const variacao = p1 / p0 - 1;
+        const resultadoPerna = porPerna[i][porPerna[i].length - 1] / 100 - 1;
+        const cls = p.lado === "short" ? "lado-short" : "lado-long";
+        return "<tr><td>" + p.ticker + "</td><td class=\"" + cls + "\">" + p.lado + "</td><td>" +
+          p.peso + "</td><td>" + ((p.peso / bruto) * 100).toFixed(1) + "%</td><td>" +
+          p0.toFixed(2) + "</td><td>" + p1.toFixed(2) + "</td><td>" + fmtPct(variacao) +
+          "</td><td>" + fmtPct(resultadoPerna) + "</td></tr>";
+      }).join("");
+      const box = document.getElementById("resultado");
+      box.hidden = false;
+      box.innerHTML =
+        "<table><thead><tr><th>Ativo</th><th>Lado</th><th>Peso</th><th>Fatia</th><th>Preço início</th><th>Preço fim</th><th>Variação</th><th>Perna</th></tr></thead><tbody>" +
+        linhas + "</tbody></table>";
+    }
+
+    document.getElementById("pernas").addEventListener("change", function () {
+      calcular();
+    });
+    document.getElementById("pernas").addEventListener("click", function (ev) {
+      const btn = ev.target.closest("[data-campo='tirar']");
+      if (!btn) return;
+      const tr = btn.closest("tr");
+      const i = Number(tr.dataset.i);
+      pernas = lerTabela();
+      pernas.splice(i, 1);
+      desenharPernas();
+      calcular();
+    });
+    document.getElementById("adicionar").addEventListener("click", function () {
+      pernas = lerTabela();
+      const usados = {};
+      pernas.forEach(function (p) { usados[p.ticker] = true; });
+      const livre = livro.filter(function (tk) { return !usados[tk]; })[0] || (livro[0] || "");
+      if (!livre) return;
+      pernas.push({ ticker: livre, lado: "long", peso: 1 });
+      desenharPernas();
+      calcular();
+    });
+    document.getElementById("igual").addEventListener("click", function () {
+      pernas = lerTabela().map(function (p) { return { ticker: p.ticker, lado: p.lado, peso: 1 }; });
+      desenharPernas();
+      calcular();
+    });
+    document.getElementById("janela").addEventListener("change", function () {
+      calcular();
+    });
+
+    async function iniciar() {
+      const manRes = await fetch("data/web/manifest.json", { cache: "no-store" });
+      if (!manRes.ok) {
+        mostrarErro("Sem a lista de ativos.");
+        return;
+      }
+      const man = await manRes.json();
+      livro = (man.tickers || []).map(function (t) { return t.ticker; }).filter(Boolean);
+      livro.sort();
+      pernas = lerUrl() || lerSalvo() || padrao();
+      pernas = pernas.filter(function (p) { return livro.indexOf(p.ticker) >= 0; });
+      if (!pernas.length) pernas = padrao().filter(function (p) { return livro.indexOf(p.ticker) >= 0; });
+      desenharPernas();
+      await calcular();
+    }
+
+    iniciar();
+  </script>
+</body>
+</html>
