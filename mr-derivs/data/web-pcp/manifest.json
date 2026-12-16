@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-16T06:48:19-0300",
+  "atualizado_em": "2026-12-16T11:28:15-0300",
   "carrego": "pcp",
   "periodo_dias": 365,
   "periodo_inicio": "2025-12-16",
@@ -7,444 +7,283 @@
     {
       "ticker": "BOVA11",
       "n_pontos": 245,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "IBOV11",
       "n_pontos": 217,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "SMAL11",
       "n_pontos": 242,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "PETR4",
       "n_pontos": 243,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "VALE3",
       "n_pontos": 243,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "ITUB4",
       "n_pontos": 241,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "BBDC4",
       "n_pontos": 245,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "BBAS3",
       "n_pontos": 245,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "BPAC11",
       "n_pontos": 235,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "BBSE3",
       "n_pontos": 240,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "ITSA4",
       "n_pontos": 240,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "ABEV3",
       "n_pontos": 238,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "WEGE3",
       "n_pontos": 241,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "RENT3",
       "n_pontos": 234,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "EQTL3",
       "n_pontos": 236,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "RADL3",
       "n_pontos": 234,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "LREN3",
       "n_pontos": 237,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "MGLU3",
       "n_pontos": 233,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "VIVT3",
       "n_pontos": 227,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "VIVA3",
       "n_pontos": 226,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "CSAN3",
       "n_pontos": 231,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "PRIO3",
       "n_pontos": 239,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "SUZB3",
       "n_pontos": 237,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "GGBR4",
       "n_pontos": 240,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "CSNA3",
-      "n_pontos": 231,
+      "n_pontos": 230,
       "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
+      "inicio": "2025-12-16",
       "fim": "2026-12-14"
     },
     {
       "ticker": "USIM5",
       "n_pontos": 239,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "GOAU4",
       "n_pontos": 233,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "EMBJ3",
       "n_pontos": 240,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "AXIA3",
       "n_pontos": 230,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "CPLE3",
-      "n_pontos": 227,
-      "ultima": "2026-12-14",
+      "n_pontos": 228,
+      "ultima": "2026-12-15",
       "inicio": "2025-12-26",
-      "fim": "2026-12-14"
+      "fim": "2026-12-15"
     },
     {
       "ticker": "UGPA3",
       "n_pontos": 233,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "VBBR3",
       "n_pontos": 236,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "ASAI3",
       "n_pontos": 234,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "BEEF3",
       "n_pontos": 232,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "MRVE3",
       "n_pontos": 235,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "CYRE3",
       "n_pontos": 232,
-      "ultima": "2026-12-14",
-      "inicio": "2025-12-15",
-      "fim": "2026-12-14"
+      "ultima": "2026-12-15",
+      "inicio": "2025-12-16",
+      "fim": "2026-12-15"
     },
     {
       "ticker": "COGN3",
-      "n_pontos": 205,
+      "n_pontos": 204,
       "ultima": "2026-12-02",
-      "inicio": "2025-12-15",
+      "inicio": "2025-12-16",
       "fim": "2026-12-02"
     },
     {
       "ticker": "SMFT3",
-      "n_pontos": 152,
-      "ultima": "2026-12-14",
+      "n_pontos": 153,
+      "ultima": "2026-12-15",
       "inicio": "2025-12-16",
-      "fim": "2026-12-14"
+      "fim": "2026-12-15"
     },
     {
       "ticker": "BRAV3",
-      "n_pontos": 200,
+      "n_pontos": 199,
       "ultima": "2026-12-11",
-      "inicio": "2025-12-15",
+      "inicio": "2025-12-16",
       "fim": "2026-12-11"
     },
     {
       "ticker": "MOVI3",
-      "n_pontos": 179,
-      "ultima": "2026-12-14",
+      "n_pontos": 180,
+      "ultima": "2026-12-15",
       "inicio": "2025-12-16",
-      "fim": "2026-12-14"
+      "fim": "2026-12-15"
     }
   ],
-  "erros": [
-    {
-      "ticker": "BOVA11",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "IBOV11",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "SMAL11",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "PETR4",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "VALE3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "ITUB4",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "BBDC4",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "BBAS3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "BPAC11",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "BBSE3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "ITSA4",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "ABEV3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "WEGE3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "RENT3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "EQTL3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "RADL3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "LREN3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "MGLU3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "VIVT3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "VIVA3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "CSAN3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "PRIO3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "SUZB3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "GGBR4",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "CSNA3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "USIM5",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "GOAU4",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "EMBJ3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "AXIA3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "CPLE3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "UGPA3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "VBBR3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "ASAI3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "BEEF3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "MRVE3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "CYRE3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "COGN3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "SMFT3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "BRAV3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    },
-    {
-      "ticker": "MOVI3",
-      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
-    }
-  ]
+  "erros": []
 }
