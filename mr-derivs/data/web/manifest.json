@@ -1,8 +1,8 @@
 {
-  "atualizado_em": "2026-12-15T12:59:10-0300",
+  "atualizado_em": "2026-12-16T06:46:16-0300",
   "carrego": "juros",
   "periodo_dias": 365,
-  "periodo_inicio": "2025-12-15",
+  "periodo_inicio": "2025-12-16",
   "tickers": [
     {
       "ticker": "BOVA11",
@@ -285,5 +285,166 @@
       "fim": "2026-12-14"
     }
   ],
-  "erros": []
+  "erros": [
+    {
+      "ticker": "BOVA11",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "IBOV11",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "SMAL11",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "PETR4",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "VALE3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "ITUB4",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "BBDC4",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "BBAS3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "BPAC11",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "BBSE3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "ITSA4",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "ABEV3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "WEGE3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "RENT3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "EQTL3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "RADL3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "LREN3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "MGLU3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "VIVT3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "VIVA3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "CSAN3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "PRIO3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "SUZB3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "GGBR4",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "CSNA3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "USIM5",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "GOAU4",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "EMBJ3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "AXIA3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "CPLE3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "UGPA3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "VBBR3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "ASAI3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "BEEF3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "MRVE3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "CYRE3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "COGN3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "SMFT3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "BRAV3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    },
+    {
+      "ticker": "MOVI3",
+      "mensagem": "manteve serie anterior | 21 DU: BCB CSV retornou XML/HTML | 42 DU: BCB CSV retornou XML/HTML | 63 DU: BCB CSV retornou XML/HTML"
+    }
+  ]
 }
