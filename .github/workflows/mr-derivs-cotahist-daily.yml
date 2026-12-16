@@ -140,7 +140,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add mr-derivs/data/cotahist_status.json mr-derivs/data/web/ mr-derivs/data/web-pcp/ mr-derivs/data/web-opcoes/
+          git add mr-derivs/data/cotahist_status.json mr-derivs/data/selic_sgs11.csv mr-derivs/data/web/ mr-derivs/data/web-pcp/ mr-derivs/data/web-opcoes/
           if git diff --staged --quiet; then
             echo "sem mudança em cotahist_status.json / data/web"
             exit 0

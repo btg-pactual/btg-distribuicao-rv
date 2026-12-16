@@ -361,19 +361,35 @@ ler_selic_csv <- function() {
   utils::read.csv2(text = txt, stringsAsFactors = FALSE)
 }
 
-selic_raw <- tryCatch(
-  ler_selic_json(),
-  error = function(e_json) {
-    message("  Aviso BCB JSON: ", conditionMessage(e_json), " | tentando CSV...")
-    tryCatch(
-      ler_selic_csv(),
-      error = function(e_csv) {
-        message("  Aviso BCB CSV: ", conditionMessage(e_csv), " | tentando cache local...")
-        if (file.exists(cache_selic_file)) readRDS(cache_selic_file) else stop(e_csv)
-      }
-    )
+repo_selic_file <- file.path(VI_SCRIPT_DIR, "data", "selic_sgs11.csv")
+ler_selic_salva <- function() {
+  if (file.exists(cache_selic_file)) return(readRDS(cache_selic_file))
+  if (file.exists(repo_selic_file)) {
+    return(utils::read.csv2(repo_selic_file, stringsAsFactors = FALSE))
   }
-)
+  stop("BCB indisponivel e nao ha Selic salva")
+}
+
+selic_origem <- "salva"
+selic_raw <- NULL
+tryCatch({
+  selic_raw <- ler_selic_json()
+  selic_origem <- "bcb"
+}, error = function(e_json) {
+  message("  Aviso BCB JSON: ", conditionMessage(e_json), " | tentando CSV...")
+})
+if (is.null(selic_raw)) {
+  tryCatch({
+    selic_raw <- ler_selic_csv()
+    selic_origem <- "bcb"
+  }, error = function(e_csv) {
+    message("  Aviso BCB CSV: ", conditionMessage(e_csv), " | mantem a Selic salva...")
+  })
+}
+if (is.null(selic_raw)) {
+  selic_raw <- ler_selic_salva()
+  selic_origem <- "salva"
+}
 
 selic_df <- selic_raw |>
   dplyr::mutate(
@@ -384,12 +400,26 @@ selic_df <- selic_raw |>
   dplyr::filter(!is.na(refdate), !is.na(selic_anual)) |>
   dplyr::select(refdate, selic_anual)
 
+if (nrow(selic_df) == 0) stop("Selic vazia")
 if (nrow(selic_df) > 0) saveRDS(selic_raw, cache_selic_file)
+if (identical(selic_origem, "bcb")) {
+  dir.create(dirname(repo_selic_file), recursive = TRUE, showWarnings = FALSE)
+  utils::write.csv2(selic_raw[, c("data", "valor")], repo_selic_file, row.names = FALSE)
+}
 
+ultima_selic <- max(selic_df$refdate)
+taxa_ultima <- selic_df$selic_anual[which.max(selic_df$refdate)]
 message(sprintf("  %d datas Selic carregadas (%.2f%% a %.2f%% a.a.)",
                 nrow(selic_df),
                 min(selic_df$selic_anual)*100,
                 max(selic_df$selic_anual)*100))
+if (ultima_selic < DATA_FIM) {
+  message(sprintf(
+    "  Selic publicada ate %s (%.2f%% a.a.). Pregoes seguintes repetem essa taxa.",
+    format(ultima_selic, "%d/%m/%Y"),
+    taxa_ultima * 100
+  ))
+}
 
 PREGAO_ATUAL <- DATA_FIM
 btg_snap <- NULL
