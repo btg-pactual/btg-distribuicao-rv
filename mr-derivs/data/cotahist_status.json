@@ -1,58 +1,58 @@
 {
-  "atualizado_em": "2026-12-17T22:19:29-0300",
+  "atualizado_em": "2026-12-18T22:05:36-0300",
   "cache_dir": "/home/runner/work/btg-distribuicao-rv/btg-distribuicao-rv/mr-derivs/.rb3_cache",
-  "ultima_cotahist": "2026-12-17",
+  "ultima_cotahist": "2026-12-18",
   "lag_dias": 1,
   "ok": true,
-  "mensagem": "COTAHIST ok ate 2026-12-17.",
+  "mensagem": "COTAHIST ok ate 2026-12-18.",
   "tickers": [
     {
       "ticker": "BOVA11",
-      "ultima_spot": "2026-12-17"
+      "ultima_spot": "2026-12-18"
     },
     {
       "ticker": "SMAL11",
-      "ultima_spot": "2026-12-17"
+      "ultima_spot": "2026-12-18"
     },
     {
       "ticker": "PETR4",
-      "ultima_spot": "2026-12-17"
+      "ultima_spot": "2026-12-18"
     },
     {
       "ticker": "EQTL3",
-      "ultima_spot": "2026-12-17"
+      "ultima_spot": "2026-12-18"
     },
     {
       "ticker": "VALE3",
-      "ultima_spot": "2026-12-17"
+      "ultima_spot": "2026-12-18"
     },
     {
       "ticker": "ITUB4",
-      "ultima_spot": "2026-12-17"
+      "ultima_spot": "2026-12-18"
     },
     {
       "ticker": "BPAC11",
-      "ultima_spot": "2026-12-17"
+      "ultima_spot": "2026-12-18"
     },
     {
       "ticker": "WEGE3",
-      "ultima_spot": "2026-12-17"
+      "ultima_spot": "2026-12-18"
     },
     {
       "ticker": "BBDC4",
-      "ultima_spot": "2026-12-17"
+      "ultima_spot": "2026-12-18"
     },
     {
       "ticker": "ITSA4",
-      "ultima_spot": "2026-12-17"
+      "ultima_spot": "2026-12-18"
     },
     {
       "ticker": "ABEV3",
-      "ultima_spot": "2026-12-17"
+      "ultima_spot": "2026-12-18"
     },
     {
       "ticker": "B3SA3",
-      "ultima_spot": "2026-12-17"
+      "ultima_spot": "2026-12-18"
     }
   ],
   "meses_janela": 24
