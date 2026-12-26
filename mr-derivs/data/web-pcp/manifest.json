@@ -1,8 +1,8 @@
 {
-  "atualizado_em": "2026-12-25T00:22:38-0300",
+  "atualizado_em": "2026-12-26T00:14:13-0300",
   "carrego": "pcp",
   "periodo_dias": 365,
-  "periodo_inicio": "2025-12-25",
+  "periodo_inicio": "2025-12-26",
   "tickers": [
     {
       "ticker": "BOVA11",

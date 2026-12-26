@@ -1,8 +1,8 @@
 {
-  "atualizado_em": "2026-12-24T23:15:47-0300",
+  "atualizado_em": "2026-12-25T23:06:58-0300",
   "carrego": "juros",
   "periodo_dias": 365,
-  "periodo_inicio": "2025-12-25",
+  "periodo_inicio": "2025-12-26",
   "tickers": [
     {
       "ticker": "BOVA11",
