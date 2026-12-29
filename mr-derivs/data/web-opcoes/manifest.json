@@ -1,74 +1,74 @@
 {
-  "atualizado_em": "2026-12-26T01:17:43-0300",
+  "atualizado_em": "2026-12-29T02:20:15-0300",
   "periodo_dias": 365,
   "tickers": [
     {
       "ticker": "BOVA11",
-      "n_series": 9104
+      "n_series": 9058
     },
     {
       "ticker": "IBOV11",
-      "n_series": 7665
+      "n_series": 7675
     },
     {
       "ticker": "SMAL11",
-      "n_series": 4335
+      "n_series": 4326
     },
     {
       "ticker": "PETR4",
-      "n_series": 10620
+      "n_series": 10577
     },
     {
       "ticker": "VALE3",
-      "n_series": 7576
+      "n_series": 7546
     },
     {
       "ticker": "ITUB4",
-      "n_series": 7068
+      "n_series": 7022
     },
     {
       "ticker": "BBDC4",
-      "n_series": 5069
+      "n_series": 5041
     },
     {
       "ticker": "BBAS3",
-      "n_series": 5149
+      "n_series": 5120
     },
     {
       "ticker": "BPAC11",
-      "n_series": 4869
+      "n_series": 4848
     },
     {
       "ticker": "BBSE3",
-      "n_series": 3863
+      "n_series": 3844
     },
     {
       "ticker": "ITSA4",
-      "n_series": 2189
+      "n_series": 2171
     },
     {
       "ticker": "ABEV3",
-      "n_series": 2520
+      "n_series": 2500
     },
     {
       "ticker": "WEGE3",
-      "n_series": 5349
+      "n_series": 5313
     },
     {
       "ticker": "RENT3",
-      "n_series": 4699
+      "n_series": 4633
     },
     {
       "ticker": "EQTL3",
-      "n_series": 3382
+      "n_series": 3372
     },
     {
       "ticker": "RADL3",
-      "n_series": 2276
+      "n_series": 2266
     },
     {
       "ticker": "LREN3",
-      "n_series": 2190
+      "n_series": 2177
     },
     {
       "ticker": "MGLU3",
@@ -76,7 +76,7 @@
     },
     {
       "ticker": "VIVT3",
-      "n_series": 1314
+      "n_series": 1315
     },
     {
       "ticker": "VIVA3",
@@ -84,35 +84,35 @@
     },
     {
       "ticker": "CSAN3",
-      "n_series": 2762
+      "n_series": 2759
     },
     {
       "ticker": "PRIO3",
-      "n_series": 5802
+      "n_series": 5778
     },
     {
       "ticker": "SUZB3",
-      "n_series": 4539
+      "n_series": 4516
     },
     {
       "ticker": "GGBR4",
-      "n_series": 3180
+      "n_series": 3175
     },
     {
       "ticker": "CSNA3",
-      "n_series": 2972
+      "n_series": 2953
     },
     {
       "ticker": "USIM5",
-      "n_series": 2960
+      "n_series": 2953
     },
     {
       "ticker": "GOAU4",
-      "n_series": 885
+      "n_series": 886
     },
     {
       "ticker": "EMBJ3",
-      "n_series": 5872
+      "n_series": 5881
     },
     {
       "ticker": "AXIA3",
@@ -120,7 +120,7 @@
     },
     {
       "ticker": "CPLE3",
-      "n_series": 828
+      "n_series": 829
     },
     {
       "ticker": "UGPA3",
@@ -128,39 +128,39 @@
     },
     {
       "ticker": "VBBR3",
-      "n_series": 1512
+      "n_series": 1513
     },
     {
       "ticker": "ASAI3",
-      "n_series": 1068
+      "n_series": 1067
     },
     {
       "ticker": "BEEF3",
-      "n_series": 2310
+      "n_series": 2302
     },
     {
       "ticker": "MRVE3",
-      "n_series": 2416
+      "n_series": 2399
     },
     {
       "ticker": "CYRE3",
-      "n_series": 3020
+      "n_series": 2980
     },
     {
       "ticker": "COGN3",
-      "n_series": 2148
+      "n_series": 2130
     },
     {
       "ticker": "SMFT3",
-      "n_series": 823
+      "n_series": 822
     },
     {
       "ticker": "BRAV3",
-      "n_series": 2685
+      "n_series": 2673
     },
     {
       "ticker": "MOVI3",
-      "n_series": 987
+      "n_series": 989
     }
   ],
   "erros": []
