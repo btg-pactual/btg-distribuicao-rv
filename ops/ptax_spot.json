@@ -1,9 +1,9 @@
 {
-  "spot": 5.6797,
-  "date": "2026-12-29",
-  "date_br": "29/12/2026",
+  "spot": 5.6768,
+  "date": "2026-12-30",
+  "date_br": "30/12/2026",
   "tipo": "Fechamento PTAX",
-  "data_hora": "2026-12-29 13:07:21.339198",
+  "data_hora": "2026-12-30 13:03:42.590059",
   "source": "BCB Olinda PTAX CotacaoMoedaDia",
-  "updated_at": "2026-12-30T02:06:30Z"
+  "updated_at": "2026-12-31T01:52:16Z"
 }
