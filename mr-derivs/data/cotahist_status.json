@@ -1,8 +1,8 @@
 {
-  "atualizado_em": "2026-12-30T23:34:15-0300",
+  "atualizado_em": "2027-01-01T23:30:37-0300",
   "cache_dir": "/home/runner/work/btg-distribuicao-rv/btg-distribuicao-rv/mr-derivs/.rb3_cache",
   "ultima_cotahist": "2026-12-30",
-  "lag_dias": 1,
+  "lag_dias": 3,
   "ok": true,
   "mensagem": "COTAHIST ok ate 2026-12-30.",
   "tickers": [
